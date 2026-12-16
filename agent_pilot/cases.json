@@ -1,0 +1,123 @@
+[
+ {
+  "id": "case01",
+  "report": "getOwnerFrame nil pointer What? Panic occurs while running page.getOwnerFrame, here: panic: runtime error: invalid memory address or nil pointer dereference signal SIGSEGV: segmentation violation code=0x1 addr=0x138 pc=0x154713f goroutine 3623769 running : github.com/grafana/xk6-browser/common.(*Page).getOwnerFrame(0xc04ef1fba0, 0x1eee958, 0xc133120cb0 , 0xc015ca2370) github.com/grafana/xk6-browser@v1.7.1/common/page.go:489 +0x6bf github.com/grafana/xk6-browser/common.(*ElementHandle).ownerFrame(0xc015ca2370, 0x1eee958?, 0xc133120cb0? ) github.com/grafana/xk6-browser@v1.7.1/common/element_hand",
+  "title": "`getOwnerFrame` `nil` pointer",
+  "upstream": "grafana/k6",
+  "answers": [
+   "ISSUE-4123"
+  ],
+  "downstream": "grafana-cold-storage/xk6-browser#1416"
+ },
+ {
+  "id": "case02",
+  "report": "Kubeflow Headlamp plugin - Linux Foundation paid mentorship project This issue is for a Linux Foundation mentorship project. See Applications closed, this project is now ongoing. Kubeflow Integration Plugin for Headlamp - LFX Mentorship Problem Statement KubeFlow is a popular machine learning toolkit for Kubernetes, providing components like Pipelines (for ML workflows), Jupyter Notebooks, and Katib (for hyperparameter tuning). However, Headlamp (the Kubernetes UI) currently has little visibility into Kubeflow\u2019s custom resources. Kubernetes operators using Headlamp cannot see or manage Kubeflo",
+  "title": "Kubeflow Headlamp plugin - Linux Foundation paid mentorship project",
+  "upstream": "kubeflow/pipelines",
+  "answers": [
+   "ISSUE-11969"
+  ],
+  "downstream": "kubernetes-sigs/headlamp#3710"
+ },
+ {
+  "id": "case03",
+  "report": "Getting returning True from eof_received() has no effect when using ssl Observed behavior when I create a client with TLS on, it works but when I can drain, I am getting a message: returning True from eof_received() has no effect when using ssl Expected behavior That message should not show. Server and client version nats-server: v2.10.12 nats_py-2.7.2 Host environment macOS 14 Steps to reproduce my code is really just doing this (contains TLS client certificate too): nats_client = await nats.connect(**create_nats_options('FW Clients', err_cb)) await nats_client.drain() and that shows the erro",
+  "title": "Getting returning True from eof_received() has no effect when using ssl",
+  "upstream": "encode/httpx",
+  "answers": [
+   "ISSUE-859"
+  ],
+  "downstream": "nats-io/nats.py#574"
+ },
+ {
+  "id": "case04",
+  "report": "Speed up Python test feedback without weakening regression protection objective-header run_id: 01M20SSDVJBRQBVWC970KYAY1J created: '2026-09-08T17:30:34Z' objective_comment_id: 5589221523 status: active base: null adopted_from: null supersedes: null superseded_by: null objective-roadmap schema_version: '1' nodes: - id: '1.1' slug: doctor-ownership-and-reprofile description: Re-baseline the full Python suite at the current revision, narrow the surviving test_subagent_bridge_config_* Doctor matrix to its owning check seam plus one retained engine story (the worktree_default matrix was deleted ups",
+  "title": "Speed up Python test feedback without weakening regression protection",
+  "upstream": "pytest-dev/pytest",
+  "answers": [
+   "ISSUE-14442"
+  ],
+  "downstream": "mattgiles/perk#2306"
+ },
+ {
+  "id": "case05",
+  "report": "Executor reports task instance (...) finished (failed) although the task says it's queued Apache Airflow version 2.9.1 If \"Other Airflow 2 version\" selected, which one? No response What happened? 2024-05-20T12:03:24.184+0000 task_context_logger.py:91 ERROR - Executor reports task instance TaskInstance: (...) scheduled__2024-05-20T11:00:00+00:00 map_index=15 queued finished (failed) although the task says it's queued. (Info: None) Was the task killed externally? What you think should happen instead? No response How to reproduce I am not sure, unfortunately. But every day I see my tasks being ki",
+  "title": "Executor reports task instance (...) finished (failed) although the task says it's queued",
+  "upstream": "celery/celery",
+  "answers": [
+   "ISSUE-8845",
+   "ISSUE-8030"
+  ],
+  "downstream": "apache/airflow#39717"
+ },
+ {
+  "id": "case06",
+  "report": "Cannot access ' Function name ' before initialization Describe the bug The app builds fine, but if two routes use the same *.svg asset and the same function from $lib I get the error that the function can't be accessed before initialization. Reproduction Repo Files src lib/ api.ts circle.svg routes/ +page.svelte one/ +page.svelte two/ +page.svelte routes/+page.svelte a href=\"/one\" one /a a href=\"/two\" two /a routes/one/+page.svelte script lang=\"ts\" import circle from '$lib/circle.svg'; import getURL from '$lib/api'; getURL(); /script img src= circle alt=\"circle\" width=\"35\" height=\"28\" / a href",
+  "title": "Cannot access '<Function name>' before initialization",
+  "upstream": "vitejs/vite",
+  "answers": [
+   "ISSUE-11853"
+  ],
+  "downstream": "sveltejs/kit#10745"
+ },
+ {
+  "id": "case07",
+  "report": "Using stores as bindings quickly causes infinite loops I have been using svelte-multiselect alongside Superforms to create dropdown selection forms. Until recently, it was working out great. However, after a recent update, a few of the multiselect elements in the forms are causing infinite loops. Repro Steps to reproduce the problem: Go to the repro Uncomment increment++ to see infinite loop behavior Expected behavior Not cause an infinite loop. Additional context This is likely an issue due to wrapping the existing store within a $state, which causes reactivity nonsense.",
+  "title": "Using stores as bindings quickly causes infinite loops",
+  "upstream": "sveltejs/svelte",
+  "answers": [
+   "ISSUE-10359"
+  ],
+  "downstream": "janosh/svelte-widgets#309"
+ },
+ {
+  "id": "case08",
+  "report": "Scheduler service failure due to securityContext in OpenShift On DAPR v1.16.9, dapr_placement and dapr_scheduler components fail to run in OpenShift due to SCC issues: Operator version - v0.0.12 ERROR \ud83d\udc1b : create Pod dapr-scheduler-server-0 in StatefulSet dapr-scheduler-server failed error: pods \"dapr-scheduler-server-0\" is forbidden: unable to validate against any security context constraint: provider \"anyuid\": Forbidden: not usable by user or serviceaccount, provider \"trident-controller\": Forbidden: not usable by user or serviceaccount, provider restricted-v2: .spec.securityContext.fsGroup: I",
+  "title": "Scheduler service failure due to securityContext in OpenShift",
+  "upstream": "dapr/dapr",
+  "answers": [
+   "ISSUE-8885"
+  ],
+  "downstream": "dapr/kubernetes-operator#379"
+ },
+ {
+  "id": "case09",
+  "report": "Relative paths of inline script tags in nested folders get mangled by astro dev and astro preview What version of astro are you using? 1.0.5 Are you using an SSR adapter? If so, which one? None What package manager are you using? npm What operating system are you using? Windows Describe the Bug I'm bringing this up because this behavior seems to differ from the standard web browser behavior and other dev servers such as webpack-dev-server or http-server. Given this folder setup: In /index.astro, we're importing script.js relatively as such: script is:inline src=\"./nested_folder/script/script.j",
+  "title": "Relative paths of inline script tags in nested folders get mangled by `astro dev` and `astro preview`",
+  "upstream": "vitejs/vite",
+  "answers": [
+   "ISSUE-9358"
+  ],
+  "downstream": "withastro/astro#4337"
+ },
+ {
+  "id": "case10",
+  "report": "KonoNexus stable 1.0 integration Goal Continue KonoNexus toward a fully functional, stable 1.0-class network and public release/post-release verification. Current integration checkpoint Repo: Swir/KonoNexus Active branch: feat/path-scoring-self-healing-alpha18 PR: \u2014 open, non-draft, mergeable Exact PR head: 2e3fdb4de4289b1906271f0ce20538351b72d379 Base main: 64f5173e947943fcdc8b8a0749f134a45b60aae0 Exact-head PR CI: run 37181600923 \u2014 SUCCESS Canonical roadmap remains 40/49 = 81.6% until merge + post-merge main CI + Windows Tester are GREEN. Last landed integration slice src/node.rs now binds H",
+  "title": "KonoNexus stable 1.0 integration",
+  "upstream": "tokio-rs/tokio",
+  "answers": [
+   "ISSUE-8551"
+  ],
+  "downstream": "Swir/KonoNexus#7"
+ },
+ {
+  "id": "case11",
+  "report": "bug: pydantic v1 incompatability error (Py3.14 wheels) Noticed the following error on the CI runs, might be due to pydantic incompatibility ? How to reproduce the behaviour from spacy.language import Language Traceback Traceback (most recent call last): File \" stdin \", line 1, in module from spacy.language import Language File \"/workspaces/test.venv/lib/python3.14/site-packages/spacy/__init__.py\", line 13, in module from . import pipeline # noqa: F401 ^^^^^^^^^^^^^^^^^^^^^^ File \"/workspaces/test.venv/lib/python3.14/site-packages/spacy/pipeline/__init__.py\", line 1, in module from .attributeru",
+  "title": "bug: pydantic v1 incompatability error (Py3.14 wheels)",
+  "upstream": "pydantic/pydantic",
+  "answers": [
+   "ISSUE-12363"
+  ],
+  "downstream": "explosion/spaCy#13895"
+ },
+ {
+  "id": "case12",
+  "report": "AsyncConnectionPool hangs future connections sometimes when a connection get canceled. In async def handle_async_request(self, request: Request) - Response: there are such lines: async with self._pool_lock: self._requests.append(status) await self._close_expired_connections() await self._attempt_to_acquire_connection(status) There is a probability that the coroutine got canceled after self._requests.append(status) but before await self._attempt_to_acquire_connection. Since these few lines are not protected against canceling nor having cleaning up on exception, it may leave a status stayed in _",
+  "title": "AsyncConnectionPool hangs future connections sometimes when a connection get canceled.",
+  "upstream": "encode/httpx",
+  "answers": [
+   "ISSUE-1171"
+  ],
+  "downstream": "encode/httpcore#830"
+ }
+]

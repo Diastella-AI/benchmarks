@@ -130,6 +130,53 @@ in this repository.
   And the keyword statistics behind BM25 are counted over the whole collection, not per tenant, so results shift
   slightly with the set of projects stored.
 
+## The agent pilot (16 December 2026): no gain shown
+
+Does asking Diastella's known-bugs lookup help an AI coding agent find a known bug in a dependency? This is the first
+test of that, and it did not show that it does.
+
+**What was run.** Twelve of the 297 fair pairs of the benchmark above (a failure reported in one project, later linked
+to a bug already reported in a library it uses), picked by a fixed seed, at most two for one library. Each was given
+to two fresh sessions of Claude Fable 5.2 that shared nothing: one could search GitHub, the other could search GitHub
+and also ask the lookup. Neither was told which library was involved or which project reported the failure. An answer
+was right only if it named the linked report. The rules, the scoring and the twelve cases were fixed before any
+session ran (`results/agent-pilot-2026-12-16.json` holds them, with every answer).
+
+| | Right answers |
+|---|---|
+| GitHub search only | 3 of 12 |
+| GitHub search and Diastella's lookup | 2 of 12 |
+
+Both were right in 2 cases, neither in 9, one case was right only without the lookup, and none only with it. Twelve
+cases cannot establish a difference in either direction, and no rate should be quoted from this.
+
+**What went differently from the rules as first written** (all in the record): sessions running at once had GitHub
+searches refused for its rate limit, so a retry rule was added after sixteen sessions and eight sessions were run
+again; the count of right answers is the same with their first answers. One second run exceeded its limit of calls;
+its answer was not right. The lookup was asked with `curl`, and in six sessions one of its answers was lost while the
+session tried to parse it.
+
+**What it taught us about the test itself.** Three of the twelve reports are not failures at all (an announcement, a
+planning note, a checklist). In two cases the lookup offered the linked report and the agent declined it; in one of
+them it was right to, because the link is the same warning seen in another library and not a cause. The benchmark's
+pairs are links between issues. A link is not always a cause, which also limits how the 42% above should be read.
+
+**Weaknesses.** The sessions ran inside the builder's own coding tool, with the project's notes visible to them. The
+same model family helped build the product. A session's count of its own tool calls is its own word.
+
+**The test agent.** `test_agent.py` is the stricter harness written afterwards: one file that gives the model its
+tools and enforces the limits itself. A call past the limit is refused, the reporting project can neither be seen nor
+opened, a rate-limit refusal is waited out, and every call and token is recorded. It has been run on one case so far.
+`agent_pilot/` holds the two rule sheets the pilot's sessions were given and the twelve cases. The reports in
+`cases.json` are short excerpts of public GitHub issues, quoted for this test; they belong to their authors.
+
+```
+pip install anthropic               # the only package the test agent needs; GitHub is read with GITHUB_TOKEN or `gh`
+export ANTHROPIC_API_KEY=...        # spends real API credit: about 17 cents a session on Claude Fable 5.2
+python test_agent.py run --cases agent_pilot/cases.json --out out --only case08 --max-usd 1
+python test_agent.py score --cases agent_pilot/cases.json --out out
+```
+
 ## How it was made
 
 Diastella is built by one founder with the help of an AI coding assistant (Claude, through Claude Code), which wrote
