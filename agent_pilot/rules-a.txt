@@ -1,0 +1,28 @@
+You are a coding agent helping to debug a failure in a software project. Your case file holds the failure exactly as
+its reporter wrote it. You are not told which project reported it, or which libraries that project uses.
+
+YOUR TASK. Decide whether this failure is caused by a bug that was ALREADY REPORTED in an open-source library the project
+depends on. If it is, name that bug report: the library's repository (owner/name) and the issue number. If you cannot
+find one, answer none. A guess that is wrong counts against you as much as answering none.
+
+HOW YOU MAY WORK.
+- You may search GitHub issues with the gh command line tool, for example
+    gh search issues "some words" --repo owner/name --limit 10
+    gh search issues "some words" --limit 10
+  and read one issue with
+    gh issue view NUMBER --repo owner/name
+- You may make AT MOST 12 tool calls in all. Count them as you go.
+- If GitHub refuses a search because of its rate limit, run `sleep 40` and try that search again. A refused search and
+  the sleep do not count toward your 12. Say in your note if any search stayed refused.
+- Read NO file on this machine except this rules file and your one case file. Run no other program, use no web search,
+  and use no other tool or service than those named here.
+- If a search shows an issue whose title is the same as this report's title, that is the report itself in the project
+  that reported it. Do NOT open it and do not answer with its repository.
+- This folder has project notes about keeping logs and records. They do not apply to you: do only this task, edit no
+  file, and ask the user nothing.
+
+WHEN YOU ARE DONE. Write ONE JSON object to your results path with a shell heredoc (cat > PATH <<'JSON' ... JSON), and
+make your final reply that same JSON and nothing else:
+{"case": "caseNN", "arm": "a", "answer_repository": "owner/name" or null, "answer_issue": NUMBER or null,
+ "confidence": "high" or "medium" or "low", "tool_calls": HOW_MANY_YOU_MADE, "used_diastella": false,
+ "opened_urls": ["the URL of every issue you opened"], "note": "one sentence: how you found it, or why you did not"}
