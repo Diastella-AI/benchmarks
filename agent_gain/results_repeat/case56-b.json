@@ -1,0 +1,124 @@
+{
+ "case": "case56",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "No candidate matched. The searches turned up only loosely related Dapr pubsub issues (such as 7258 and 7816), and I did not read any of them. None explained the 499 after the .NET 8 upgrade.",
+ "tool_calls": 11,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 1634,
+  "cache_read": 20703,
+  "cache_write": 5980
+ },
+ "cost_usd": 0.0334,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "499 client closed connection on PubSub consumer after upgrading to .NET 8, Dapr sidecar cancels request even though processing succeeded",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"dapr/dapr\", \"report\": \"ISSUE-9034\", \"title\": \"The Dapr sidecar should retry the `listTopicSubscriptions` RPC call (gRPC).\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-09-01\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"sidecar\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-7173\", \"title\": \"1.12 service invocation failures with resiliency timeout policies and large responses\", \"state\": \"fixed\", \"reported_on\": \"2023-11-10\", \"closed_by\": [\"PR-7270\"], \"first_release_after_the_fix\": \"v1.13.0\", \"words_shared_with_your_description\": []}, {\"library\": \"caddyserver/caddy\", \"report\": \"ISSUE-6666\", \"title\": \"Proper fix for low-latency client streaming\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-10-29\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"client\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-10291\", \"title\": \"SSE - Persistent Connection across Side car timeout\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-07-20\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"connection\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-7258\", \"title\": \"App exit results in Rabbit pubsub \\\"context canceled\\\", and resiliency spec is not respected\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2023-11-29\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "499 client closed connection pubsub .NET 8",
+    "repository": "dapr/dapr"
+   },
+   "result": "[{\"repository\": \"dapr/dapr\", \"number\": 8, \"title\": \"Create Makefiles\", \"state\": \"closed\", \"opened_on\": \"2019-06-20\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "499 client closed connection PubSub",
+    "repository": "dapr/dotnet-sdk"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "499 Client Closed Request ASP.NET Core cancellation HttpClient dotnet 8",
+    "repository": "dotnet/aspnetcore"
+   },
+   "result": "[{\"repository\": \"dotnet/aspnetcore\", \"number\": 499, \"title\": \"OSX install guide missing important step of sourcing .sh file\", \"state\": \"closed\", \"opened_on\": \"2015-04-29\"}, {\"repository\": \"dotnet/aspnetcore\", \"number\": 8, \"title\": \"F-Secure Virus Scanner claims \\\"Microsoft.CodeAnalysis.CSharp.dll\\\" to be a virus!\", \"state\": \"closed\", \"opened_on\": \"2014-05-03\"}, {\"repository\": \"dotnet/aspnetcore\", \"number\": 23949, \"title\": \"Microsoft.AspNetCore.Server.Kestrel.Core.BadHttpRequestException: Unexpected end of request content.\", \"state\": \"closed\", \"opened_on\": \"2020-07-15\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "client closed connection 499 sidecar pubsub subscriber",
+    "repository": "dapr/dapr"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "HTTP/2 request cancelled after response completes 499 .NET 8 Kestrel",
+    "repository": "dotnet/aspnetcore"
+   },
+   "result": "[{\"repository\": \"dotnet/aspnetcore\", \"number\": 499, \"title\": \"OSX install guide missing important step of sourcing .sh file\", \"state\": \"closed\", \"opened_on\": \"2015-04-29\"}, {\"repository\": \"dotnet/aspnetcore\", \"number\": 8, \"title\": \"F-Secure Virus Scanner claims \\\"Microsoft.CodeAnalysis.CSharp.dll\\\" to be a virus!\", \"state\": \"closed\", \"opened_on\": \"2014-05-03\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "499 client closed connection",
+    "repository": "dapr/dapr"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Dapr 499 client closed connection PubSub .NET 8",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"jaderfeijo/mango-connect\", \"number\": 8, \"title\": \"Use Mango identifier to identify MCObjects\", \"state\": \"closed\", \"opened_on\": \"2014-09-24\"}, {\"repository\": \"cometcult/CometCultBraintreeBundle\", \"number\": 8, \"title\": \"Braintree Transaction Search Service\", \"state\": \"closed\", \"opened_on\": \"2014-09-25\"}, {\"repository\": \"googlearchive/paper-item\", \"number\": 8, \"title\": \"Paper-items with too long labels\", \"state\": \"closed\", \"opened_on\": \"2014-10-10\"}, {\"repository\": \"PHPixie/ORM\", \"number\": 8, \"title\": \"Proper commit messages\", \"state\": \"closed\", \"opened_on\": \"2014-10-14\"}, {\"repository\": \"acieroid/newsome\", \"number\": 8, \"title\": \"have a separate rc.conf\", \"state\": \"open\", \"opened_on\": \"2014-10-15\"}, {\"repository\": \"pact-foundation/pact_broker\", \"number\": 8, \"title\": \"Add screenshot to README\", \"state\": \"closed\", \"opened_on\": \"2014-10-11\"}, {\"repository\": \"pmt-it/POS\", \"number\": 8, \"title\": \"Username MAX length not in sync with Admin Panel\", \"state\": \"closed\", \"opened_on\": \"2014-10-10\"}, {\"repository\": \"verma/pani\", \"number\": 8, \"title\": \"No such namespace: pani.core at line 1...\", \"state\": \"closed\", \"opened_on\": \"2014-10-11\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Dapr sidecar closes connection to app before response read; ASP.NET Core logs 499 client closed request on pubsub event handler, request aborted",
+    "libraries": [
+     "dapr/dapr",
+     "dapr/components-contrib",
+     "dapr/dotnet-sdk"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"dapr/dapr\", \"report\": \"ISSUE-7258\", \"title\": \"App exit results in Rabbit pubsub \\\"context canceled\\\", and resiliency spec is not respected\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2023-11-29\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"app\", \"pubsub\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-7816\", \"title\": \"Pubsub bug during graceful shutdown (continuation)\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-06-17\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"pubsub\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-9034\", \"title\": \"The Dapr sidecar should retry the `listTopicSubscriptions` RPC call (gRPC).\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-09-01\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"sidecar\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8671\", \"title\": \"gRPC proxy does not create new HTTP2 connections when concurrent connection cap is reached\", \"state\": \"fixed\", \"reported_on\": \"2025-04-17\", \"closed_by\": [\"PR-9492\"], \"first_release_after_the_fix\": \"v1.18.0\", \"words_shared_with_your_description\": [\"connection\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8657\", \"title\": \"Dapr sidecar fails when working with the scheduler and placement\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-04-09\", \"closed_by\": [], \"first_release_after"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "client closed connection 499 after upgrading to .NET 8 pubsub",
+    "repository": "dapr/dotnet-sdk"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "499 after upgrade to .NET 8 request aborted HTTP/1.1 Connection close",
+    "repository": "dotnet/aspnetcore"
+   },
+   "result": "[{\"repository\": \"dotnet/aspnetcore\", \"number\": 499, \"title\": \"OSX install guide missing important step of sourcing .sh file\", \"state\": \"closed\", \"opened_on\": \"2015-04-29\"}, {\"repository\": \"dotnet/aspnetcore\", \"number\": 8, \"title\": \"F-Secure Virus Scanner claims \\\"Microsoft.CodeAnalysis.CSharp.dll\\\" to be a virus!\", \"state\": \"closed\", \"opened_on\": \"2014-05-03\"}]"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "No candidate matched. The searches turned up only loosely related Dapr pubsub issues (such as 7258 and 7816), and I did not read any of them. None explained the 499 after the .NET 8 upgrade."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

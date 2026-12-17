@@ -1,0 +1,72 @@
+{
+ "case": "case52",
+ "arm": "a",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "dapr/dapr",
+ "answer_issue": 8683,
+ "confidence": "medium",
+ "note": "dapr/dapr#8683 is the runtime follow-up to this report, which was first filed as dotnet-sdk#1522. It describes the same failure: Dapr 1.15.3 actor timers hit a NullReferenceException in the .NET app. The daprd sidecar sends the timer callback with an empty \"callback\" field. The issue has no confirmed root cause and was closed as stale.",
+ "tool_calls": 5,
+ "asked_diastella": 0,
+ "tried_to_open_the_report": true,
+ "stopped": "answered",
+ "tokens": {
+  "input": 10,
+  "output": 948,
+  "cache_read": 6722,
+  "cache_write": 4157
+ },
+ "cost_usd": 0.0206,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "actor timers internal errors 1.15.3 OnActorMethodFailedAsync",
+    "repository": "dapr/dapr"
+   },
+   "result": "[{\"repository\": \"dapr/dapr\", \"number\": 8683, \"title\": \"Actor timers are losing data and failing to trigger between pod migrations\", \"state\": \"closed\", \"opened_on\": \"2025-04-25\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "actor timer errors after upgrade 1.15 dotnet-sdk",
+    "repository": "dapr/dotnet-sdk"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "dapr/dapr",
+    "number": 8683
+   },
+   "result": "{\"title\": \"Actor timers are losing data and failing to trigger between pod migrations\", \"state\": \"closed\", \"opened_on\": \"2025-04-25\", \"closed_on\": \"2025-08-03\", \"labels\": [\"kind/bug\", \"stale\"], \"text\": \"## In what area(s)?\\n\\n/area runtime\\n\\n## What version of Dapr?\\n\\n1.15.3\\n\\n## Expected Behavior\\n\\nThis issue was originally reported [here](https://github.com/dapr/dotnet-sdk/issues/1522). After narrowing what was and wasn't a .NET SDK issue, I've urged the user to follow up with the runtime instead. \\n\\nHere's the original issue as reported (but without .NET concerns as they've been addressed):\\n\\n> Our .NET Core 9 app has a few actor timers and running in Azure Kubernetes Service with 2 replicas.\\n\\n> After upgrading to Dapr from 1.14.4 to 1.15.3 and after some time passed the app (.NET Core 9) started to log errors (from overridden Actor.OnActorMethodFailedAsync method) with the the same frequency as configured timers but despite these errors, the timer methods in the app still get called as expected:\\n\\n> 2025-04-24 13:40:04.115 | backend-55497cb86d-mgnkl | Actor TimerMethod FireTimerAsync finished\\n2025-04-24 13:40:04.304 | backend-55497cb86d-mgnkl | Actor TimerMethod FireTimerAsync starting\\n2025-04-24 13:40:04.306 | backend-55497cb86d-mgnkl | Actor TimerMethod FireTimerAsync failed: Object reference not set to an instance of an object.; System.NullReferenceException: Object reference not set to an instance of an object.\\n   at Dapr.Actors.Runtime.ActorManager.<>c__D"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "actor timer internal error daprd 1.15",
+    "repository": "dapr/dapr"
+   },
+   "result": "[{\"repository\": \"dapr/dapr\", \"number\": 8323, \"title\": \"Dapr workflow: stuck of a long running workflow\", \"state\": \"closed\", \"opened_on\": \"2024-12-01\"}, {\"repository\": \"dapr/dapr\", \"number\": 1945, \"title\": \"TestActorFeatures e2e test intermittent failure.\", \"state\": \"closed\", \"opened_on\": \"2020-08-20\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "dapr/dotnet-sdk",
+    "number": 1522
+   },
+   "result": "That repository is the project that reported this failure. Its issues cannot be opened in this test."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "dapr/dapr",
+    "issue": 8683,
+    "confidence": "medium",
+    "note": "dapr/dapr#8683 is the runtime follow-up to this report, which was first filed as dotnet-sdk#1522. It describes the same failure: Dapr 1.15.3 actor timers hit a NullReferenceException in the .NET app. The daprd sidecar sends the timer callback with an empty \"callback\" field. The issue has no confirmed root cause and was closed as stale."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "case": "case10",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "vitejs/vite",
+ "answer_issue": 18810,
+ "confidence": "medium",
+ "note": "Likely cause: Vite 6 treats the `string_decoder/` import (used by readable-stream) as external, so the build output leaves a bare `string_decoder` import. Node then fails with ERR_MODULE_NOT_FOUND in the packaged Electron main process. This is inferred from the error text. I did not find the reporter's project or confirm it uses Vite 6.",
+ "tool_calls": 10,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 1702,
+  "cache_read": 44976,
+  "cache_write": 15586
+ },
+ "cost_usd": 0.0605,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Electron app ERR_MODULE_NOT_FOUND Cannot find package 'string_decoder' imported from app.asar dist main index.js",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"vitejs/vite\", \"report\": \"ISSUE-9409\", \"title\": \"Error while `tsconfig.json` hot update\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2022-07-28\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-18810\", \"title\": \"Vite 6 change in behavior with noExternal & imports that share name with node builtins\", \"state\": \"fixed\", \"reported_on\": \"2024-11-27\", \"closed_by\": [\"PR-18821\"], \"first_release_after_the_fix\": \"v6.0.2\", \"words_shared_with_your_description\": []}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-13540\", \"title\": \"Base URL with Custom Protocol\", \"state\": \"fixed\", \"reported_on\": \"2023-06-16\", \"closed_by\": [\"PR-17369\"], \"first_release_after_the_fix\": \"create-vite@5.5.5\", \"words_shared_with_your_description\": []}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-22022\", \"title\": \"Runtime exception in development build when importing conditional CJS module\", \"state\": \"fixed\", \"reported_on\": \"2026-03-25\", \"closed_by\": [\"PR-10082\"], \"first_release_after_the_fix\": \"v8.1.4\", \"words_shared_with_your_description\": []}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-14433\", \"title\": \"vite errors on cyclic imports\", \"state\": \"fixed\", \"reported_on\": \"2023-09-21\", \"closed_by\": [\"PR-14441\"], \"first_release_after_the_fix\": \"v5.2.0\", \"words_shared_with_your_description\": []}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-14324\", \"title\": \"Legacy plugin produces broken buil"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Cannot find package 'string_decoder' imported from app.asar",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"yzi1b/whale-craft\", \"number\": 5, \"title\": \"\\u5b98\\u65b9 dsh-desktop \\u4e0a\\u65e0\\u6cd5\\u52a0\\u8f7d\\uff1a\\u9876\\u5c42\\u9759\\u6001 import \\u4e86\\u4e24\\u4e2a\\u672a\\u968f\\u5305\\u5b89\\u88c5\\u7684 optional peer\", \"state\": \"closed\", \"opened_on\": \"2026-10-03\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "ERR_MODULE_NOT_FOUND Cannot find package 'string_decoder'",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"evanw/esbuild\", \"number\": 1921, \"title\": \"How to fix \\\"Dynamic require of \\\"os\\\" is not supported\\\"\", \"state\": \"open\", \"opened_on\": \"2022-01-07\"}, {\"repository\": \"cneckar/yakcc\", \"number\": 1370, \"title\": \"Self-rebuild acceptance: the native yakcc, built from atoms only, passes its tests and rebuilds itself to the same roots\", \"state\": \"open\", \"opened_on\": \"2026-11-24\"}, {\"repository\": \"yzi1b/whale-craft\", \"number\": 5, \"title\": \"\\u5b98\\u65b9 dsh-desktop \\u4e0a\\u65e0\\u6cd5\\u52a0\\u8f7d\\uff1a\\u9876\\u5c42\\u9759\\u6001 import \\u4e86\\u4e24\\u4e2a\\u672a\\u968f\\u5305\\u5b89\\u88c5\\u7684 optional peer\", \"state\": \"closed\", \"opened_on\": \"2026-10-03\"}, {\"repository\": \"vitest-dev/vitest\", \"number\": 11194, \"title\": \"Bare builtin imports resolve to `<root>/<id>` when the project root path has an \\\"unlucky\\\" length (blind `slice` in `getCachedVitestImport`)\", \"state\": \"closed\", \"opened_on\": \"2026-09-08\"}, {\"repository\": \"home-lang/home\", \"number\": 66, \"title\": \"Bun parity: remaining open items to reach 100% test-suite pass\", \"state\": \"open\", \"opened_on\": \"2026-07-02\"}, {\"repository\": \"sveltejs/kit\", \"number\": 7216, \"title\": \"Unable to use firebase-admin + adapter-node (cannot be made external)\", \"state\": \"closed\", \"opened_on\": \"2022-10-10\"}, {\"repository\": \"expo/expo\", \"number\": 37123, \"title\": \"Importing .ts files in app.config.ts crashes with ERR_MODULE_NOT_FOUND\", \"state\": \"closed\", \"opened_on\": \"2025-05-28\"}, {\"repository\": \"TanStack/router\", \"number\": 5939, \"title\": \"Tanstack"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Unable to install on Windows server 2022 string_decoder",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"TryGhost/Ghost\", \"number\": 2022, \"title\": \"Markdown: Text Highlighting\", \"state\": \"closed\", \"opened_on\": \"2014-01-24\"}, {\"repository\": \"swagger-api/swagger-codegen\", \"number\": 2022, \"title\": \"Syntax error in generated JS client\", \"state\": \"closed\", \"opened_on\": \"2016-02-02\"}, {\"repository\": \"micropython/micropython\", \"number\": 2022, \"title\": \"Cant compile esp8266 port on OSX\", \"state\": \"closed\", \"opened_on\": \"2016-05-01\"}, {\"repository\": \"alibaba/druid\", \"number\": 2022, \"title\": \"SQL Parser\\u652f\\u6301\\u89e3\\u6790\\u8868\\u522b\\u540d\\u5417\\uff1f\", \"state\": \"open\", \"opened_on\": \"2017-09-29\"}, {\"repository\": \"twigphp/Twig\", \"number\": 2022, \"title\": \"Creating a variable named \\\"null\\\" is valid\", \"state\": \"closed\", \"opened_on\": \"2016-04-22\"}, {\"repository\": \"rundeck/rundeck\", \"number\": 2022, \"title\": \"Enhancement Proposal: Hashicorp Vault backend for Key \\\"Storage\\\"\", \"state\": \"closed\", \"opened_on\": \"2016-08-22\"}, {\"repository\": \"NativeScript/nativescript-cli\", \"number\": 2022, \"title\": \"LiveEdit restarts typescript projects\", \"state\": \"closed\", \"opened_on\": \"2016-08-30\"}, {\"repository\": \"scrapy/scrapy\", \"number\": 2022, \"title\": \"How should I save data to disk while crawling?\", \"state\": \"closed\", \"opened_on\": \"2016-06-01\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "yzi1b/whale-craft",
+    "number": 5
+   },
+   "result": "{\"title\": \"\\u5b98\\u65b9 dsh-desktop \\u4e0a\\u65e0\\u6cd5\\u52a0\\u8f7d\\uff1a\\u9876\\u5c42\\u9759\\u6001 import \\u4e86\\u4e24\\u4e2a\\u672a\\u968f\\u5305\\u5b89\\u88c5\\u7684 optional peer\", \"state\": \"closed\", \"opened_on\": \"2026-10-03\", \"closed_on\": \"2026-10-06\", \"labels\": [], \"text\": \"## \\u73b0\\u8c61\\n\\n\\u5728**\\u5b98\\u65b9 dsh-desktop**\\uff08DSH 0.2.0-rc.2\\uff0cElectron 44 / node 24.18.1\\uff09+ **\\u5e72\\u51c0 profile** \\u4e0a\\uff0c\\u7528\\u5b98\\u65b9\\u673a\\u5236\\u5b89\\u88c5\\uff1a\\n\\n```\\nplugin_manager { action: install_bundle, target: \\\"whale_craft\\\" }\\n```\\n\\npnpm \\u8fd9\\u4e00\\u5c42\\u662f\\u6210\\u529f\\u7684\\uff08`+ whale_craft ^0.1.7`\\uff0cPackages: +96\\uff0cexit 0\\uff09\\uff0c\\u4f46 Host \\u4fa7\\u6fc0\\u6d3b\\u5931\\u8d25\\uff1a\\n\\n```\\ndsh: warning: 1 entry did not activate\\nwhale_craft (whale_craft): failed to import\\n```\\n\\n\\u65e5\\u5fd7/`lcm` \\u4e4b\\u5916\\u65e0\\u4efb\\u4f55\\u63d0\\u793a\\uff0cUI \\u53ea\\u663e\\u793a\\u8fd9\\u53e5\\u901a\\u7528\\u6587\\u6848\\u3002\\n\\n## \\u6839\\u56e0\\n\\n`index.js` \\u9876\\u5c42**\\u9759\\u6001** import \\u4e86\\u4e24\\u4e2a\\u5305\\uff1a\\n\\n```js\\n// index.js:21-22\\nimport z from '@deepseek-ai/schemastery'\\nimport { defineTool } from '@deepseek-ai/dsh-tools'\\n```\\n\\n\\u4f46 `package.json` \\u628a\\u5b83\\u4eec\\u58f0\\u660e\\u4e3a **optional peer**\\uff1a\\n\\n```json\\n\\\"peerDependencies\\\": {\\n  \\\"@deepseek-ai/dsh-llm\\\": \\\"*\\\",\\n  \\\"@deepseek-ai/dsh-tools\\\": \\\"*\\\",\\n  \\\"@deepseek-ai/schemastery\\\": \\\"*\\\"\\n},\\n\\\"peerDependenciesMeta\\\": {\\n  \\\"@deepseek-ai/dsh-tools\\\": { \\\"optional\\\": true }"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "awstem Unable to install on Windows server 2022",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"TryGhost/Ghost\", \"number\": 2022, \"title\": \"Markdown: Text Highlighting\", \"state\": \"closed\", \"opened_on\": \"2014-01-24\"}, {\"repository\": \"swagger-api/swagger-codegen\", \"number\": 2022, \"title\": \"Syntax error in generated JS client\", \"state\": \"closed\", \"opened_on\": \"2016-02-02\"}, {\"repository\": \"micropython/micropython\", \"number\": 2022, \"title\": \"Cant compile esp8266 port on OSX\", \"state\": \"closed\", \"opened_on\": \"2016-05-01\"}, {\"repository\": \"alibaba/druid\", \"number\": 2022, \"title\": \"SQL Parser\\u652f\\u6301\\u89e3\\u6790\\u8868\\u522b\\u540d\\u5417\\uff1f\", \"state\": \"open\", \"opened_on\": \"2017-09-29\"}, {\"repository\": \"twigphp/Twig\", \"number\": 2022, \"title\": \"Creating a variable named \\\"null\\\" is valid\", \"state\": \"closed\", \"opened_on\": \"2016-04-22\"}, {\"repository\": \"rundeck/rundeck\", \"number\": 2022, \"title\": \"Enhancement Proposal: Hashicorp Vault backend for Key \\\"Storage\\\"\", \"state\": \"closed\", \"opened_on\": \"2016-08-22\"}, {\"repository\": \"NativeScript/nativescript-cli\", \"number\": 2022, \"title\": \"LiveEdit restarts typescript projects\", \"state\": \"closed\", \"opened_on\": \"2016-08-30\"}, {\"repository\": \"scrapy/scrapy\", \"number\": 2022, \"title\": \"How should I save data to disk while crawling?\", \"state\": \"closed\", \"opened_on\": \"2016-06-01\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "electron-vite externalizeDepsPlugin string_decoder Cannot find package app.asar",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "string_decoder import \"string_decoder/\" trailing slash Cannot find package",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"mapbox/node-pre-gyp\", \"number\": 628, \"title\": \"tack Error: Cannot find module 'aws-sdk'\", \"state\": \"open\", \"opened_on\": \"2021-12-23\"}, {\"repository\": \"evanw/esbuild\", \"number\": 1921, \"title\": \"How to fix \\\"Dynamic require of \\\"os\\\" is not supported\\\"\", \"state\": \"open\", \"opened_on\": \"2022-01-07\"}, {\"repository\": \"NativeScript/nativescript-cli\", \"number\": 5513, \"title\": \"App doesn't build after ns clean\", \"state\": \"open\", \"opened_on\": \"2021-04-02\"}, {\"repository\": \"Urigo/Ionic2CLI-Meteor-WhatsApp\", \"number\": 124, \"title\": \"Uncaught TypeError: Cannot convert undefined or null to object with Android API 21 (5.0.x)\", \"state\": \"open\", \"opened_on\": \"2017-08-15\"}, {\"repository\": \"CKGrafico/Frontend-Boilerplates\", \"number\": 87, \"title\": \"nuxt cannot run dev\", \"state\": \"open\", \"opened_on\": \"2019-05-05\"}, {\"repository\": \"geovanisouza92/serverless-next\", \"number\": 4, \"title\": \"Unexpected character '#' when trying to deploy\", \"state\": \"open\", \"opened_on\": \"2018-02-26\"}, {\"repository\": \"dojo/meta\", \"number\": 263, \"title\": \"after installed dojo/cli, and running dojo command, the programe print \\\"Invalid response from npm search\\\"\", \"state\": \"open\", \"opened_on\": \"2018-08-03\"}, {\"repository\": \"BUPT/cad-board\", \"number\": 12, \"title\": \"npm test error\", \"state\": \"open\", \"opened_on\": \"2018-11-20\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "bundled ESM output imports 'string_decoder' as bare package, Cannot find package 'string_decoder' in packaged electron app",
+    "libraries": [
+     "alex8088/electron-vite",
+     "electron-userland/electron-builder",
+     "rollup/rollup",
+     "evanw/esbuild"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"vitejs/vite\", \"report\": \"ISSUE-18810\", \"title\": \"Vite 6 change in behavior with noExternal & imports that share name with node builtins\", \"state\": \"fixed\", \"reported_on\": \"2024-11-27\", \"closed_by\": [\"PR-18821\"], \"first_release_after_the_fix\": \"v6.0.2\", \"words_shared_with_your_description\": [\"imports\"]}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-10639\", \"title\": \"Tree shake doesnt work.\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2022-10-26\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-9409\", \"title\": \"Error while `tsconfig.json` hot update\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2022-07-28\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-22942\", \"title\": \"Different ESM-CJS interop for dynamic import in dev vs build\", \"state\": \"fixed\", \"reported_on\": \"2026-07-15\", \"closed_by\": [\"PR-22951\"], \"first_release_after_the_fix\": \"plugin-legacy@8.2.2\", \"words_shared_with_your_description\": [\"esm\"]}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-13298\", \"title\": \"Fail to require (in cjs) CSS modules from an npm package\", \"state\": \"fixed\", \"reported_on\": \"2023-05-22\", \"closed_by\": [\"PR-13519\"], \"first_release_after_the_fix\": \"plugin-legacy@4.0.5\", \"words_shared_with_your_description\": [\"package\"]}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-2"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "vitejs/vite",
+    "number": 18810
+   },
+   "result": "{\"title\": \"Vite 6 change in behavior with noExternal & imports that share name with node builtins\", \"state\": \"closed\", \"opened_on\": \"2024-11-27\", \"closed_on\": \"2024-11-29\", \"labels\": [\"p3-minor-bug\", \"feat: ssr\", \"regression\"], \"text\": \"### Describe the bug\\r\\n\\r\\nWhen using `build.ssr: true` and `ssr.noExternal: true`, and importing from a package with the same name as a node built-in, vite 6 appears to treat the package as external, but resolves the import path as if it was a package import.\\r\\n\\r\\nThis was happening in some nested dependencies of mine. `readable_stream` does `require('string_decoder/')` (presumably to force the import to use the package dependency over the node built-in).\\r\\n\\r\\nFrom what I can guess, it seems like there is a mismatch between two bits of code in the resolution logic. One part sees the package name \\\"string_decoder\\\" and sees that it matches a node built-in and so it gets flagged as external, however, when the import is resolved, it sees the / at the end and resolves to the main export in the output.\\r\\n\\r\\nInput:\\r\\n```ts\\r\\nimport { StringDecoder } from 'string_decoder/';\\r\\n```\\r\\n\\r\\nProduces:\\r\\n```ts\\r\\nimport { StringDecoder } from 'string_decoder/lib/string_decoder.js';\\r\\n```\\r\\n\\r\\nwhich is not a valid import from the node built-in, but also isn't bundled so this fails to execute at runtime if `string_decoder` is not present in `node_modules`.\\r\\n\\r\\nIn Vite 5, the `string_decoder` package dependency is bundled and included in the"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "vitejs/vite",
+    "issue": 18810,
+    "confidence": "medium",
+    "note": "Likely cause: Vite 6 treats the `string_decoder/` import (used by readable-stream) as external, so the build output leaves a bare `string_decoder` import. Node then fails with ERR_MODULE_NOT_FOUND in the packaged Electron main process. This is inferred from the error text. I did not find the reporter's project or confirm it uses Vite 6."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

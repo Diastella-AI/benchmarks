@@ -1,0 +1,64 @@
+{
+ "case": "case60",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "fastapi/fastapi",
+ "answer_issue": 4939,
+ "confidence": "medium",
+ "note": "The failure is a DELETE route that returns None with a 204 status. FastAPI then sends \"null\" with content-length 4, and h11 raises \"Too much data for declared Content-Length\". Issue 4939 describes the same setup: a DELETE with 204 that returns None and fails with a content-length error. Issue 2832 is a looser match. It covers the same \"null\" body with content-length 4, but it is about a GET and has no h11 error.",
+ "tool_calls": 4,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 8,
+  "output": 850,
+  "cache_read": 4014,
+  "cache_write": 6001
+ },
+ "cost_usd": 0.0239,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Too much data for declared Content-Length 204",
+    "repository": "tiangolo/fastapi"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "h11 LocalProtocolError Too much data for declared Content-Length status_code 204 returning None",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"encode/httpx\", \"report\": \"ISSUE-1482\", \"title\": \"Too much data for declared Content-Length when passing string with non-ascii characters via files parameter\", \"state\": \"fixed\", \"reported_on\": \"2021-02-24\", \"closed_by\": [\"PR-1537\"], \"first_release_after_the_fix\": \"0.18.0\", \"words_shared_with_your_description\": [\"too\", \"much\", \"data\", \"declared\", \"content\", \"length\"]}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-309\", \"title\": \"h11._util.LocalProtocolError: Too little data for declared Content-Length\", \"state\": \"fixed\", \"reported_on\": \"2019-09-03\", \"closed_by\": [\"PR-310\"], \"first_release_after_the_fix\": \"0.7.3\", \"words_shared_with_your_description\": [\"h11\", \"localprotocolerror\", \"too\", \"data\", \"declared\", \"content\", \"length\"]}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-2832\", \"title\": \"FastAPI always returns content, even if 204 no content status code is set.\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2021-02-18\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"content\", \"204\"]}, {\"library\": \"caddyserver/caddy\", \"report\": \"ISSUE-7250\", \"title\": \"Weird 206 status codes for precompressed brotli files\", \"state\": \"fixed\", \"reported_on\": \"2025-09-10\", \"closed_by\": [\"PR-7251\"], \"first_release_after_the_fix\": \"v2.11.1\", \"words_shared_with_your_description\": []}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-4939\", \"title\": \"Response content longer than Content-Length error for DELETE and No"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "fastapi/fastapi",
+    "number": 4939
+   },
+   "result": "{\"title\": \"Response content longer than Content-Length error for DELETE and NoContent\", \"state\": \"closed\", \"opened_on\": \"2022-05-23\", \"closed_on\": \"2022-09-03\", \"labels\": [\"bug\", \"answered\", \"reviewed\"], \"text\": \"### First Check\\r\\n\\r\\n- [X] I added a very descriptive title to this issue.\\r\\n- [X] I used the GitHub search to find a similar issue and didn't find it.\\r\\n- [X] I searched the FastAPI documentation, with the integrated search.\\r\\n- [X] I already searched in Google \\\"How to X in FastAPI\\\" and didn't find any information.\\r\\n- [X] I already read and followed all the tutorial in the docs and didn't find an answer.\\r\\n- [X] I already checked if it is not related to FastAPI but to [Pydantic](https://github.com/samuelcolvin/pydantic).\\r\\n- [X] I already checked if it is not related to FastAPI but to [Swagger UI](https://github.com/swagger-api/swagger-ui).\\r\\n- [X] I already checked if it is not related to FastAPI but to [ReDoc](https://github.com/Redocly/redoc).\\r\\n\\r\\n### Commit to Help\\r\\n\\r\\n- [X] I commit to help with one of those options \\ud83d\\udc46\\r\\n\\r\\n### Example Code\\r\\n\\r\\n```python\\r\\nfrom fastapi import FastAPI, status\\r\\n\\r\\napp = FastAPI()\\r\\n\\r\\n\\r\\n@app.delete(\\\"/\\\", status_code=status.HTTP_204_NO_CONTENT)\\r\\ndef read_root():\\r\\n    return None\\r\\n```\\r\\n\\r\\n\\r\\n### Description\\r\\n\\r\\nUpon requesting above code I got expected response but my logs shows that there is an error in uvicorn. The problem exists for DELETE method and NoContent response statu"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "fastapi/fastapi",
+    "number": 2832
+   },
+   "result": "{\"title\": \"FastAPI always returns content, even if 204 no content status code is set.\", \"state\": \"closed\", \"opened_on\": \"2021-02-18\", \"closed_on\": \"2022-09-14\", \"labels\": [\"bug\", \"answered\", \"reviewed\"], \"text\": \"### First check\\r\\n\\r\\n* [x] I added a very descriptive title to this issue.\\r\\n* [x] I used the GitHub search to find a similar issue and didn't find it.\\r\\n* [x] I searched the FastAPI documentation, with the integrated search.\\r\\n* [x] I already searched in Google \\\"How to X in FastAPI\\\" and didn't find any information.\\r\\n* [x] I already read and followed all the tutorial in the docs and didn't find an answer.\\r\\n* [x] I already checked if it is not related to FastAPI but to [Pydantic](https://github.com/samuelcolvin/pydantic).\\r\\n* [x] I already checked if it is not related to FastAPI but to [Swagger UI](https://github.com/swagger-api/swagger-ui).\\r\\n* [x] I already checked if it is not related to FastAPI but to [ReDoc](https://github.com/Redocly/redoc).\\r\\n* [x] After submitting this, I commit to one of:\\r\\n    * Read open issues with questions until I find 2 issues where I can help someone and add a comment to help there.\\r\\n    * I already hit the \\\"watch\\\" button in this repository to receive notifications and I commit to help at least 2 people that ask questions in the future.\\r\\n    * Implement a Pull Request for a confirmed bug.\\r\\n### Example\\r\\n\\r\\n```Python\\r\\nfrom fastapi import FastAPI\\r\\nfrom starlette.status import HTTP_204_NO_CONTENT\\r\\napp = Fast"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "fastapi/fastapi",
+    "issue": 4939,
+    "confidence": "medium",
+    "note": "The failure is a DELETE route that returns None with a 204 status. FastAPI then sends \"null\" with content-length 4, and h11 raises \"Too much data for declared Content-Length\". Issue 4939 describes the same setup: a DELETE with 204 that returns None and fails with a content-length error. Issue 2832 is a looser match. It covers the same \"null\" body with content-length 4, but it is about a GET and has no h11 error."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

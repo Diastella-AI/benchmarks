@@ -1,0 +1,950 @@
+{
+ "written_on": "2026-12-17",
+ "state": "run, repeated and scored",
+ "rules": "written on 17 December 2026 before any case was read or any session run:\n 1. Cases: from the 297 fair pairs of the published benchmark, those whose report has a text of its own (at least 80\n    characters beyond its title), whose title or first 1,500 characters show a failure (the pattern FAIL below) and\n    whose title is not a notice (the pattern NOTICE below). The twelve cases of the pilot are left out. The rest are\n    shuffled with the seed 20261217; at most 4 are taken for one library; the first 60 are the cases.\n 2. Before any session, the builder reads each case's report ONCE, without looking at the linked bug, and leaves out\n    any that is not a report of something failing (a question, a plan, a notice). Each reading is written in the\n    record with its reason. Nothing else may remove a case.\n 3. Each case is given to two sessions of the published test agent (scripts/test_agent/agent.py), which enforces its\n    own limits: 12 tool calls, the reporting project never shown. One arm has GitHub search only, the other GitHub\n    search and Diastella's lookup. The model is Claude Sonnet 5.5: the model the product's own agents use, and an\n    everyday model for coding agents.\n 4. RIGHT, as in the test agent: the library of the pair and one of its linked reports. \"None\" is not right.\n 5. THE BAR. A gain is SHOWN only if the second arm is right in more cases than the first and the 95% interval of the\n    difference, with whole libraries as the unit, excludes zero. Otherwise: not established (never \"does not help\").\n 6. Also counted, from the sessions' own records: in how many cases the lookup returned the linked report, and in how\n    many of those the session gave it as its answer.\n 7. Said beforehand: one model; the pairs are links, not always causes, even after rule 2; the lookup is the live\n    service, which holds each library's reports as they stand today; about sixty cases can show a difference of\n    fifteen points or more and cannot show a small one; the 24 libraries have been looked at before.\n 8. It spends API credit. The first two sessions are run alone, their cost is said, and the rest are run only after\n    the founder's word, under a limit in dollars that stops the run.",
+ "fair_pairs": 297,
+ "pairs_meeting_rule_1": 158,
+ "cases_drawn": [
+  "case01",
+  "case02",
+  "case03",
+  "case04",
+  "case05",
+  "case06",
+  "case07",
+  "case08",
+  "case09",
+  "case10",
+  "case11",
+  "case12",
+  "case13",
+  "case14",
+  "case15",
+  "case16",
+  "case17",
+  "case18",
+  "case19",
+  "case20",
+  "case21",
+  "case22",
+  "case23",
+  "case24",
+  "case25",
+  "case26",
+  "case27",
+  "case28",
+  "case29",
+  "case30",
+  "case31",
+  "case32",
+  "case33",
+  "case34",
+  "case35",
+  "case36",
+  "case37",
+  "case38",
+  "case39",
+  "case40",
+  "case41",
+  "case42",
+  "case43",
+  "case44",
+  "case45",
+  "case46",
+  "case47",
+  "case48",
+  "case49",
+  "case50",
+  "case51",
+  "case52",
+  "case53",
+  "case54",
+  "case55",
+  "case56",
+  "case57",
+  "case58",
+  "case59",
+  "case60"
+ ],
+ "cases_for_each_library": {
+  "argoproj/argo-cd": 1,
+  "caddyserver/caddy": 4,
+  "celery/celery": 2,
+  "cli/cli": 3,
+  "dapr/dapr": 4,
+  "encode/httpx": 4,
+  "fastapi/fastapi": 2,
+  "grafana/k6": 4,
+  "kornia/kornia": 3,
+  "kubeflow/pipelines": 1,
+  "nestjs/nest": 3,
+  "open-telemetry/opentelemetry-demo": 2,
+  "pydantic/pydantic": 4,
+  "pytest-dev/pytest": 4,
+  "scrapy/scrapy": 3,
+  "sveltejs/svelte": 4,
+  "tokio-rs/tokio": 4,
+  "traefik/traefik": 4,
+  "vitejs/vite": 4
+ },
+ "model": "Claude Sonnet 5.5",
+ "rule_2_the_reading": {
+  "read_on": "2026-12-17",
+  "read_by": "the builder, each report once, title and first 400 to 430 characters, without the linked bug or the library's name on screen",
+  "left_out": {
+   "case05": "a request for a feature (a way to add an import map), not a report of something failing",
+   "case08": "a question about how to handle a prompt for a passcode, not a failure",
+   "case17": "a proposal for a new property of spans, not a failure",
+   "case20": "an observation that a version number is fixed in the code; nothing is reported as failing",
+   "case25": "a work item planning how tests should be isolated, not a user's report of a failure",
+   "case47": "a notice that a library changed its name, with a suggestion to upgrade",
+   "case48": "a follow-up task filed from a plan, describing what would go wrong if a change were undone",
+   "case50": "a follow-up task filed from a plan, as case48"
+  },
+  "kept": 52,
+  "note": "Two of the kept cases (case39, case60) report the same error in two chapters of one project; rule 2 allows nothing but a non-failure to be removed, so both stay."
+ },
+ "rule_8_as_applied": "The founder was told an estimate of about 5 dollars and answered 'yes go ahead with the agent experiment'. The first two sessions are still run alone and their cost read; the rest follow without a second question only if the whole run projects to 5 dollars or less, under a limit that stops it there. Above that, it stops and he is asked.",
+ "result": {
+  "scored_on": "2026-12-17",
+  "cases_with_both_sessions": 52,
+  "github_only": {
+   "sessions": 52,
+   "right": 7,
+   "named_another_report": 13,
+   "answered_none": 32,
+   "tool_calls": 461,
+   "cost_usd": 1.5
+  },
+  "github_and_diastella": {
+   "sessions": 52,
+   "right": 12,
+   "named_another_report": 11,
+   "answered_none": 29,
+   "tool_calls": 407,
+   "cost_usd": 1.62
+  },
+  "right_only_with_diastella": 7,
+  "right_only_without": 2,
+  "both_right": 5,
+  "neither_right": 38,
+  "difference_in_right_answers": 0.0962,
+  "interval_95_by_library": [
+   0.0192,
+   0.1905
+  ],
+  "the_lookup_returned_the_linked_report_in": 20,
+  "note_on_that_count": "a lower count: a session's record keeps the first 1,500 characters of each tool result, so a linked report further down an answer is not seen here",
+  "and_the_session_gave_it_as_its_answer_in": 8,
+  "how_sessions_ended": {
+   "answered": 104
+  },
+  "the_bar": "a gain is shown",
+  "by_case": [
+   {
+    "case": "case01",
+    "library": "tokio-rs/tokio",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case02",
+    "library": "traefik/traefik",
+    "a": false,
+    "b": true,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case03",
+    "library": "sveltejs/svelte",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case04",
+    "library": "grafana/k6",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case06",
+    "library": "sveltejs/svelte",
+    "a": false,
+    "b": true,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case07",
+    "library": "pytest-dev/pytest",
+    "a": true,
+    "b": true,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case09",
+    "library": "kornia/kornia",
+    "a": false,
+    "b": true,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case10",
+    "library": "vitejs/vite",
+    "a": false,
+    "b": true,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case11",
+    "library": "grafana/k6",
+    "a": true,
+    "b": true,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case12",
+    "library": "sveltejs/svelte",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case13",
+    "library": "encode/httpx",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case14",
+    "library": "encode/httpx",
+    "a": true,
+    "b": true,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case15",
+    "library": "encode/httpx",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case16",
+    "library": "pydantic/pydantic",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case18",
+    "library": "nestjs/nest",
+    "a": false,
+    "b": true,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case19",
+    "library": "vitejs/vite",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case21",
+    "library": "caddyserver/caddy",
+    "a": false,
+    "b": true,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case22",
+    "library": "sveltejs/svelte",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case23",
+    "library": "scrapy/scrapy",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case24",
+    "library": "pydantic/pydantic",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case26",
+    "library": "celery/celery",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case27",
+    "library": "pytest-dev/pytest",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case28",
+    "library": "grafana/k6",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case29",
+    "library": "pytest-dev/pytest",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case30",
+    "library": "pytest-dev/pytest",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case31",
+    "library": "celery/celery",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case32",
+    "library": "tokio-rs/tokio",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case33",
+    "library": "scrapy/scrapy",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case34",
+    "library": "vitejs/vite",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case35",
+    "library": "caddyserver/caddy",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case36",
+    "library": "tokio-rs/tokio",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case37",
+    "library": "pydantic/pydantic",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case38",
+    "library": "caddyserver/caddy",
+    "a": false,
+    "b": true,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case39",
+    "library": "fastapi/fastapi",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case40",
+    "library": "caddyserver/caddy",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case41",
+    "library": "tokio-rs/tokio",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case42",
+    "library": "kubeflow/pipelines",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case43",
+    "library": "traefik/traefik",
+    "a": true,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case44",
+    "library": "cli/cli",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case45",
+    "library": "kornia/kornia",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case46",
+    "library": "open-telemetry/opentelemetry-demo",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case49",
+    "library": "argoproj/argo-cd",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case51",
+    "library": "dapr/dapr",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case52",
+    "library": "dapr/dapr",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case53",
+    "library": "traefik/traefik",
+    "a": true,
+    "b": true,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case54",
+    "library": "grafana/k6",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case55",
+    "library": "nestjs/nest",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case56",
+    "library": "dapr/dapr",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case57",
+    "library": "dapr/dapr",
+    "a": true,
+    "b": true,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case58",
+    "library": "nestjs/nest",
+    "a": true,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case59",
+    "library": "scrapy/scrapy",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case60",
+    "library": "fastapi/fastapi",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   }
+  ],
+  "read_after_scoring_not_part_of_the_bar": {
+   "sign_test_on_the_nine_cases_where_the_arms_differ": "7 against 2; two-sided p = 0.18, which does not reach the usual 0.05. The bar written beforehand (rule 5) is the interval by library, and it is met; both are said together wherever this result is quoted.",
+   "where_the_gain_came_from": "in 6 of the 7 cases right only with the lookup, the lookup's answer held the linked report; they lie in six libraries (traefik, svelte, kornia, vite, nest, caddy twice)",
+   "the_lookup_returned_the_linked_report_and_the_session_did_not_give_it": 12,
+   "sessions_that_tried_to_open_the_reporting_projects_own_issue": "2 in each arm; the test agent refused each time",
+   "sessions_in_the_second_arm_that_asked_the_lookup": "51 of 52, 66 lookups in all",
+   "spent_usd": 3.11,
+   "model": "claude-sonnet-5-5",
+   "one_run": "each case was run once in each arm; a model's answers vary from run to run, and this was not repeated"
+  }
+ },
+ "the_repeat": {
+  "scored_on": "2026-12-17",
+  "cases_with_both_sessions": 52,
+  "github_only": {
+   "sessions": 52,
+   "right": 6,
+   "named_another_report": 14,
+   "answered_none": 32,
+   "tool_calls": 451,
+   "cost_usd": 1.43
+  },
+  "github_and_diastella": {
+   "sessions": 52,
+   "right": 9,
+   "named_another_report": 14,
+   "answered_none": 29,
+   "tool_calls": 414,
+   "cost_usd": 1.64
+  },
+  "right_only_with_diastella": 4,
+  "right_only_without": 1,
+  "both_right": 5,
+  "neither_right": 42,
+  "difference_in_right_answers": 0.0577,
+  "interval_95_by_library": [
+   -0.0364,
+   0.16
+  ],
+  "the_lookup_returned_the_linked_report_in": 21,
+  "note_on_that_count": "a lower count: a session's record keeps the first 1,500 characters of each tool result, so a linked report further down an answer is not seen here",
+  "and_the_session_gave_it_as_its_answer_in": 5,
+  "how_sessions_ended": {
+   "answered": 104
+  },
+  "the_bar": "not established",
+  "by_case": [
+   {
+    "case": "case01",
+    "library": "tokio-rs/tokio",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case02",
+    "library": "traefik/traefik",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case03",
+    "library": "sveltejs/svelte",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case04",
+    "library": "grafana/k6",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case06",
+    "library": "sveltejs/svelte",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case07",
+    "library": "pytest-dev/pytest",
+    "a": true,
+    "b": true,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case09",
+    "library": "kornia/kornia",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case10",
+    "library": "vitejs/vite",
+    "a": false,
+    "b": true,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case11",
+    "library": "grafana/k6",
+    "a": true,
+    "b": true,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case12",
+    "library": "sveltejs/svelte",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case13",
+    "library": "encode/httpx",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case14",
+    "library": "encode/httpx",
+    "a": true,
+    "b": true,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case15",
+    "library": "encode/httpx",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case16",
+    "library": "pydantic/pydantic",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case18",
+    "library": "nestjs/nest",
+    "a": false,
+    "b": true,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case19",
+    "library": "vitejs/vite",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case21",
+    "library": "caddyserver/caddy",
+    "a": false,
+    "b": true,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case22",
+    "library": "sveltejs/svelte",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case23",
+    "library": "scrapy/scrapy",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case24",
+    "library": "pydantic/pydantic",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case26",
+    "library": "celery/celery",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case27",
+    "library": "pytest-dev/pytest",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case28",
+    "library": "grafana/k6",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case29",
+    "library": "pytest-dev/pytest",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case30",
+    "library": "pytest-dev/pytest",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case31",
+    "library": "celery/celery",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case32",
+    "library": "tokio-rs/tokio",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case33",
+    "library": "scrapy/scrapy",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case34",
+    "library": "vitejs/vite",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case35",
+    "library": "caddyserver/caddy",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case36",
+    "library": "tokio-rs/tokio",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case37",
+    "library": "pydantic/pydantic",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case38",
+    "library": "caddyserver/caddy",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case39",
+    "library": "fastapi/fastapi",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case40",
+    "library": "caddyserver/caddy",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case41",
+    "library": "tokio-rs/tokio",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case42",
+    "library": "kubeflow/pipelines",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case43",
+    "library": "traefik/traefik",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case44",
+    "library": "cli/cli",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case45",
+    "library": "kornia/kornia",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case46",
+    "library": "open-telemetry/opentelemetry-demo",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case49",
+    "library": "argoproj/argo-cd",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case51",
+    "library": "dapr/dapr",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case52",
+    "library": "dapr/dapr",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case53",
+    "library": "traefik/traefik",
+    "a": true,
+    "b": true,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case54",
+    "library": "grafana/k6",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case55",
+    "library": "nestjs/nest",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case56",
+    "library": "dapr/dapr",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case57",
+    "library": "dapr/dapr",
+    "a": true,
+    "b": true,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case58",
+    "library": "nestjs/nest",
+    "a": false,
+    "b": true,
+    "the_lookup_returned_the_linked_report": false
+   },
+   {
+    "case": "case59",
+    "library": "scrapy/scrapy",
+    "a": false,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   },
+   {
+    "case": "case60",
+    "library": "fastapi/fastapi",
+    "a": true,
+    "b": false,
+    "the_lookup_returned_the_linked_report": true
+   }
+  ],
+  "the_bar_for_a_repeat": "not repeated",
+  "read_after_scoring_not_part_of_the_bar": {
+   "how_the_repeat_was_run": "two processes, as the first run. Each stopped once on a network timeout while asking GitHub; it was started again and ran only the sessions not yet kept. Nothing about a case, the agent or the lookup was changed (rule 9). The session in progress at each stop was lost and run afresh.",
+   "spent_usd": 3.07,
+   "sign_test_over_both_runs": "right only with the lookup in 11 sessions pairs, only without in 3; two-sided p = 0.057. The two runs share their cases, so this is not a test of 14 independent cases; the interval by library in both_runs_together is the stated measure."
+  }
+ },
+ "both_runs_together": {
+  "cases": 52,
+  "right_answers_of_all_sessions": {
+   "github_only": 13,
+   "github_and_diastella": 21,
+   "sessions_in_each_arm": 104
+  },
+  "difference_in_the_share_right": 0.0769,
+  "interval_95_by_library": [
+   0.0089,
+   0.1556
+  ],
+  "cases_right_only_with_the_lookup_in_the_first_run": 7,
+  "of_those_right_only_with_the_lookup_again": 3,
+  "of_those_right_with_the_lookup_again_whatever_the_other_arm_did": 3,
+  "cases_where_an_arm_gave_a_different_verdict_in_the_two_runs": {
+   "github_only": 3,
+   "github_and_diastella": 5
+  }
+ },
+ "in_one_sentence": "Over two runs of 52 real failures a coding agent (Claude Sonnet 5.5) named the linked bug in 21 of 104 sessions with the lookup and in 13 of 104 with GitHub search alone. The first run met the bar set beforehand (12 against 7); the repeat alone did not (9 against 6, interval -3.6 to 16.0 points); both runs together do, narrowly (7.7 points, interval by library 0.9 to 15.6). Of the seven cases gained in the first run, three were gained again.",
+ "spent_usd_in_all": 6.18
+}

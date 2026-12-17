@@ -1,0 +1,130 @@
+{
+ "case": "case01",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "medium",
+ "note": "The report looks like a question or bug in mio's own poll(2) selector on Solaris. A comment refers to a WakerRegistrar that doesn't exist in the code. I found no upstream issue in a dependency that explains it. Searches of mio's issues and the known-bugs lookup returned nothing relevant.",
+ "tool_calls": 12,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 1607,
+  "cache_read": 17470,
+  "cache_write": 5210
+ },
+ "cost_usd": 0.0309,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "WakerRegistrar poll selector reregister Solaris",
+    "repository": "tokio-rs/mio"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "WakerRegistrar mentioned in comment is not present; poll selector Solaris does not reregister, IoSourceState",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-5551\", \"title\": \"`tokio::time::Interval::poll_tick(...)` scheduling a wake-up even when returning `Poll::Ready(...)`?\", \"state\": \"fixed\", \"reported_on\": \"2023-03-16\", \"closed_by\": [\"PR-5553\"], \"first_release_after_the_fix\": \"tokio-1.27.0\", \"words_shared_with_your_description\": [\"poll\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-6996\", \"title\": \"external executor block_on and yield defer do not work together\", \"state\": \"fixed\", \"reported_on\": \"2024-11-29\", \"closed_by\": [\"PR-6999\"], \"first_release_after_the_fix\": \"tokio-1.42.0\", \"words_shared_with_your_description\": []}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7144\", \"title\": \"Panic: pidfd is ready to read, the process should have exited\", \"state\": \"fixed\", \"reported_on\": \"2025-02-07\", \"closed_by\": [\"PR-7494\"], \"first_release_after_the_fix\": \"tokio-1.43.2\", \"words_shared_with_your_description\": []}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-5429\", \"title\": \"Possible deadlock when a waker is replaced\", \"state\": \"fixed\", \"reported_on\": \"2023-02-06\", \"closed_by\": [\"PR-5471\"], \"first_release_after_the_fix\": \"tokio-1.26.0\", \"words_shared_with_your_description\": []}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-5923\", \"title\": \"Quadratic slowdown in latency of `tokio::sync::broadcast::Sender::send` as the number of `Receiver`s increases, when each receiver is running in its own single-threaded runtime\", \"state\": \"fixed\", \"reported_on\": \"2023-08-09\", \"clos"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "WakerRegistrar",
+    "repository": "tokio-rs/mio"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "WakerRegistrar is not present IoSourceState reregister",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "poll selector reregister",
+    "repository": "tokio-rs/mio"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "mio Solaris poll",
+    "repository": "tokio-rs/mio"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Solaris",
+    "repository": "tokio-rs/mio"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "poll(2) selector",
+    "repository": "tokio-rs/mio"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "mio Solaris reregister WakerRegistrar jasta",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "mio poll selector",
+    "repository": "tokio-rs/mio"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "mio",
+    "repository": "tokio-rs/mio"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "mio poll selector on Solaris does not reregister interest after event triggered",
+    "libraries": [
+     "tokio-rs/mio"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-5866\", \"title\": \"Possibly fragile coordination between mio and tokio for Windows event-triggered simulation\", \"state\": \"fixed\", \"reported_on\": \"2023-07-13\", \"closed_by\": [\"PR-6668\"], \"first_release_after_the_fix\": \"tokio-1.39.0\", \"words_shared_with_your_description\": [\"mio\", \"event\", \"triggered\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-5551\", \"title\": \"`tokio::time::Interval::poll_tick(...)` scheduling a wake-up even when returning `Poll::Ready(...)`?\", \"state\": \"fixed\", \"reported_on\": \"2023-03-16\", \"closed_by\": [\"PR-5553\"], \"first_release_after_the_fix\": \"tokio-1.27.0\", \"words_shared_with_your_description\": [\"poll\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-6805\", \"title\": \"Short-write optimization is not valid on ESP32\", \"state\": \"fixed\", \"reported_on\": \"2024-08-29\", \"closed_by\": [\"PR-7872\"], \"first_release_after_the_fix\": \"tokio-1.50.0\", \"words_shared_with_your_description\": []}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-6632\", \"title\": \"Unreadable `AsyncFd` cannot be polled correctly with `Interest::READABLE` with epoll on Linux\", \"state\": \"open\", \"reported_on\": \"2024-06-12\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"interest\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-5631\", \"title\": \"poll returns readable, but there is no reader\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2023-04-18\", \"closed_by\": [], \"first_release_af"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "medium",
+    "note": "The report looks like a question or bug in mio's own poll(2) selector on Solaris. A comment refers to a WakerRegistrar that doesn't exist in the code. I found no upstream issue in a dependency that explains it. Searches of mio's issues and the known-bugs lookup returned nothing relevant."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

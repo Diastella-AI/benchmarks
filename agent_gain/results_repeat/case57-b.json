@@ -1,0 +1,64 @@
+{
+ "case": "case57",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "dapr/dapr",
+ "answer_issue": 7383,
+ "confidence": "medium",
+ "note": "dapr/dapr#7383 has the same text. It reports the same SocketException \"Can't assign requested address\" and the same Dapr publish failure with gRPC Unavailable, on macOS with ~7 dotnet APIs and Dapr 1.12.3. The closed issue has no linked fix. A comment suggests setting DAPR_HOST_IP and reinstalling Dapr. The same comment says this issue duplicates one in dapr/dotnet-sdk, but I didn't find that one with search. I haven't confirmed which repository the failing report itself belongs to.",
+ "tool_calls": 4,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 10,
+  "output": 1153,
+  "cache_read": 8088,
+  "cache_write": 4240
+ },
+ "cost_usd": 0.023,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "macOS SocketException: Can't assign requested address, Dapr publish failed Grpc RpcException Unavailable Error connecting to subchannel",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"dapr/dapr\", \"report\": \"ISSUE-7383\", \"title\": \"macOS Sonoma 14.2.1 - SocketException: Can't assign requested address\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-01-15\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"macos\", \"socketexception\", \"assign\", \"requested\", \"address\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8657\", \"title\": \"Dapr sidecar fails when working with the scheduler and placement\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-04-09\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8276\", \"title\": \"Dapr fails to reconnect to rabbitmq cluster defined as pubsub component\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-11-13\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"grafana/k6\", \"report\": \"ISSUE-4776\", \"title\": \"Issue with gRPC in k6 v1.0.0\", \"state\": \"open\", \"reported_on\": \"2025-05-08\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"grpc\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-10335\", \"title\": \"Pub/Sub error use of closed network connection not seen in previous released, 1.13 tests ok\", \"state\": \"fixed\", \"reported_on\": \"2026-08-10\", \"closed_by\": [\"PR-10336\"], \"first_release_after_the_fix\": \"v1.18.3\", \"words_shared_with_your_descr"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "macOS SocketException Can't assign requested address Unavailable Error connecting to subchannel",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"dapr/dapr\", \"number\": 7383, \"title\": \"macOS Sonoma 14.2.1 - SocketException: Can't assign requested address\", \"state\": \"closed\", \"opened_on\": \"2024-01-15\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "dapr/dapr",
+    "number": 7383
+   },
+   "result": "{\"title\": \"macOS Sonoma 14.2.1 - SocketException: Can't assign requested address\", \"state\": \"closed\", \"opened_on\": \"2024-01-15\", \"closed_on\": \"2024-03-22\", \"labels\": [\"kind/bug\", \"stale\"], \"text\": \"## In what area(s)?\\r\\n\\r\\n/area runtime\\r\\n\\r\\n## What version of Dapr?\\r\\n\\r\\n1.12.3\\r\\n\\r\\n## Expected Behavior\\r\\n\\r\\nSuccessful operation publishing.\\r\\n\\r\\n## Actual Behavior\\r\\n\\r\\nOS: macOS Sonoma 14.2.1\\r\\n\\r\\nI'm running ~7 dotnet APIs locally that use Dapr. Sometimes I have problems with the Internet (ERR_ADDRESS_INVALID) when all services are running, besides this, it happens that the publication of Dapr events fails.\\r\\n\\r\\nPlease tell me the problem and how it can be fixed.\\r\\n\\r\\nException:\\r\\n`Publish operation failed: the Dapr endpoint indicated a failure.`\\r\\nInner Exception:\\r\\n`Status(StatusCode=\\\\\\\"Unavailable\\\\\\\", Detail=\\\\\\\"Error connecting to subchannel.\\\\\\\", DebugException=\\\\\\\"System.Net.Sockets.SocketException: Can't assign requested address\\\\\\\")`\\r\\nStack trace:\\r\\n`at Dapr.Client.DaprClientGrpc.MakePublishRequest(String pubsubName, String topicName, ByteString content, Dictionary2 metadata, String dataContentType, CancellationToken cancellationToken)`.\\r\\n\\r\\n\\r\\n## Steps to Reproduce the Problem\\r\\n\\r\\nRun many dotnet API services at one time on macOS.\\r\\n\\r\\n## Release Note\\r\\n\\r\\nRELEASE NOTE: **FIX** Bug in runtime or help with solution.\\r\\n\", \"first_comments\": [\"This issue has been automatically marked as stale because it has not had activity in the"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "SocketException Can't assign requested address macOS publish",
+    "repository": "dapr/dotnet-sdk"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "dapr/dapr",
+    "issue": 7383,
+    "confidence": "medium",
+    "note": "dapr/dapr#7383 has the same text. It reports the same SocketException \"Can't assign requested address\" and the same Dapr publish failure with gRPC Unavailable, on macOS with ~7 dotnet APIs and Dapr 1.12.3. The closed issue has no linked fix. A comment suggests setting DAPR_HOST_IP and reinstalling Dapr. The same comment says this issue duplicates one in dapr/dotnet-sdk, but I didn't find that one with search. I haven't confirmed which repository the failing report itself belongs to."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

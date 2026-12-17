@@ -1,0 +1,80 @@
+{
+ "case": "case11",
+ "arm": "a",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "grafana/k6",
+ "answer_issue": 4239,
+ "confidence": "medium",
+ "note": "Issue 4239 describes the same symptom: the context is done before the IterEnd events are processed, and the test aborts. It was reported from CI and is a race. The reporter here sees it with ramping VUs. I read only the opening text and the one closing comment, so I haven't confirmed the cause is the same.",
+ "tool_calls": 6,
+ "asked_diastella": 0,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 12,
+  "output": 793,
+  "cache_read": 14266,
+  "cache_write": 6222
+ },
+ "cost_usd": 0.0249,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Context is done before all 'IterEnd' events were processed",
+    "repository": "grafana/k6"
+   },
+   "result": "[{\"repository\": \"grafana/k6\", \"number\": 4323, \"title\": \"Executor error \\\"could not get a VU from the buffer\\\" when UI test is running too long\", \"state\": \"open\", \"opened_on\": \"2024-06-25\"}, {\"repository\": \"grafana/k6\", \"number\": 4239, \"title\": \"`IterEnd` event handling leads to test abort (racy)\", \"state\": \"closed\", \"opened_on\": \"2024-07-10\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Context is done before all 'IterEnd' events were processed",
+    "repository": "grafana/xk6-browser"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "grafana/k6",
+    "number": 4239
+   },
+   "result": "{\"title\": \"`IterEnd` event handling leads to test abort (racy)\", \"state\": \"closed\", \"opened_on\": \"2024-07-10\", \"closed_on\": \"2026-09-22\", \"labels\": [\"bug\", \"triage\", \"area: browser\"], \"text\": \"### What?\\n\\nSometimes `context` is done before `IterEnd` events are processed. This leads to a test abort.\\n\\nFor more information, here's the full debug log of [a Github CI test run](https://github.com/grafana/xk6-browser/actions/runs/9868967933/job/27251868196).\\n\\n<details>\\n <summary>Click here to see the log.</summary>\\n\\n```bash\\n+ '[' Windows == Linux ']'\\n+ export K6_BROWSER_HEADLESS=true\\n+ K6_BROWSER_HEADLESS=true\\n+ for f in examples/*.js\\n+ '[' examples/colorscheme.js == examples/hosts.js ']'\\n+ ./k6extension run -q examples/colorscheme.js\\n##[debug]Re-evaluate condition on job cancellation for step: 'Run E2E tests'.\\ntime=\\\"2024-07-10T06:05:33Z\\\" level=info msg=\\\"dark-mode-toggle-1 changed the color scheme to dark\\\" browser_source=console-api source=browser\\ntime=\\\"2024-07-10T06:05:33Z\\\" level=info msg=\\\"Not remembering the last selected mode.\\\" browser_source=console-api source=browser\\ntime=\\\"2024-07-10T06:05:33Z\\\" level=info msg=\\\"dark-mode-toggle-2 changed the color scheme to dark\\\" browser_source=console-api source=browser\\ntime=\\\"2024-07-10T06:05:33Z\\\" level=info msg=\\\"Not remembering the last selected mode.\\\" browser_source=console-api source=browser\\ntime=\\\"2024-07-10T06:05:33Z\\\" level=info msg=\\\"dark-mode-toggle-3 changed the color scheme to dark\\\" browser_source="
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "grafana/k6",
+    "number": 4323
+   },
+   "result": "{\"title\": \"Executor error \\\"could not get a VU from the buffer\\\" when UI test is running too long\", \"state\": \"open\", \"opened_on\": \"2024-06-25\", \"closed_on\": null, \"labels\": [\"bug\", \"triage\", \"area: browser\", \"stale\"], \"text\": \"### Brief summary\\r\\n\\r\\nI have multiple ui scenarios setup to run one after another with maxDuration and gracefulStop. If some scenario is stuck on something, it is not killed and the next scenario doesn't run due to an executor error. See attached script and terminal output for details.\\r\\n\\r\\n\\r\\n### k6 version\\r\\n\\r\\nk6 v0.51.0 (go1.22.3, darwin/arm64)\\r\\n\\r\\n### OS\\r\\n\\r\\nmacOS Sonoma 14.4.1\\r\\n\\r\\n### Docker version and image (if applicable)\\r\\n\\r\\n_No response_\\r\\n\\r\\n### Steps to reproduce the problem\\r\\n\\r\\nRun this script via `K6_BROWSER_HEADLESS=false k6 run browser.js` \\r\\n\\r\\nbrowser.js:\\r\\n```\\r\\nimport { browser } from \\\"k6/experimental/browser\\\";\\r\\n\\r\\nexport const options = {\\r\\n  scenarios: {\\r\\n    ui1: {\\r\\n      executor: \\\"per-vu-iterations\\\",\\r\\n      exec: \\\"u1\\\",\\r\\n      iterations: 1,\\r\\n      maxDuration: \\\"5s\\\",\\r\\n      gracefulStop: \\\"5s\\\",\\r\\n      vus: 1,\\r\\n      options: {\\r\\n        browser: {\\r\\n          type: \\\"chromium\\\",\\r\\n        },\\r\\n      },\\r\\n    },\\r\\n\\r\\n    ui2: {\\r\\n      executor: \\\"per-vu-iterations\\\",\\r\\n      exec: \\\"u2\\\",\\r\\n      iterations: 1,\\r\\n      maxDuration: \\\"5s\\\",\\r\\n      gracefulStop: \\\"5s\\\",\\r\\n      startTime: \\\"15s\\\",\\r\\n      vus: 1,\\r\\n      options: {\\r\\n        browser: {\\r\\n "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "IterEnd events ramping-vus browser context done",
+    "repository": "grafana/k6"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "IterEnd event browser",
+    "repository": "grafana/k6"
+   },
+   "result": "[{\"repository\": \"grafana/k6\", \"number\": 4243, \"title\": \"Incorrect error message when docker image ran on ARM machine\", \"state\": \"open\", \"opened_on\": \"2023-09-04\"}, {\"repository\": \"grafana/k6\", \"number\": 4370, \"title\": \"\\\"launching browser: browser process ended unexpectedly\\\"\", \"state\": \"open\", \"opened_on\": \"2023-06-05\"}, {\"repository\": \"grafana/k6\", \"number\": 4323, \"title\": \"Executor error \\\"could not get a VU from the buffer\\\" when UI test is running too long\", \"state\": \"open\", \"opened_on\": \"2024-06-25\"}, {\"repository\": \"grafana/k6\", \"number\": 4239, \"title\": \"`IterEnd` event handling leads to test abort (racy)\", \"state\": \"closed\", \"opened_on\": \"2024-07-10\"}, {\"repository\": \"grafana/k6\", \"number\": 4240, \"title\": \"BrowserContext can't be created for reused VUs\", \"state\": \"closed\", \"opened_on\": \"2023-10-15\"}]"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "grafana/k6",
+    "issue": 4239,
+    "confidence": "medium",
+    "note": "Issue 4239 describes the same symptom: the context is done before the IterEnd events are processed, and the test aborts. It was reported from CI and is a race. The reporter here sees it with ramping VUs. I read only the opening text and the one closing comment, so I haven't confirmed the cause is the same."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

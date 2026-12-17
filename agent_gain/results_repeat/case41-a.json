@@ -1,0 +1,56 @@
+{
+ "case": "case41",
+ "arm": "a",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "medium",
+ "note": "The deadlock comes from the project's own code. It calls a blocking flume recv inside an async task, and that blocks a tokio worker thread that has an async walredo task in its LIFO slot. I didn't find an open library bug that explains it. tokio-rs/tokio#4730 is the closest match. Its maintainers said it is not a tokio bug, and it describes a different case, so I didn't name it.",
+ "tool_calls": 3,
+ "asked_diastella": 0,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 8,
+  "output": 758,
+  "cache_read": 3012,
+  "cache_write": 3631
+ },
+ "cost_usd": 0.017,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "LIFO slot task blocked deadlock block_on worker thread",
+    "repository": "tokio-rs/tokio"
+   },
+   "result": "[{\"repository\": \"tokio-rs/tokio\", \"number\": 8085, \"title\": \"Improved experience using Tokio for both CPU-bound work and I/O work on the same machine\", \"state\": \"open\", \"opened_on\": \"2026-04-25\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 8065, \"title\": \"Performance regression on high-QPS short-handler workloads since 1.51.0\", \"state\": \"closed\", \"opened_on\": \"2026-04-18\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 4730, \"title\": \"One bad task can halt all executor progress forever\", \"state\": \"closed\", \"opened_on\": \"2022-05-31\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Blocking throughout pageserver in async contexts",
+    "repository": "neondatabase/neon"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "tokio-rs/tokio",
+    "number": 4730
+   },
+   "result": "{\"title\": \"One bad task can halt all executor progress forever\", \"state\": \"closed\", \"opened_on\": \"2022-05-31\", \"closed_on\": \"2024-01-30\", \"labels\": [\"C-bug\", \"A-tokio\", \"M-runtime\"], \"text\": \"**Version**\\r\\nTested 1.16, 1.17, 1.18.2\\r\\n\\r\\n**Platform**\\r\\nConfirmed on Linux amd64 and M1 Mac\\r\\n\\r\\n**Description**\\r\\n\\r\\nIf one task gets stuck in a busy loop, or doing blocking IO, it can prevent all other tasks from being polled forever, even with the `multi_thread` executor.  All that seems to be required is for the bad task to jump threads once, which seems to happen fairly randomly.\\r\\n\\r\\nThis is a serious issue because:\\r\\n1. it can run for months without triggering, only for your whole program to freeze without being obvious as to why\\r\\n2. in any non-trivial program, you'll have enough tasks and dependencies that you can't reasonably guarantee none will ever block/busy loop\\r\\n\\r\\nI tried this code:\\r\\n\\r\\n```rs\\r\\nuse std::thread;\\r\\nuse std::time::Duration;\\r\\n\\r\\n//#[tokio::main]\\r\\n#[tokio::main(flavor = \\\"multi_thread\\\", worker_threads = 32)]\\r\\nasync fn main() {\\r\\n    let mut handles = Vec::new();\\r\\n\\r\\n    handles.push(tokio::spawn({\\r\\n        async {\\r\\n            loop {\\r\\n                println!(\\\"{:?}: good still alive\\\", thread::current().id());\\r\\n                tokio::time::sleep(Duration::from_secs(10)).await;\\r\\n            }\\r\\n        }\\r\\n    }));\\r\\n    handles.push(tokio::spawn({\\r\\n        async {\\r\\n            let orig_thread_id = format!(\\"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "medium",
+    "note": "The deadlock comes from the project's own code. It calls a blocking flume recv inside an async task, and that blocks a tokio worker thread that has an async walredo task in its LIFO slot. I didn't find an open library bug that explains it. tokio-rs/tokio#4730 is the closest match. Its maintainers said it is not a tokio bug, and it describes a different case, so I didn't name it."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

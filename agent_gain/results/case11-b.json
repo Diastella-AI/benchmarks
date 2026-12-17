@@ -1,0 +1,104 @@
+{
+ "case": "case11",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "grafana/k6",
+ "answer_issue": 4239,
+ "confidence": "medium",
+ "note": "Issue 4239 describes the same symptom. The context is done before the IterEnd events are processed, and that aborts the test. It was closed as stale, not fixed, and I couldn't find a more specific report.",
+ "tool_calls": 9,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 14,
+  "output": 1122,
+  "cache_read": 20596,
+  "cache_write": 8296
+ },
+ "cost_usd": 0.034,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Context is done before all 'IterEnd' events were processed",
+    "repository": "grafana/k6"
+   },
+   "result": "[{\"repository\": \"grafana/k6\", \"number\": 4323, \"title\": \"Executor error \\\"could not get a VU from the buffer\\\" when UI test is running too long\", \"state\": \"open\", \"opened_on\": \"2024-06-25\"}, {\"repository\": \"grafana/k6\", \"number\": 4239, \"title\": \"`IterEnd` event handling leads to test abort (racy)\", \"state\": \"closed\", \"opened_on\": \"2024-07-10\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Context is done before all 'IterEnd' events were processed ramping vus browser",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"grafana/k6\", \"report\": \"ISSUE-6336\", \"title\": \"Browser performance degredation while ramping up to 25 VUs despite low host CPU and memory utlization\", \"state\": \"open\", \"reported_on\": \"2026-08-25\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"ramping\", \"vus\", \"browser\"]}, {\"library\": \"grafana/k6\", \"report\": \"ISSUE-2790\", \"title\": \"Propagate the real context when initializing VUs\", \"state\": \"fixed\", \"reported_on\": \"2022-12-01\", \"closed_by\": [\"PR-2800\"], \"first_release_after_the_fix\": \"v0.43.0\", \"words_shared_with_your_description\": [\"context\", \"vus\"]}, {\"library\": \"grafana/k6\", \"report\": \"ISSUE-4311\", \"title\": \"Early `Context` cancelation issue\", \"state\": \"fixed\", \"reported_on\": \"2024-10-07\", \"closed_by\": [\"PR-5238\"], \"first_release_after_the_fix\": \"v1.4.0\", \"words_shared_with_your_description\": [\"context\"]}, {\"library\": \"grafana/k6\", \"report\": \"ISSUE-4240\", \"title\": \"BrowserContext can't be created for reused VUs\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2023-10-15\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"vus\"]}, {\"library\": \"grafana/k6\", \"report\": \"ISSUE-2531\", \"title\": \"Ramping vus/stages drops 0 target stages at the end.  \", \"state\": \"fixed\", \"reported_on\": \"2022-05-12\", \"closed_by\": [\"PR-2532\"], \"first_release_after_the_fix\": \"v0.39.0\", \"words_shared_with_your_description\": [\"ramping\", \"vus\"]}, {\"library\": \"grafana/k6\", \"report\":"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "grafana/k6",
+    "number": 4239
+   },
+   "result": "{\"title\": \"`IterEnd` event handling leads to test abort (racy)\", \"state\": \"closed\", \"opened_on\": \"2024-07-10\", \"closed_on\": \"2026-09-22\", \"labels\": [\"bug\", \"triage\", \"area: browser\"], \"text\": \"### What?\\n\\nSometimes `context` is done before `IterEnd` events are processed. This leads to a test abort.\\n\\nFor more information, here's the full debug log of [a Github CI test run](https://github.com/grafana/xk6-browser/actions/runs/9868967933/job/27251868196).\\n\\n<details>\\n <summary>Click here to see the log.</summary>\\n\\n```bash\\n+ '[' Windows == Linux ']'\\n+ export K6_BROWSER_HEADLESS=true\\n+ K6_BROWSER_HEADLESS=true\\n+ for f in examples/*.js\\n+ '[' examples/colorscheme.js == examples/hosts.js ']'\\n+ ./k6extension run -q examples/colorscheme.js\\n##[debug]Re-evaluate condition on job cancellation for step: 'Run E2E tests'.\\ntime=\\\"2024-07-10T06:05:33Z\\\" level=info msg=\\\"dark-mode-toggle-1 changed the color scheme to dark\\\" browser_source=console-api source=browser\\ntime=\\\"2024-07-10T06:05:33Z\\\" level=info msg=\\\"Not remembering the last selected mode.\\\" browser_source=console-api source=browser\\ntime=\\\"2024-07-10T06:05:33Z\\\" level=info msg=\\\"dark-mode-toggle-2 changed the color scheme to dark\\\" browser_source=console-api source=browser\\ntime=\\\"2024-07-10T06:05:33Z\\\" level=info msg=\\\"Not remembering the last selected mode.\\\" browser_source=console-api source=browser\\ntime=\\\"2024-07-10T06:05:33Z\\\" level=info msg=\\\"dark-mode-toggle-3 changed the color scheme to dark\\\" browser_source="
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "grafana/k6",
+    "number": 4311
+   },
+   "result": "{\"title\": \"Early `Context` cancelation issue\", \"state\": \"closed\", \"opened_on\": \"2024-10-07\", \"closed_on\": \"2025-10-13\", \"labels\": [\"bug\", \"ci\", \"triage\", \"area: browser\"], \"text\": \"### What?\\n\\nIn CI we're getting a lot of test failures which requires a rerun of the CI job for them to pass. We usually see something like this in the output:\\n\\n```bash\\n--- FAIL: TestLifecycleGoto (0.00s)\\n    --- FAIL: TestLifecycleGoto/load (0.39s)\\n        lifecycle_wait_test.go:582: testBrowser: canceled\\n```\\n\\nExample CI run: https://github.com/grafana/xk6-browser/actions/runs/11222847117/job/31196156631?pr=1456\\n\\n### Why?\\n\\nThis issue came about after we started working with the vu context to control the iteration's lifecycle.\\n\\n### How?\\n\\nWe need to take a look at the tests that fail and fix why the context is closing earlier than expected.\\n\\n### Tasks\\n\\n```[tasklist]\\n### Tasks\\n- [ ] PR\\n- [ ] Update the k6 release notes and release tasks\\n```\\n\\n\\n### Related PR(s)/Issue(s)\\n\\n_No response_\", \"first_comments\": [\"This happens to me constantly in local runs as well. I've changed the issue's title to reflect that.\\n\\nInterestingly, it happens when I run a suite of tests, not when I run these tests individually.\\n\\nThis is how I run the tests these days :(\\n\\n```\\ngo test ./browser ./common ./chromium ./tests \\\\\\n  -skip=\\\"TestPageTargetBlank|TestKeyboardPress|TestPageOn|TestBrowserContextCookies|TestPageSetExtraHTTPHeaders\\\" \\\\\\n  -failfast -race\\n```\\n\\nAnother downside is that t"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "IterEnd events were processed ramping vus",
+    "repository": "grafana/xk6-browser"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Context is done before all IterEnd events were processed",
+    "repository": "grafana/xk6-browser"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "IterEnd events were processed",
+    "repository": "grafana/k6"
+   },
+   "result": "[{\"repository\": \"grafana/k6\", \"number\": 4323, \"title\": \"Executor error \\\"could not get a VU from the buffer\\\" when UI test is running too long\", \"state\": \"open\", \"opened_on\": \"2024-06-25\"}, {\"repository\": \"grafana/k6\", \"number\": 4239, \"title\": \"`IterEnd` event handling leads to test abort (racy)\", \"state\": \"closed\", \"opened_on\": \"2024-07-10\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "IterEnd context done browser",
+    "repository": "grafana/k6"
+   },
+   "result": "[{\"repository\": \"grafana/k6\", \"number\": 4323, \"title\": \"Executor error \\\"could not get a VU from the buffer\\\" when UI test is running too long\", \"state\": \"open\", \"opened_on\": \"2024-06-25\"}, {\"repository\": \"grafana/k6\", \"number\": 4239, \"title\": \"`IterEnd` event handling leads to test abort (racy)\", \"state\": \"closed\", \"opened_on\": \"2024-07-10\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "grafana/k6",
+    "number": 4323
+   },
+   "result": "{\"title\": \"Executor error \\\"could not get a VU from the buffer\\\" when UI test is running too long\", \"state\": \"open\", \"opened_on\": \"2024-06-25\", \"closed_on\": null, \"labels\": [\"bug\", \"triage\", \"area: browser\", \"stale\"], \"text\": \"### Brief summary\\r\\n\\r\\nI have multiple ui scenarios setup to run one after another with maxDuration and gracefulStop. If some scenario is stuck on something, it is not killed and the next scenario doesn't run due to an executor error. See attached script and terminal output for details.\\r\\n\\r\\n\\r\\n### k6 version\\r\\n\\r\\nk6 v0.51.0 (go1.22.3, darwin/arm64)\\r\\n\\r\\n### OS\\r\\n\\r\\nmacOS Sonoma 14.4.1\\r\\n\\r\\n### Docker version and image (if applicable)\\r\\n\\r\\n_No response_\\r\\n\\r\\n### Steps to reproduce the problem\\r\\n\\r\\nRun this script via `K6_BROWSER_HEADLESS=false k6 run browser.js` \\r\\n\\r\\nbrowser.js:\\r\\n```\\r\\nimport { browser } from \\\"k6/experimental/browser\\\";\\r\\n\\r\\nexport const options = {\\r\\n  scenarios: {\\r\\n    ui1: {\\r\\n      executor: \\\"per-vu-iterations\\\",\\r\\n      exec: \\\"u1\\\",\\r\\n      iterations: 1,\\r\\n      maxDuration: \\\"5s\\\",\\r\\n      gracefulStop: \\\"5s\\\",\\r\\n      vus: 1,\\r\\n      options: {\\r\\n        browser: {\\r\\n          type: \\\"chromium\\\",\\r\\n        },\\r\\n      },\\r\\n    },\\r\\n\\r\\n    ui2: {\\r\\n      executor: \\\"per-vu-iterations\\\",\\r\\n      exec: \\\"u2\\\",\\r\\n      iterations: 1,\\r\\n      maxDuration: \\\"5s\\\",\\r\\n      gracefulStop: \\\"5s\\\",\\r\\n      startTime: \\\"15s\\\",\\r\\n      vus: 1,\\r\\n      options: {\\r\\n        browser: {\\r\\n "
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "grafana/k6",
+    "issue": 4239,
+    "confidence": "medium",
+    "note": "Issue 4239 describes the same symptom. The context is done before the IterEnd events are processed, and that aborts the test. It was closed as stale, not fixed, and I couldn't find a more specific report."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

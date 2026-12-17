@@ -1,0 +1,131 @@
+{
+ "case": "case42",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no upstream bug report that I'm confident explains this failure. The closest was kubeflow/pipelines #14397, which is about retry failing on Argo offloaded node status. That needs `nodeStatusOffLoad` enabled, and the reporter didn't say they use it. I'm answering none.",
+ "tool_calls": 12,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 1614,
+  "cache_read": 30808,
+  "cache_write": 9072
+ },
+ "cost_usd": 0.0419,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "KFP retry pipeline run from UI does not work after upgrade from 1.8.1",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"grafana/k6\", \"report\": \"ISSUE-3796\", \"title\": \"Warning is thrown while running a test on a CodeFresh pipeline\", \"state\": \"fixed\", \"reported_on\": \"2024-06-17\", \"closed_by\": [\"PR-3798\"], \"first_release_after_the_fix\": \"v0.52.0\", \"words_shared_with_your_description\": [\"pipeline\"]}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-20488\", \"title\": \"Receiving a 429 Too Many Requests from Prefect Cloud crashes the worker instead of handling gracefully\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-01-31\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-20317\", \"title\": \"ui: Flow run graph not showing for AwaitingRetry state\", \"state\": \"fixed\", \"reported_on\": \"2026-01-21\", \"closed_by\": [\"PR-20318\"], \"first_release_after_the_fix\": \"3.6.17\", \"words_shared_with_your_description\": [\"run\"]}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-23219\", \"title\": \"prefect-kubernetes observer: _get_k8s_jobs raises UnboundLocalError when the Kubernetes client can't be created\", \"state\": \"fixed\", \"reported_on\": \"2026-09-27\", \"closed_by\": [\"PR-23220\"], \"first_release_after_the_fix\": \"3.8.8\", \"words_shared_with_your_description\": []}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-20271\", \"title\": \"Cannot retry cancelled flow on UI\", \"state\": \"fixed\", \"reported_on\": \"2026-01-16\", \"closed_by\": [\"PR-20275\"], \"first_release_after_the_fix\": \"3.6.12\", \"words_sh"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retry run does not work",
+    "repository": "kubeflow/pipelines"
+   },
+   "result": "[{\"repository\": \"kubeflow/pipelines\", \"number\": 14981, \"title\": \"feat(backend): preserve log history across manual run retries\", \"state\": \"open\", \"opened_on\": \"2026-10-20\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 14266, \"title\": \"bug(backend): set_retry does not cover v2 driver nodes\", \"state\": \"open\", \"opened_on\": \"2026-09-04\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 15516, \"title\": \"feat(api): define accepted run/task attempt identity and publish executor references\", \"state\": \"open\", \"opened_on\": \"2026-11-12\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 14986, \"title\": \"feat(frontend): download a run log archive\", \"state\": \"open\", \"opened_on\": \"2026-10-20\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 15770, \"title\": \"feat(backend): durable cleanup of plugin resources when run creation fails\", \"state\": \"open\", \"opened_on\": \"2026-11-18\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 14040, \"title\": \"frontend: consolidate run-task polling into a shared query policy (run_tasks vs v2_run_comparison dual caches)\", \"state\": \"open\", \"opened_on\": \"2026-08-14\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 16281, \"title\": \"[feature] KEP-15214: Run KFP locally without Kubernetes - implementation tracker\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 15164, \"title\": \"bug(sdk): local execution guide says caching, retries and control flow are unsupported\", \"state\": \"open\", \"opened_on\": \"2026-10-26\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retry pipeline run fails kubeflow pipelines UI",
+    "repository": "kubeflow/pipelines"
+   },
+   "result": "[{\"repository\": \"kubeflow/pipelines\", \"number\": 16506, \"title\": \"bug(manifests): env/dev at release tag crash-loops (master images fail v1beta1 healthz probe with 404)\", \"state\": \"open\", \"opened_on\": \"2026-12-14\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 14986, \"title\": \"feat(frontend): download a run log archive\", \"state\": \"open\", \"opened_on\": \"2026-10-20\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 14397, \"title\": \"bug(backend): Retry fails for runs with Argo offloaded node status\", \"state\": \"open\", \"opened_on\": \"2026-09-14\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 15845, \"title\": \"feat(sdk): add wait and timeout options to recurring-run enable and disable\", \"state\": \"open\", \"opened_on\": \"2026-11-21\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 14647, \"title\": \"bug(frontend): Sub-DAG nodes show \\\"stuck in init\\\" with \\\"TypeError: getCustomPropertiesMap\\\" when workflow node status is offloaded\", \"state\": \"open\", \"opened_on\": \"2026-10-01\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 16281, \"title\": \"[feature] KEP-15214: Run KFP locally without Kubernetes - implementation tracker\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 13192, \"title\": \"bug(backend): complete native task failure diagnostics and per-attempt history\", \"state\": \"open\", \"opened_on\": \"2026-04-01\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 13883, \"title\": \"[feature] Support per-task Clear and Mark Success with upstream/downstream "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retry workflow failed Argo 3.5 retry fails node",
+    "repository": "argoproj/argo-workflows"
+   },
+   "result": "[{\"repository\": \"argoproj/argo-workflows\", \"number\": 13496, \"title\": \"v3.5.5+: Workflow stuck in `Running` but all nodes completed -- incorrect RBAC\", \"state\": \"open\", \"opened_on\": \"2024-08-23\"}, {\"repository\": \"argoproj/argo-workflows\", \"number\": 11588, \"title\": \"v3.4.9 `podGC: onPodCompletion` not working properly\", \"state\": \"open\", \"opened_on\": \"2023-08-16\"}, {\"repository\": \"argoproj/argo-workflows\", \"number\": 12793, \"title\": \"Cannot handle `OCI runtime create failed` as OnTransientError.\", \"state\": \"open\", \"opened_on\": \"2024-03-13\"}, {\"repository\": \"argoproj/argo-workflows\", \"number\": 12727, \"title\": \"Archive Logs: `archiveLocation` not overriding `artifact-repositories` or Controller ConfigMap\", \"state\": \"open\", \"opened_on\": \"2024-03-01\"}, {\"repository\": \"argoproj/argo-workflows\", \"number\": 14211, \"title\": \"Incompatibility between `plugin` and `http` templates\", \"state\": \"open\", \"opened_on\": \"2025-02-20\"}, {\"repository\": \"argoproj/argo-workflows\", \"number\": 16450, \"title\": \"retry can leave a TaskGroup node Running forever and the workflow never completes\", \"state\": \"closed\", \"opened_on\": \"2026-07-15\"}, {\"repository\": \"argoproj/argo-workflows\", \"number\": 13780, \"title\": \"Template expansion may fail in argo 3.5.10 and 3.5.11\", \"state\": \"closed\", \"opened_on\": \"2024-10-18\"}, {\"repository\": \"argoproj/argo-workflows\", \"number\": 13161, \"title\": \"ArtifactGC fails when workflows are retried\", \"state\": \"closed\", \"opened_on\": \"2024-06-10\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "KFP Retry pipeline does not work",
+    "repository": "kubeflow/manifests"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "kubeflow/pipelines",
+    "number": 14397
+   },
+   "result": "{\"title\": \"bug(backend): Retry fails for runs with Argo offloaded node status\", \"state\": \"open\", \"opened_on\": \"2026-09-14\", \"closed_on\": null, \"labels\": [\"kind/bug\", \"area/backend\", \"ready\"], \"text\": \"### Environment\\n\\n*  How did you deploy Kubeflow Pipelines (KFP)?\\n  Multi-user / standalone-style install with Argo Workflows `nodeStatusOffLoad: true` and Postgres persistence configured in `workflow-controller-configmap` (`offloadNodeStatusRepo`).\\n*  KFP version: 2.17.0 (`ghcr.io/kubeflow/kfp-api-server:2.17.0`)\\n*  KFP SDK version: n/a (reproduced via UI Retry of an existing run)\\n*  Argo Workflows: v3.7.3 (`quay.io/argoproj/workflow-controller:v3.7.3`)\\n*  Workflow controller config: `nodeStatusOffLoad: true`, Postgres offload table (e.g. `argo_workflows`)\\n\\n### Steps to reproduce\\n\\n1. Enable Argo node-status offload (`nodeStatusOffLoad: true`) so large Workflow CRs store node status in the Argo persistence DB instead of `status.nodes`.\\n2. Run a large pipeline (dozens/hundreds of pods). After completion, the Workflow CR has `status.offloadNodeStatusVersion` set and empty `status.nodes`.\\n3. Persistence agent stores that dehydrated CR as `WorkflowRuntimeManifest`.\\n4. Open the failed (or completed-with-failed-nodes) run in the KFP UI and click **Retry**.\\n\\n### Expected result\\n\\nRetry should hydrate offloaded node statuses from Argo offload storage, retry failed nodes, and write the workflow back in dehydrated form so etcd/API size limits are not exceeded.\\n\\nIf Retry "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "pipeline retry from UI after upgrade 1.8.1 not working",
+    "repository": "kubeflow/pipelines"
+   },
+   "result": "[{\"repository\": \"kubeflow/pipelines\", \"number\": 4440, \"title\": \"[Multi User] failed to call `kfp.Client().create_run_from_pipeline_func` in in-cluster juypter notebook\", \"state\": \"closed\", \"opened_on\": \"2020-09-01\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retry failed workflow Argo 3.4.16 kubeflow pipelines retry does not work",
+    "repository": "argoproj/argo-workflows"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retry run v2 pipeline fails",
+    "repository": "kubeflow/pipelines"
+   },
+   "result": "[{\"repository\": \"kubeflow/pipelines\", \"number\": 16506, \"title\": \"bug(manifests): env/dev at release tag crash-loops (master images fail v1beta1 healthz probe with 404)\", \"state\": \"open\", \"opened_on\": \"2026-12-14\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 14986, \"title\": \"feat(frontend): download a run log archive\", \"state\": \"open\", \"opened_on\": \"2026-10-20\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 16341, \"title\": \"bug: follow-ups from the static fan-in review\", \"state\": \"open\", \"opened_on\": \"2026-12-09\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 15999, \"title\": \"bug(backend): a non-numeric value on Output[Metrics] fails the task after user code succeeds and drops all its outputs\", \"state\": \"open\", \"opened_on\": \"2026-11-28\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 15845, \"title\": \"feat(sdk): add wait and timeout options to recurring-run enable and disable\", \"state\": \"open\", \"opened_on\": \"2026-11-21\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 13738, \"title\": \"KFP v2 compiles the same pipeline to a ~3\\u00d7 larger Argo Workflow object than v1 \\u2014 large pipelines become non-retryable\", \"state\": \"open\", \"opened_on\": \"2026-07-16\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 16281, \"title\": \"[feature] KEP-15214: Run KFP locally without Kubernetes - implementation tracker\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"kubeflow/pipelines\", \"number\": 14092, \"title\": \"KFP v2: `@dsl.graph_component` recursion is unsupported/broken"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Retry pipeline does not work",
+    "repository": "kubeflow/manifests"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retry run UI error v2beta1 retry failed Kubeflow 1.9",
+    "repository": "kubeflow/pipelines"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Kubeflow Pipelines retry run from UI fails with error, workflow retry not working",
+    "libraries": [
+     "kubeflow/pipelines",
+     "argoproj/argo-workflows"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"dapr/dapr\", \"report\": \"ISSUE-7740\", \"title\": \"Workflow activity cannot be run - 'too many activities are running in parallel' error.\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-05-17\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"run\", \"workflow\"]}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-21022\", \"title\": \"Subflow remain in `Running` state even after pod status was OOMKilled which causes the main flow left in `Running` state indefinitely\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-03-08\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-22553\", \"title\": \"Kubernetes observer: uncaught Abort in _mark_flow_run_as_crashed stops the Jobs watcher\", \"state\": \"fixed\", \"reported_on\": \"2026-07-20\", \"closed_by\": [\"PR-22555\"], \"first_release_after_the_fix\": \"3.8.0\", \"words_shared_with_your_description\": []}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-20271\", \"title\": \"Cannot retry cancelled flow on UI\", \"state\": \"fixed\", \"reported_on\": \"2026-01-16\", \"closed_by\": [\"PR-20275\"], \"first_release_after_the_fix\": \"3.6.12\", \"words_shared_with_your_description\": [\"retry\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8004\", \"title\": \"Workflows with CosmosDB throwing 412 errors\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-08-16\", \"closed_by\": [], \"first_rele"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no upstream bug report that I'm confident explains this failure. The closest was kubeflow/pipelines #14397, which is about retry failing on Argo offloaded node status. That needs `nodeStatusOffLoad` enabled, and the reporter didn't say they use it. I'm answering none."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

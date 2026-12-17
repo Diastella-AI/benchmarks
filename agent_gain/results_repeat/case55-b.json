@@ -1,0 +1,104 @@
+{
+ "case": "case55",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "typeorm/typeorm",
+ "answer_issue": 10671,
+ "confidence": "medium",
+ "note": "typeorm 0.3.20 moved to reflect-metadata 0.2, while the NestJS packages use 0.1. The swagger plugin then throws the same \"circular dependency has been detected\" error at bootstrap. typeorm issue #10671 describes this same failure and traces it to the reflect-metadata bump. I couldn't find the reporter's own issue in nestjs/swagger or nestjs/nest, so this is the closest match I found.",
+ "tool_calls": 9,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 1469,
+  "cache_read": 17784,
+  "cache_write": 7711
+ },
+ "cost_usd": 0.0358,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "circular dependency has been detected (property key) lazy resolvers swagger 7.2.0 reflect-metadata",
+    "repository": "nestjs/swagger"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "circular dependency has been detected property key",
+    "repository": "nestjs/swagger"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "A circular dependency has been detected (property key: \"level\"). make sure bidirectional relationships use lazy resolvers; @nestjs/swagger 7.2.0 typeorm reflect-metadata",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"nestjs/nest\", \"report\": \"ISSUE-632\", \"title\": \"Nest 5.0.0-rc.2 Swagger example not correct generate parameters\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2018-05-04\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"swagger\"]}, {\"library\": \"nestjs/nest\", \"report\": \"ISSUE-13146\", \"title\": \"Fastify with TypeORM with @Body() undefined\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-01-31\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"typeorm\"]}, {\"library\": \"nestjs/nest\", \"report\": \"ISSUE-9895\", \"title\": \"[9.x.x] Nestjs Cache Module Circular Dependency Error\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2022-07-08\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"circular\", \"dependency\"]}, {\"library\": \"nestjs/nest\", \"report\": \"ISSUE-9617\", \"title\": \"Deprecated fastify dependencies for @nestjs/swagger package\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2022-05-18\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"swagger\"]}, {\"library\": \"nestjs/nest\", \"report\": \"ISSUE-14715\", \"title\": \"Undefined post @Body with dto type after upgrading nestjs 11\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-02-28\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"libra"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Incompatibility @nestjs/swagger 7.2.0 @nestjs/typeorm reflect-metadata",
+    "repository": "nestjs/swagger"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "swagger 7.2.0 circular dependency reflect-metadata 0.2",
+    "repository": "nestjs/nest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "circular dependency detected swagger reflect-metadata",
+    "repository": "nestjs/swagger"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "reflect-metadata 0.2.0 circular dependency swagger typeorm",
+    "repository": "typeorm/typeorm"
+   },
+   "result": "[{\"repository\": \"typeorm/typeorm\", \"number\": 10671, \"title\": \"0.3.20 regression with NestJS, TypeORM and Swagger\", \"state\": \"closed\", \"opened_on\": \"2024-01-31\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "typeorm/typeorm",
+    "number": 10671
+   },
+   "result": "{\"title\": \"0.3.20 regression with NestJS, TypeORM and Swagger\", \"state\": \"closed\", \"opened_on\": \"2024-01-31\", \"closed_on\": \"2025-02-10\", \"labels\": [\"bug\"], \"text\": \"### Issue description\\n\\nUpgrading to 0.3.20 broke NestJS + Swagger integration, downgrading to 0.3.19 fixes the issue\\n\\n### Expected Behavior\\n\\nnot regression\\n\\n### Actual Behavior\\n\\nregression\\n\\n### Steps to reproduce\\n\\nhttps://github.com/OSA413/nestjs-bug-swagger-api-property\\n\\n### My Environment\\n\\n| Dependency          | Version  |\\r\\n| ---                 | ---      |\\r\\n| Operating System    | Windows 10 |\\r\\n| Node.js version     | 18.17.1  |\\r\\n| Typescript version  | not applicable i think  |\\r\\n| TypeORM version     | 0.3.20  |\\r\\n\\n\\n### Additional Context\\n\\n*Reposted from NestJS' Discord*\\r\\nSo, I recently updated packages and Swagger started to throw errors related to @ApiProperty (Optional) and circular dependency though a week ago it was just fine. I've managed to make an MRE from the whole project, here it is: https://github.com/OSA413/nestjs-bug-swagger-api-property\\r\\n\\r\\nThe DTO looks like this:\\r\\n```\\r\\nexport class Testttttttttt {\\r\\n    @ApiProperty()\\r\\n    public id: string;\\r\\n}\\r\\n```\\r\\nIt's very interesting, because 1) it doesn't specify any type in the annotation, 2) it's a scalar type\\r\\n\\r\\nSome other investigations:\\r\\n1) The bug goes away if I remove TypeORM import from the AppModule\\r\\n2) The bug may disappear if I leave only one controller by combining two of them\\r\\n3)"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "nestjs/nest",
+    "number": 13107
+   },
+   "result": "{\"title\": \"Injected @Body in POST request handler is `undefined`\", \"state\": \"closed\", \"opened_on\": \"2024-01-28\", \"closed_on\": \"2024-02-08\", \"labels\": [\"type: bug :sob:\"], \"text\": \"### Is there an existing issue for this?\\n\\n- [X] I have searched the existing issues\\n\\n### Current behavior\\n\\nHello.\\r\\n\\r\\nI am trying to apply validations to a request, following the official docs.\\r\\nThis is the request I try to send. `Content-Type` header is `application/json`:\\r\\n\\r\\n![Screenshot 2024-01-28 175931](https://github.com/nestjs/nest/assets/11459171/8d66c3c1-f42f-451e-92d4-6474f0376961)\\r\\n\\r\\nI have a middleware that captures correctly the parameters:\\r\\n\\r\\n![Screenshot 2024-01-28 175159](https://github.com/nestjs/nest/assets/11459171/b747aa66-6d91-480e-9994-eae9971ad553)\\r\\n\\r\\nHowever, when the request reaches its controller function, the body is empty:\\r\\n\\r\\n![Screenshot 2024-01-28 175220](https://github.com/nestjs/nest/assets/11459171/76167417-83bd-4e67-b90e-4974fb97abd8)\\r\\n\\r\\nThis is my `bootstrap` function:\\r\\n\\r\\n```\\r\\nasync function bootstrap() {\\r\\n  const app = await NestFactory.create(AppModule);\\r\\n\\r\\n  app.enableVersioning({\\r\\n    type: VersioningType.URI,\\r\\n  });\\r\\n\\r\\n  app.useGlobalPipes(\\r\\n    new ValidationPipe({\\r\\n      transform: true,\\r\\n    }),\\r\\n  );\\r\\n\\r\\n  await app.listen(3000);\\r\\n}\\r\\n```\\r\\n\\r\\nIf I remove completely the payload, the request still hits the controller, which means it is bypassing the validation rules, which are the exact "
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "typeorm/typeorm",
+    "issue": 10671,
+    "confidence": "medium",
+    "note": "typeorm 0.3.20 moved to reflect-metadata 0.2, while the NestJS packages use 0.1. The swagger plugin then throws the same \"circular dependency has been detected\" error at bootstrap. typeorm issue #10671 describes this same failure and traces it to the reflect-metadata bump. I couldn't find the reporter's own issue in nestjs/swagger or nestjs/nest, so this is the closest match I found."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

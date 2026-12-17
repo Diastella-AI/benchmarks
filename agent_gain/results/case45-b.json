@@ -1,0 +1,80 @@
+{
+ "case": "case45",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "medium",
+ "note": "I found no upstream bug that explains this. The error looks like a mismatch inside the project: its own losses.py defines a FocalLoss with no multi_target argument. The Kornia FocalLoss issues that came up (#363, #551) don't mention multi_target, so I don't think they apply.",
+ "tool_calls": 6,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 10,
+  "output": 934,
+  "cache_read": 6501,
+  "cache_write": 3791
+ },
+ "cost_usd": 0.0195,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "TypeError: FocalLoss.__init__() got an unexpected keyword argument 'multi_target'",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"kornia/kornia\", \"report\": \"ISSUE-363\", \"title\": \"[DOCS] *args for FocalLoss should be **kwargs\", \"state\": \"fixed\", \"reported_on\": \"2019-12-05\", \"closed_by\": [\"PR-364\"], \"first_release_after_the_fix\": \"v0.2.0\", \"words_shared_with_your_description\": [\"focalloss\"]}, {\"library\": \"kornia/kornia\", \"report\": \"ISSUE-1859\", \"title\": \"Bugs when using RandomRGBShift\", \"state\": \"fixed\", \"reported_on\": \"2022-09-03\", \"closed_by\": [\"PR-1861\"], \"first_release_after_the_fix\": \"v0.6.8\", \"words_shared_with_your_description\": []}, {\"library\": \"kornia/kornia\", \"report\": \"ISSUE-1671\", \"title\": \"AttributeError: cannot assign parameters before Module.__init__() call\", \"state\": \"fixed\", \"reported_on\": \"2022-03-31\", \"closed_by\": [\"PR-1675\"], \"first_release_after_the_fix\": \"v0.6.5\", \"words_shared_with_your_description\": [\"__init__\"]}, {\"library\": \"kornia/kornia\", \"report\": \"ISSUE-551\", \"title\": \"Assign different alphas to every class in Focal Loss\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2020-05-01\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"kornia/kornia\", \"report\": \"ISSUE-1597\", \"title\": \"Use reshape instead of view in scale_space_detector?\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2022-03-03\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"kornia/kornia\", \"report\": \"ISSUE-1436\", \"title\": \"Methods project_points a"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "FocalLoss multi_target unexpected keyword argument",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "multi_target FocalLoss losses.py",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "FocalLoss multi_target",
+    "repository": "Project-MONAI/MONAI"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "loss_func = FocalLoss(multi_target=True)",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "FocalLoss multi_target parameter missing in losses.py",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"kornia/kornia\", \"report\": \"ISSUE-551\", \"title\": \"Assign different alphas to every class in Focal Loss\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2020-05-01\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"kornia/kornia\", \"report\": \"ISSUE-363\", \"title\": \"[DOCS] *args for FocalLoss should be **kwargs\", \"state\": \"fixed\", \"reported_on\": \"2019-12-05\", \"closed_by\": [\"PR-364\"], \"first_release_after_the_fix\": \"v0.2.0\", \"words_shared_with_your_description\": [\"focalloss\"]}, {\"library\": \"kornia/kornia\", \"report\": \"ISSUE-6026\", \"title\": \"[Bug]: focal_loss / FocalLoss with a one-element tensor alpha raise TypeError for reduction='mean'/'sum' since #5997\", \"state\": \"fixed\", \"reported_on\": \"2026-10-16\", \"closed_by\": [\"PR-6028\"], \"first_release_after_the_fix\": \"v0.9.0\", \"words_shared_with_your_description\": [\"focalloss\"]}, {\"library\": \"kornia/kornia\", \"report\": \"ISSUE-875\", \"title\": \"Bug about the weight factor alpha of focal loss \", \"state\": \"fixed\", \"reported_on\": \"2021-02-05\", \"closed_by\": [\"PR-2393\"], \"first_release_after_the_fix\": \"v0.7.0\", \"words_shared_with_your_description\": []}, {\"library\": \"kornia/kornia\", \"report\": \"ISSUE-918\", \"title\": \"NaN gradients on backward pass with focal loss\", \"state\": \"fixed\", \"reported_on\": \"2021-03-19\", \"closed_by\": [\"PR-924\"], \"first_release_after_the_fix\": \"0.5.1\", \"words_shared_with_your_description\": []}, {\"library\": \"kornia/kornia\", \"report\": \"I"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "medium",
+    "note": "I found no upstream bug that explains this. The error looks like a mismatch inside the project: its own losses.py defines a FocalLoss with no multi_target argument. The Kornia FocalLoss issues that came up (#363, #551) don't mention multi_target, so I don't think they apply."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "case": "case16",
+ "arm": "a",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "No matching issue found. Searches of PrefectHQ/prefect and GitHub-wide returned nothing relevant, and the Prefect repo appears not to be searchable.",
+ "tool_calls": 12,
+ "asked_diastella": 0,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 22,
+  "output": 1815,
+  "cache_read": 21231,
+  "cache_write": 3679
+ },
+ "cost_usd": 0.0295,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "'TaskRun' object has no attribute 'state'",
+    "repository": "PrefectHQ/prefect"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "TaskRun has no attribute state submit tasks ThreadPoolTaskRunner",
+    "repository": "PrefectHQ/prefect"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Submitting many tasks simultaneously raises TaskRun AttributeError",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "AttributeError TaskRun state",
+    "repository": "PrefectHQ/prefect"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "TaskRun no attribute state",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"tektoncd/pipeline\", \"number\": 10322, \"title\": \"perf: tooling and guidance for profiling etcd revision overhead of Tekton objects\", \"state\": \"open\", \"opened_on\": \"2026-06-19\"}, {\"repository\": \"mrcmilano/mdv\", \"number\": 13, \"title\": \"Add Rendering of Marmaid Diagrams\", \"state\": \"open\", \"opened_on\": \"2026-07-20\"}, {\"repository\": \"AnointedAutomation/AnointedAutomation\", \"number\": 1185, \"title\": \"AnointedAutomation.Ownership.Analyzers: AA1013 conflicting captures in concurrent operations\", \"state\": \"open\", \"opened_on\": \"2026-12-15\"}, {\"repository\": \"tektoncd/pipeline\", \"number\": 3497, \"title\": \"Tasks that claim to emit results but don't should fail\", \"state\": \"open\", \"opened_on\": \"2020-11-04\"}, {\"repository\": \"foundation-model-stack/fastsafetensors\", \"number\": 139, \"title\": \"RFC: io_uring DMA-BUF copier, NVMe straight into GPU memory\", \"state\": \"open\", \"opened_on\": \"2026-11-04\"}, {\"repository\": \"chadown62-glitch/apex-ia-\", \"number\": 18, \"title\": \"[Codex] APEX Game Studio \\u2014 int\\u00e9grer sp\\u00e9cialistes 3D, juges et GPU au backend/frontend/launcher\", \"state\": \"open\", \"opened_on\": \"2026-10-13\"}, {\"repository\": \"nextflow-io/nextflow\", \"number\": 4351, \"title\": \"Unhelpful error message when service account is missing access to resource on GCP \", \"state\": \"open\", \"opened_on\": \"2023-09-28\"}, {\"repository\": \"skel84/freshkube\", \"number\": 268, \"title\": \"Roadmap 5: Delivery chain: signed attestations and Tekton Results\", \"state\": \"open\", \"opened_on\": \"2026-10-06\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "task submission fails intermittently AttributeError state",
+    "repository": "PrefectHQ/prefect"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "ThreadPoolTaskRunner AttributeError",
+    "repository": "PrefectHQ/prefect"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "ThreadPoolTaskRunner",
+    "repository": "PrefectHQ/prefect"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "prefect submit tasks TaskRun object has no attribute state",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "prefect",
+    "repository": "PrefectHQ/prefect"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "object has no attribute thread safety concurrent model validation intermittent AttributeError",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Prefect TaskRun AttributeError",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"sodadata/prefect-soda-core\", \"number\": 8, \"title\": \"Pickling error realted to psycopg2 when running task soda_scan_execute against PostgreSQL/Redshift\", \"state\": \"closed\", \"opened_on\": \"2022-08-30\"}]"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "No matching issue found. Searches of PrefectHQ/prefect and GitHub-wide returned nothing relevant, and the Prefect repo appears not to be searchable."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

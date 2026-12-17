@@ -1,0 +1,136 @@
+{
+ "case": "case23",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I did not find a matching upstream bug report. My searches of drf-spectacular, daphne and GitHub as a whole for \"__provides__\" and \"extend_schema_view\" returned nothing relevant. The known-bugs lookup returned only unrelated results.",
+ "tool_calls": 12,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 18,
+  "output": 1594,
+  "cache_read": 21482,
+  "cache_write": 4186
+ },
+ "cost_usd": 0.0286,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Exception inside application: __provides__ extend_schema_view",
+    "repository": "tfranzel/drf-spectacular"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "ERROR Exception inside application: __provides__ with drf_spectacular extend_schema_view under daphne/uvicorn/gunicorn",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-19821\", \"title\": \"Ephemeral models still not working with prefect-dbt\", \"state\": \"fixed\", \"reported_on\": \"2025-12-16\", \"closed_by\": [\"PR-19822\"], \"first_release_after_the_fix\": \"3.6.7\", \"words_shared_with_your_description\": []}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-11828\", \"title\": \"Cannot generate a JsonSchema for core_schema.PlainValidatorFunctionSchema\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-05-02\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12570\", \"title\": \"Slotted stdlib dataclass with field named `str` causes inscrutable errors\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-11-24\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-19621\", \"title\": \"Latest fastapi release breaks prefect_test_harness\", \"state\": \"fixed\", \"reported_on\": \"2025-12-04\", \"closed_by\": [\"PR-19626\"], \"first_release_after_the_fix\": \"3.6.5\", \"words_shared_with_your_description\": []}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12057\", \"title\": \"Pydantic crashes when serializing two references to the same `TypeAliasType` with `json_schema_mode_override=\\\"serialization\\\"`\", \"state\": \"open\", \"reported_on\": \"2025-07-12\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_share"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "AttributeError __provides__ daphne",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"cookster9/chat-trader-app\", \"number\": 49, \"title\": \"Validate strategy can actually be run by trading bot\", \"state\": \"closed\", \"opened_on\": \"2024-07-08\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "__provides__ extend_schema_view",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Exception inside application: __provides__",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "__provides__ AttributeError",
+    "repository": "django/daphne"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "__provides__",
+    "repository": "tfranzel/drf-spectacular"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "__provides__ Exception inside application gunicorn uvicorn",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "extend_schema_view daphne",
+    "repository": "tfranzel/drf-spectacular"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "extend_schema_view production server asgi error",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "extend_schema_view",
+    "repository": "tfranzel/drf-spectacular"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "__provides__ cache_page method_decorator",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "drf-spectacular daphne exception __provides__",
+    "repository": null
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I did not find a matching upstream bug report. My searches of drf-spectacular, daphne and GitHub as a whole for \"__provides__\" and \"extend_schema_view\" returned nothing relevant. The known-bugs lookup returned only unrelated results."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

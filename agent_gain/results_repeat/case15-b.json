@@ -1,0 +1,96 @@
+{
+ "case": "case15",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "encode/httpx",
+ "answer_issue": 1478,
+ "confidence": "low",
+ "note": "The error comes from h11 through httpx, which Home Assistant's rest integration uses. httpx #1478 reports the same message, and the cause there is a connection closed before the full response was sent. #96 is the same message, but it was fixed in httpx 0.7.2 in 2019. Home Assistant 0.118 ships a much later httpx, so #96 can't explain this. I did not confirm the fix for #1478 or that it applies to this reporter's exact setup.",
+ "tool_calls": 8,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 12,
+  "output": 1634,
+  "cache_read": 15505,
+  "cache_write": 6199
+ },
+ "cost_usd": 0.0334,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"encode/httpx\", \"report\": \"ISSUE-96\", \"title\": \"h11._util.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"fixed\", \"reported_on\": \"2019-06-18\", \"closed_by\": [\"PR-103\", \"PR-524\"], \"first_release_after_the_fix\": \"0.7.2\", \"words_shared_with_your_description\": [\"handle\", \"event\", \"type\", \"connectionclosed\", \"role\", \"server\", \"state\", \"send_response\"]}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-21005\", \"title\": \"Websocket Rejection causing serve crash\", \"state\": \"fixed\", \"reported_on\": \"2026-03-06\", \"closed_by\": [\"PR-21039\"], \"first_release_after_the_fix\": \"3.6.22\", \"words_shared_with_your_description\": []}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-19902\", \"title\": \"PrefectEventSubscriber kills entire flow on websocket handshake timeout\", \"state\": \"fixed\", \"reported_on\": \"2025-12-19\", \"closed_by\": [\"PR-20295\"], \"first_release_after_the_fix\": \"3.6.12\", \"words_shared_with_your_description\": []}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-20321\", \"title\": \"Exception in callback FlowRunCancellingObserver._start_polling_task\", \"state\": \"fixed\", \"reported_on\": \"2026-01-21\", \"closed_by\": [\"PR-20323\"], \"first_release_after_the_fix\": \"3.6.13\", \"words_shared_with_your_description\": []}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-95\", \"title\": \"Failing to detect lost connections (asyncio only)\", \"state\": \"fixed\", \"reported_on\": \"2019-06-18\", \"closed_by\": [\"PR-103\", \"PR-111\", \""
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE",
+    "repository": "encode/httpx"
+   },
+   "result": "[{\"repository\": \"encode/httpx\", \"number\": 96, \"title\": \"h11._util.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2019-06-18\"}, {\"repository\": \"encode/httpx\", \"number\": 1478, \"title\": \"httpx.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2021-02-21\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "encode/httpx",
+    "number": 1478
+   },
+   "result": "{\"title\": \"httpx.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2021-02-21\", \"closed_on\": \"2021-04-29\", \"labels\": [], \"text\": \"### Checklist\\r\\n\\r\\n- [x] The bug is reproducible against the latest release and/or `master`.\\r\\n- [x] There are no similar issues or pull requests to fix it yet.\\r\\n\\r\\n### Describe the bug\\r\\n\\r\\nWhen issuing a large amount of requests with an async client via an SSH http proxy, the client loses connection and throws an exception. This doesn't happen on localhost.\\r\\n\\r\\n### To reproduce\\r\\n\\r\\nMy RPC adapter:\\r\\n\\r\\n```python\\r\\nclass AsyncJSONRPC(object):\\r\\n    def __init__(self,\\r\\n                 rpc_uri: str = 'http://localhost/'):\\r\\n        self.rpc_uri = rpc_uri\\r\\n        self._client = self._get_httpx_client()\\r\\n\\r\\n    async def close(self):\\r\\n        await self._client.aclose()\\r\\n\\r\\n    async def __aenter__(self):\\r\\n        return self\\r\\n\\r\\n    async def __aexit__(self, *excinfo):\\r\\n        await self.close()\\r\\n\\r\\n    def _get_httpx_client(self) -> httpx.AsyncClient:\\r\\n        \\\"\\\"\\\"Return an async httpx client pointing to ethereum_client_rpc_uri.\\\"\\\"\\\"\\r\\n        return httpx.AsyncClient(base_url=self.rpc_uri)\\r\\n\\r\\n    async def json_rpc_request(self, body: dict) -> httpx.Response:\\r\\n        \\\"\\\"\\\"Return the response to the request.\\\"\\\"\\\"\\r\\n        response = await self._client.post(\\r\\n                url=self.rpc_uri,\\r\\n      "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "ConnectionClosed when role=SERVER and state=SEND_RESPONSE",
+    "repository": "encode/httpcore"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "RemoteProtocolError ConnectionClosed SEND_RESPONSE",
+    "repository": "encode/httpcore"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "rest can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE",
+    "repository": "home-assistant/core"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "h11 ConnectionClosed SEND_RESPONSE server closes connection without response",
+    "repository": "python-hyper/h11"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "RemoteProtocolError can't handle event type ConnectionClosed",
+    "repository": "encode/httpx"
+   },
+   "result": "[{\"repository\": \"encode/httpx\", \"number\": 96, \"title\": \"h11._util.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2019-06-18\"}, {\"repository\": \"encode/httpx\", \"number\": 1478, \"title\": \"httpx.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2021-02-21\"}]"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "encode/httpx",
+    "issue": 1478,
+    "confidence": "low",
+    "note": "The error comes from h11 through httpx, which Home Assistant's rest integration uses. httpx #1478 reports the same message, and the cause there is a connection closed before the full response was sent. #96 is the same message, but it was fixed in httpx 0.7.2 in 2019. Home Assistant 0.118 ships a much later httpx, so #96 can't explain this. I did not confirm the fix for #1478 or that it applies to this reporter's exact setup."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

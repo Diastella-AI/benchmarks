@@ -1,0 +1,112 @@
+{
+ "case": "case15",
+ "arm": "a",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "encode/httpx",
+ "answer_issue": 1478,
+ "confidence": "low",
+ "note": "The error is h11's RemoteProtocolError, raised through httpx, which Home Assistant's rest integration uses. The server closed the connection before it finished sending the response. encode/httpx #1478 reports the same message, and a maintainer there says it happens when a connection is closed prematurely. That issue was opened in 2021, after this report (HA 0.118, 2020), and its cause was a proxy under heavy load. I found no closer match. encode/httpx #96 has the same message but was moved over from the http3 library, so I ruled it out. I could not confirm that either issue explains this failure.",
+ "tool_calls": 10,
+ "asked_diastella": 0,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 2002,
+  "cache_read": 29262,
+  "cache_write": 7824
+ },
+ "cost_usd": 0.0425,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"AUTOMATIC1111/stable-diffusion-webui\", \"number\": 10625, \"title\": \"[Bug]: h11._util.LocalProtocolError: Can't send data when our state is ERROR\", \"state\": \"open\", \"opened_on\": \"2023-05-22\"}, {\"repository\": \"pydantic/httpx2\", \"number\": 573, \"title\": \"httpx.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2026-05-12\"}, {\"repository\": \"pydantic/httpx2\", \"number\": 29, \"title\": \"h11._util.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2026-05-11\"}, {\"repository\": \"jawah/niquests\", \"number\": 161, \"title\": \"Error: Can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2024-10-21\"}, {\"repository\": \"encode/httpx\", \"number\": 96, \"title\": \"h11._util.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2019-06-18\"}, {\"repository\": \"Kludex/uvicorn\", \"number\": 1637, \"title\": \"Can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2022-09-08\"}, {\"repository\": \"AUTOMATIC1111/stable-diffusion-webui\", \"number\": 10510, \"title\": \"[Bug]:  Can't send data when our state is ERROR\\uff0cException in callback H11Protocol.timeout_keep_alive_handler()\\uff0cthe speed of image generation will decrease by 10\""
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "encode/httpx",
+    "number": 96
+   },
+   "result": "{\"title\": \"h11._util.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2019-06-18\", \"closed_on\": \"2020-07-31\", \"labels\": [\"bug\", \"discussion\", \"external\"], \"text\": \"I intermittently got this error when load testing uvicorn endpoint.\\r\\n\\r\\nThis error comes from a proxy endpoint where I am also using `encode/http3` to perform HTTP client calls.\\r\\n\\r\\n```\\r\\n  File \\\"/project/venv/lib/python3.7/site-packages/http3/client.py\\\", line 365, in post\\r\\n    timeout=timeout,\\r\\n  File \\\"/project/venv/lib/python3.7/site-packages/http3/client.py\\\", line 497, in request\\r\\n    timeout=timeout,\\r\\n  File \\\"/project/venv/lib/python3.7/site-packages/http3/client.py\\\", line 112, in send\\r\\n    allow_redirects=allow_redirects,\\r\\n  File \\\"/project/venv/lib/python3.7/site-packages/http3/client.py\\\", line 145, in send_handling_redirects\\r\\n    request, verify=verify, cert=cert, timeout=timeout\\r\\n  File \\\"/project/venv/lib/python3.7/site-packages/http3/dispatch/connection_pool.py\\\", line 121, in send\\r\\n    raise exc\\r\\n  File \\\"/project/venv/lib/python3.7/site-packages/http3/dispatch/connection_pool.py\\\", line 116, in send\\r\\n    request, verify=verify, cert=cert, timeout=timeout\\r\\n  File \\\"/project/venv/lib/python3.7/site-packages/http3/dispatch/connection.py\\\", line 59, in send\\r\\n    response = await self.h11_connection.send(request, timeout=timeout)\\r\\n  File \\\"/project/venv/lib/python3.7/site-package"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "RemoteProtocolError ConnectionClosed SEND_RESPONSE",
+    "repository": "encode/httpx"
+   },
+   "result": "[{\"repository\": \"encode/httpx\", \"number\": 96, \"title\": \"h11._util.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2019-06-18\"}, {\"repository\": \"encode/httpx\", \"number\": 1478, \"title\": \"httpx.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2021-02-21\"}, {\"repository\": \"encode/httpx\", \"number\": 327, \"title\": \"HTTP/1.1 keep-alive connections not reestablished if remote has gone away\", \"state\": \"closed\", \"opened_on\": \"2019-09-08\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "encode/httpx",
+    "number": 1478
+   },
+   "result": "{\"title\": \"httpx.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2021-02-21\", \"closed_on\": \"2021-04-29\", \"labels\": [], \"text\": \"### Checklist\\r\\n\\r\\n- [x] The bug is reproducible against the latest release and/or `master`.\\r\\n- [x] There are no similar issues or pull requests to fix it yet.\\r\\n\\r\\n### Describe the bug\\r\\n\\r\\nWhen issuing a large amount of requests with an async client via an SSH http proxy, the client loses connection and throws an exception. This doesn't happen on localhost.\\r\\n\\r\\n### To reproduce\\r\\n\\r\\nMy RPC adapter:\\r\\n\\r\\n```python\\r\\nclass AsyncJSONRPC(object):\\r\\n    def __init__(self,\\r\\n                 rpc_uri: str = 'http://localhost/'):\\r\\n        self.rpc_uri = rpc_uri\\r\\n        self._client = self._get_httpx_client()\\r\\n\\r\\n    async def close(self):\\r\\n        await self._client.aclose()\\r\\n\\r\\n    async def __aenter__(self):\\r\\n        return self\\r\\n\\r\\n    async def __aexit__(self, *excinfo):\\r\\n        await self.close()\\r\\n\\r\\n    def _get_httpx_client(self) -> httpx.AsyncClient:\\r\\n        \\\"\\\"\\\"Return an async httpx client pointing to ethereum_client_rpc_uri.\\\"\\\"\\\"\\r\\n        return httpx.AsyncClient(base_url=self.rpc_uri)\\r\\n\\r\\n    async def json_rpc_request(self, body: dict) -> httpx.Response:\\r\\n        \\\"\\\"\\\"Return the response to the request.\\\"\\\"\\\"\\r\\n        response = await self._client.post(\\r\\n                url=self.rpc_uri,\\r\\n      "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "ConnectionClosed when role=SERVER and state=SEND_RESPONSE",
+    "repository": "encode/httpcore"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "RemoteProtocolError can't handle event type ConnectionClosed",
+    "repository": "encode/httpcore"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "rest can't handle event type ConnectionClosed SEND_RESPONSE",
+    "repository": "home-assistant/core"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "ConnectionClosed SEND_RESPONSE RemoteProtocolError server closes connection without response",
+    "repository": "python-hyper/h11"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "can't handle event type ConnectionClosed",
+    "repository": "python-hyper/h11"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "can't handle event type ConnectionClosed when role=SERVER",
+    "repository": "encode/httpx"
+   },
+   "result": "[{\"repository\": \"encode/httpx\", \"number\": 96, \"title\": \"h11._util.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2019-06-18\"}, {\"repository\": \"encode/httpx\", \"number\": 1478, \"title\": \"httpx.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2021-02-21\"}]"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "encode/httpx",
+    "issue": 1478,
+    "confidence": "low",
+    "note": "The error is h11's RemoteProtocolError, raised through httpx, which Home Assistant's rest integration uses. The server closed the connection before it finished sending the response. encode/httpx #1478 reports the same message, and a maintainer there says it happens when a connection is closed prematurely. That issue was opened in 2021, after this report (HA 0.118, 2020), and its cause was a proxy under heavy load. I found no closer match. encode/httpx #96 has the same message but was moved over from the http3 library, so I ruled it out. I could not confirm that either issue explains this failure."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

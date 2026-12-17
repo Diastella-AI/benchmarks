@@ -1,0 +1,48 @@
+{
+ "case": "case49",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "medium",
+ "note": "The bug is in the iam-controller's own delete logic. It deletes versions before it checks for attachments. The IAM API forces that ordering and the controller doesn't guard against it. I found no upstream library issue that matches. The known-bugs lookup returned only unrelated reports, and a search of the ACK community repo found nothing.",
+ "tool_calls": 2,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 6,
+  "output": 544,
+  "cache_read": 1462,
+  "cache_write": 2649
+ },
+ "cost_usd": 0.0122,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "iam-controller deleting attached Policy deletes non-default versions then DeletePolicy fails with DeleteConflict",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-19758\", \"title\": \"fix some links in the Create Automations how-to\", \"state\": \"fixed\", \"reported_on\": \"2025-12-12\", \"closed_by\": [\"PR-19759\"], \"first_release_after_the_fix\": \"3.6.7\", \"words_shared_with_your_description\": []}, {\"library\": \"mlflow/mlflow\", \"report\": \"ISSUE-24728\", \"title\": \"[BUG] Model registry shows delete/edit buttons to all users regardless of permissions\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-07-29\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"mlflow/mlflow\", \"report\": \"ISSUE-24725\", \"title\": \"[BUG] DeleteRunModal shows hardcoded error message instead of actual error on failure\", \"state\": \"fixed\", \"reported_on\": \"2026-07-29\", \"closed_by\": [\"PR-24730\"], \"first_release_after_the_fix\": \"v3.16.0\", \"words_shared_with_your_description\": []}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-23504\", \"title\": \"`prefect automation delete --all` leaves automations behind when there are more than 200\", \"state\": \"fixed\", \"reported_on\": \"2026-10-21\", \"closed_by\": [\"PR-23521\"], \"first_release_after_the_fix\": \"3.9.1\", \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-9230\", \"title\": \"Dapr Jobs being deleted accidentally when deleting a K8s namespace\", \"state\": \"fixed\", \"reported_on\": \"2025-12-08\", \"closed_by\": [\"PR-9231\"], \"first_release_after_the_fix\": \"v1.17.0\", \"words_shared_with_your_"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Policy delete attached DeleteConflict versions deleted",
+    "repository": "aws-controllers-k8s/community"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "medium",
+    "note": "The bug is in the iam-controller's own delete logic. It deletes versions before it checks for attachments. The IAM API forces that ordering and the controller doesn't guard against it. I found no upstream library issue that matches. The known-bugs lookup returned only unrelated reports, and a search of the ACK community repo found nothing."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

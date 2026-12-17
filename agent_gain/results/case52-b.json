@@ -1,0 +1,80 @@
+{
+ "case": "case52",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "dapr/dapr",
+ "answer_issue": 8683,
+ "confidence": "medium",
+ "note": "dapr/dapr#8683 quotes this report (originally dotnet-sdk#1522) word for word and was opened against the runtime. The app gets timer fires with `callback: \"\"`, which causes the NullReferenceException in the .NET SDK. dapr/dapr#10088 describes the same cause (the cross-host timer fire drops the callback, a regression since 1.15.3). Both issues were closed without a fix. I chose #8683 because it is the report that matches this failure directly.",
+ "tool_calls": 6,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 12,
+  "output": 1296,
+  "cache_read": 12004,
+  "cache_write": 7178
+ },
+ "cost_usd": 0.0321,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Dapr 1.15.3 actor timers generate internal errors, OnActorMethodFailedAsync called, timers still fire",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8683\", \"title\": \"Actor timers are losing data and failing to trigger between pod migrations\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-04-25\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"actor\", \"timers\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8982\", \"title\": \"There is a bug in the expiration time of the actor\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-08-13\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"actor\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-10088\", \"title\": \"Actor timer fired cross-host loses its callback, invoking the app with callback \\\"\\\" (HTTP apps get ACTOR_METHOD_DOES_NOT_EXIST forever)\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-06-10\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"actor\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-10144\", \"title\": \"Actor timer callbacks for different actors don't run concurrently\", \"state\": \"fixed\", \"reported_on\": \"2026-06-30\", \"closed_by\": [\"PR-10145\"], \"first_release_after_the_fix\": \"v1.16.17\", \"words_shared_with_your_description\": [\"actor\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-7734\", \"title\": \"Daprd deleting actors unexpectedly\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-05-15\", \"closed_by\": [], \"first_release_after_the_fix\": nul"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "actor timer internal error 1.15 OnActorMethodFailedAsync",
+    "repository": "dapr/dapr"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "actor timer error after upgrade 1.15 timer method called but exception",
+    "repository": "dapr/dotnet-sdk"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "timers generate internal errors 1.15.3",
+    "repository": "dapr/dapr"
+   },
+   "result": "[{\"repository\": \"dapr/dapr\", \"number\": 8683, \"title\": \"Actor timers are losing data and failing to trigger between pod migrations\", \"state\": \"closed\", \"opened_on\": \"2025-04-25\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "dapr/dapr",
+    "number": 8683
+   },
+   "result": "{\"title\": \"Actor timers are losing data and failing to trigger between pod migrations\", \"state\": \"closed\", \"opened_on\": \"2025-04-25\", \"closed_on\": \"2025-08-03\", \"labels\": [\"kind/bug\", \"stale\"], \"text\": \"## In what area(s)?\\n\\n/area runtime\\n\\n## What version of Dapr?\\n\\n1.15.3\\n\\n## Expected Behavior\\n\\nThis issue was originally reported [here](https://github.com/dapr/dotnet-sdk/issues/1522). After narrowing what was and wasn't a .NET SDK issue, I've urged the user to follow up with the runtime instead. \\n\\nHere's the original issue as reported (but without .NET concerns as they've been addressed):\\n\\n> Our .NET Core 9 app has a few actor timers and running in Azure Kubernetes Service with 2 replicas.\\n\\n> After upgrading to Dapr from 1.14.4 to 1.15.3 and after some time passed the app (.NET Core 9) started to log errors (from overridden Actor.OnActorMethodFailedAsync method) with the the same frequency as configured timers but despite these errors, the timer methods in the app still get called as expected:\\n\\n> 2025-04-24 13:40:04.115 | backend-55497cb86d-mgnkl | Actor TimerMethod FireTimerAsync finished\\n2025-04-24 13:40:04.304 | backend-55497cb86d-mgnkl | Actor TimerMethod FireTimerAsync starting\\n2025-04-24 13:40:04.306 | backend-55497cb86d-mgnkl | Actor TimerMethod FireTimerAsync failed: Object reference not set to an instance of an object.; System.NullReferenceException: Object reference not set to an instance of an object.\\n   at Dapr.Actors.Runtime.ActorManager.<>c__D"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "dapr/dapr",
+    "number": 10088
+   },
+   "result": "{\"title\": \"Actor timer fired cross-host loses its callback, invoking the app with callback \\\"\\\" (HTTP apps get ACTOR_METHOD_DOES_NOT_EXIST forever)\", \"state\": \"closed\", \"opened_on\": \"2026-06-10\", \"closed_on\": \"2026-10-01\", \"labels\": [\"kind/bug\", \"stale\"], \"text\": \"## In what area(s)?\\n\\n/area runtime\\n\\n## What version of Dapr?\\n\\nObserved on 1.17.7 (Kubernetes, JS SDK 3.17.0, HTTP app channel, 3 app replicas).\\n\\nIntroduced in 1.15.0 by the actors runtime rewrite (#8310), which began routing\\ntimer fires cross-host via `CallActorReminder` / `internals.v1.Reminder` \\u2014 the\\nproto gained `is_timer` for this but never carried the timer's `callback`.\\nVersions 1.15.0\\u20131.15.2 partially masked it because a failed timer invocation\\ndeleted the timer; since #8549 (1.15.3, \\\"always tick timer invocations\\nforwards\\\") an orphaned timer fails and retries forever. The root cause is\\nunchanged through 1.18.0.\\n\\n## Expected Behavior\\n\\nWhen an actor timer registered with a `callback` fires, the app should receive the\\ncallback name regardless of which daprd instance delivers the invocation \\u2014 including\\nwhen placement has moved the actor to a different host since the timer was registered.\\n\\n## Actual Behavior\\n\\nTimers live in the in-memory queue of the daprd that registered them. When the actor\\nhas since been rebalanced to another host, the fire is forwarded over internal gRPC\\nand arrives at the app with `\\\"callback\\\": \\\"\\\"`. SDKs that dispatch timers by callback\\nname (e."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "dapr/dapr",
+    "issue": 8683,
+    "confidence": "medium",
+    "note": "dapr/dapr#8683 quotes this report (originally dotnet-sdk#1522) word for word and was opened against the runtime. The app gets timer fires with `callback: \"\"`, which causes the NullReferenceException in the .NET SDK. dapr/dapr#10088 describes the same cause (the cross-host timer fire drops the callback, a regression since 1.15.3). Both issues were closed without a fix. I chose #8683 because it is the report that matches this failure directly."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "case": "case39",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "fastapi/fastapi",
+ "answer_issue": 4939,
+ "confidence": "low",
+ "note": "The best match I found is a DELETE route with a 204 status that sends a body. That makes the server complain that the response is longer than its Content-Length. In issue 4939 the server was uvicorn with httptools, and the error was \"Response content longer than Content-Length\". The reporter's error comes from h11, but the mechanism looks the same. A comment on 4939 traces it to a Starlette change that no longer drops the body on a 204. The reporter's code may also just be wrong, because it sends a JSONResponse body with a 204. I didn't confirm that, and issue 2832 is a close alternative.",
+ "tool_calls": 6,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 10,
+  "output": 1400,
+  "cache_read": 10184,
+  "cache_write": 6505
+ },
+ "cost_usd": 0.0313,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "h11 LocalProtocolError Too much data for declared Content-Length on DELETE with status 204 JSONResponse",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"encode/httpx\", \"report\": \"ISSUE-1482\", \"title\": \"Too much data for declared Content-Length when passing string with non-ascii characters via files parameter\", \"state\": \"fixed\", \"reported_on\": \"2021-02-24\", \"closed_by\": [\"PR-1537\"], \"first_release_after_the_fix\": \"0.18.0\", \"words_shared_with_your_description\": [\"too\", \"much\", \"data\", \"declared\", \"content\", \"length\"]}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-4939\", \"title\": \"Response content longer than Content-Length error for DELETE and NoContent\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2022-05-23\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"content\", \"length\", \"delete\"]}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-4949\", \"title\": \"FastApi Error : \\\"RuntimeError: Response content longer than Content-Length\\\"\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2022-05-25\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"content\", \"length\"]}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-429\", \"title\": \"OpenAPI: HTTP_422 response does not use custom media_type\", \"state\": \"fixed\", \"reported_on\": \"2019-08-12\", \"closed_by\": [\"PR-437\"], \"first_release_after_the_fix\": \"0.37.0\", \"words_shared_with_your_description\": []}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-23876\", \"title\": \"422 responses use exception_message and exception_detail, but the OpenAPI document lists "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Too much data for declared Content-Length 204",
+    "repository": "tiangolo/fastapi"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "fastapi/fastapi",
+    "number": 2832
+   },
+   "result": "{\"title\": \"FastAPI always returns content, even if 204 no content status code is set.\", \"state\": \"closed\", \"opened_on\": \"2021-02-18\", \"closed_on\": \"2022-09-14\", \"labels\": [\"bug\", \"answered\", \"reviewed\"], \"text\": \"### First check\\r\\n\\r\\n* [x] I added a very descriptive title to this issue.\\r\\n* [x] I used the GitHub search to find a similar issue and didn't find it.\\r\\n* [x] I searched the FastAPI documentation, with the integrated search.\\r\\n* [x] I already searched in Google \\\"How to X in FastAPI\\\" and didn't find any information.\\r\\n* [x] I already read and followed all the tutorial in the docs and didn't find an answer.\\r\\n* [x] I already checked if it is not related to FastAPI but to [Pydantic](https://github.com/samuelcolvin/pydantic).\\r\\n* [x] I already checked if it is not related to FastAPI but to [Swagger UI](https://github.com/swagger-api/swagger-ui).\\r\\n* [x] I already checked if it is not related to FastAPI but to [ReDoc](https://github.com/Redocly/redoc).\\r\\n* [x] After submitting this, I commit to one of:\\r\\n    * Read open issues with questions until I find 2 issues where I can help someone and add a comment to help there.\\r\\n    * I already hit the \\\"watch\\\" button in this repository to receive notifications and I commit to help at least 2 people that ask questions in the future.\\r\\n    * Implement a Pull Request for a confirmed bug.\\r\\n### Example\\r\\n\\r\\n```Python\\r\\nfrom fastapi import FastAPI\\r\\nfrom starlette.status import HTTP_204_NO_CONTENT\\r\\napp = Fast"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "fastapi/fastapi",
+    "number": 4939
+   },
+   "result": "{\"title\": \"Response content longer than Content-Length error for DELETE and NoContent\", \"state\": \"closed\", \"opened_on\": \"2022-05-23\", \"closed_on\": \"2022-09-03\", \"labels\": [\"bug\", \"answered\", \"reviewed\"], \"text\": \"### First Check\\r\\n\\r\\n- [X] I added a very descriptive title to this issue.\\r\\n- [X] I used the GitHub search to find a similar issue and didn't find it.\\r\\n- [X] I searched the FastAPI documentation, with the integrated search.\\r\\n- [X] I already searched in Google \\\"How to X in FastAPI\\\" and didn't find any information.\\r\\n- [X] I already read and followed all the tutorial in the docs and didn't find an answer.\\r\\n- [X] I already checked if it is not related to FastAPI but to [Pydantic](https://github.com/samuelcolvin/pydantic).\\r\\n- [X] I already checked if it is not related to FastAPI but to [Swagger UI](https://github.com/swagger-api/swagger-ui).\\r\\n- [X] I already checked if it is not related to FastAPI but to [ReDoc](https://github.com/Redocly/redoc).\\r\\n\\r\\n### Commit to Help\\r\\n\\r\\n- [X] I commit to help with one of those options \\ud83d\\udc46\\r\\n\\r\\n### Example Code\\r\\n\\r\\n```python\\r\\nfrom fastapi import FastAPI, status\\r\\n\\r\\napp = FastAPI()\\r\\n\\r\\n\\r\\n@app.delete(\\\"/\\\", status_code=status.HTTP_204_NO_CONTENT)\\r\\ndef read_root():\\r\\n    return None\\r\\n```\\r\\n\\r\\n\\r\\n### Description\\r\\n\\r\\nUpon requesting above code I got expected response but my logs shows that there is an error in uvicorn. The problem exists for DELETE method and NoContent response statu"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "204 response body Content-Length JSONResponse h11 Too much data",
+    "repository": "encode/starlette"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Too much data for declared Content-Length",
+    "repository": "encode/uvicorn"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "fastapi/fastapi",
+    "issue": 4939,
+    "confidence": "low",
+    "note": "The best match I found is a DELETE route with a 204 status that sends a body. That makes the server complain that the response is longer than its Content-Length. In issue 4939 the server was uvicorn with httptools, and the error was \"Response content longer than Content-Length\". The reporter's error comes from h11, but the mechanism looks the same. A comment on 4939 traces it to a Starlette change that no longer drops the body on a 204. The reporter's code may also just be wrong, because it sends a JSONResponse body with a 204. I didn't confirm that, and issue 2832 is a close alternative."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

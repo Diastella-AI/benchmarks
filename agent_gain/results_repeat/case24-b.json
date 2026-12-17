@@ -1,0 +1,80 @@
+{
+ "case": "case24",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no matching upstream report. The failure looks like it comes from sentry-sdk's own import fallback to langchain_classic. I searched langchain-ai/langchain and the known-bugs lookup, and neither returned a relevant issue.",
+ "tool_calls": 6,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 10,
+  "output": 1145,
+  "cache_read": 9690,
+  "cache_write": 4945
+ },
+ "cost_usd": 0.0248,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Python 3.14 import langchain fails",
+    "repository": "langchain-ai/langchain"
+   },
+   "result": "[{\"repository\": \"langchain-ai/langchain\", \"number\": 41981, \"title\": \"langchain.mcp: MCP tool arguments named config or run_manager never reach the server\", \"state\": \"open\", \"opened_on\": \"2026-11-20\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 41471, \"title\": \"_generate_response_from_error leaves an unawaited coroutine when the error's response comes from an async HTTP client\", \"state\": \"open\", \"opened_on\": \"2026-10-25\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 41842, \"title\": \"OpenAIModerationMiddleware: exit_behavior=\\\"end\\\" breaks the saved conversation, and tool-call arguments are never checked\", \"state\": \"open\", \"opened_on\": \"2026-11-13\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 36290, \"title\": \"Agent with structured output fails when OpenAI response has phased response with 'commentary' and 'final_answer'\", \"state\": \"open\", \"opened_on\": \"2026-03-27\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 41020, \"title\": \"nomic: `NomicEmbeddings.embed_image` raises a bare `AssertionError` unless `vision_model` is set, and `vision_model` is rejected by type checkers\", \"state\": \"open\", \"opened_on\": \"2026-10-03\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 35629, \"title\": \"`trim_messages` breaks when `token_counter` is a per-message callable (lambda, subclass annotation, or postponed annotations)\", \"state\": \"open\", \"opened_on\": \"2026-03-07\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 39835, \"title\": \"core: `DictPromptTemplate.afor"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "langchain 0.3 Python 3.14 import error ModuleNotFoundError langchain_classic",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"mlflow/mlflow\", \"report\": \"ISSUE-24774\", \"title\": \"mlflow.langchain.autolog() raises ModuleNotFoundError when only langchain-core + langgraph are installed\", \"state\": \"fixed\", \"reported_on\": \"2026-07-31\", \"closed_by\": [\"PR-24846\"], \"first_release_after_the_fix\": \"v3.16.0\", \"words_shared_with_your_description\": [\"langchain\", \"modulenotfounderror\"]}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12421\", \"title\": \"Deferred imports failure with Python 3.14\", \"state\": \"fixed\", \"reported_on\": \"2025-10-18\", \"closed_by\": [\"PR-12427\"], \"first_release_after_the_fix\": \"v2.12.4\", \"words_shared_with_your_description\": [\"python\"]}, {\"library\": \"gradio-app/gradio\", \"report\": \"ISSUE-12824\", \"title\": \"Broken code examples for LangChain\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-01-26\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"langchain\"]}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-20085\", \"title\": \"How to write/run a basic Hello World for docker-compose\", \"state\": \"fixed\", \"reported_on\": \"2026-01-01\", \"closed_by\": [\"PR-20089\"], \"first_release_after_the_fix\": \"3.6.10\", \"words_shared_with_your_description\": []}, {\"library\": \"pallets/flask\", \"report\": \"ISSUE-1911\", \"title\": \"Wrong import json library\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2016-06-14\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"import\"]}, {\"library\": \""
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "LangchainIntegration Python 3.14 langchain_classic",
+    "repository": "getsentry/sentry-python"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "langchain-core Python 3.14 pydantic v1 import error",
+    "repository": "langchain-ai/langchain"
+   },
+   "result": "[{\"repository\": \"langchain-ai/langchain\", \"number\": 41761, \"title\": \"Tool returning a pydantic model yields a Python repr instead of JSON in ToolMessage.content\", \"state\": \"open\", \"opened_on\": \"2026-11-09\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 36290, \"title\": \"Agent with structured output fails when OpenAI response has phased response with 'commentary' and 'final_answer'\", \"state\": \"open\", \"opened_on\": \"2026-03-27\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 36750, \"title\": \"Feature/Bug: Implement missing Language.PERL separators and fix InMemoryCache maxsize update bug\", \"state\": \"open\", \"opened_on\": \"2026-04-15\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 36931, \"title\": \"fix(core): remove 5 unnecessary type: ignore comments in ai.py\", \"state\": \"open\", \"opened_on\": \"2026-04-22\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 37423, \"title\": \"HTMLSemanticPreservingSplitter processes malformed and unsafe links\", \"state\": \"open\", \"opened_on\": \"2026-05-14\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 41020, \"title\": \"nomic: `NomicEmbeddings.embed_image` raises a bare `AssertionError` unless `vision_model` is set, and `vision_model` is rejected by type checkers\", \"state\": \"open\", \"opened_on\": \"2026-10-03\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 42220, \"title\": \"ChatAnthropic without an API key fails with `AnthropicConnectionError: Connection error.` on anthropic 2.x (the #39285 message no longer appears)\", \"state\": \"clos"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Python 3.14 support langchain 0.3 ImportError",
+    "repository": "langchain-ai/langchain"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "langchain_classic Python 3.14",
+    "repository": "langchain-ai/langchain"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no matching upstream report. The failure looks like it comes from sentry-sdk's own import fallback to langchain_classic. I searched langchain-ai/langchain and the known-bugs lookup, and neither returned a relevant issue."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

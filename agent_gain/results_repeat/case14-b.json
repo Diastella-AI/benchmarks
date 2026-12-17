@@ -1,0 +1,107 @@
+{
+ "case": "case14",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "encode/httpx",
+ "answer_issue": 914,
+ "confidence": "low",
+ "note": "I couldn't identify the reporter's project or confirm which HTTP library it uses. The traceback matches httpx #914: the same `_ProactorBasePipeTransport.__del__` failure at proactor_events.py line 116, raising \"Event loop is closed\" on Windows with Python 3.8 or later. This is a best guess. The same error is also linked from aiohttp issues, so the project may use aiohttp instead.",
+ "tool_calls": 9,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 18,
+  "output": 1824,
+  "cache_read": 29626,
+  "cache_write": 6893
+ },
+ "cost_usd": 0.0385,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "pytest \"Event loop is closed\" Traceback proactor_events.py __del__ self.close() after tests pass on Windows Python 3.9",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"encode/httpx\", \"report\": \"ISSUE-914\", \"title\": \"Windows - Python 3.8+ raises \\\"RuntimeError: Event Loop is closed\\\" on exit.\", \"state\": \"open\", \"reported_on\": \"2020-04-30\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"event\", \"loop\", \"closed\", \"windows\", \"python\"]}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-6947\", \"title\": \"unittest.TestCase cleanup functions not invoked on test failure\", \"state\": \"fixed\", \"reported_on\": \"2020-03-20\", \"closed_by\": [\"PR-7151\"], \"first_release_after_the_fix\": \"5.4.2\", \"words_shared_with_your_description\": []}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-10831\", \"title\": \"`pytrace=False` and \\\"--tb=line\\\" reports \\\"None\\\"\", \"state\": \"fixed\", \"reported_on\": \"2023-03-23\", \"closed_by\": [\"PR-10905\"], \"first_release_after_the_fix\": \"7.3.2\", \"words_shared_with_your_description\": []}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-10506\", \"title\": \"`pytest` uses filesystem root (`C:\\\\`) as root dir on Windows\", \"state\": \"fixed\", \"reported_on\": \"2022-11-17\", \"closed_by\": [\"PR-10526\"], \"first_release_after_the_fix\": \"7.2.1\", \"words_shared_with_your_description\": [\"windows\"]}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-10466\", \"title\": \"PyTest internal error when using \\\"except*\\\" on an unhashable exception\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2022-11-03\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_desc"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Event loop is closed proactor_events __del__ pytest",
+    "repository": "pytest-dev/pytest-asyncio"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "encode/httpx",
+    "number": 914
+   },
+   "result": "{\"title\": \"Windows - Python 3.8+ raises \\\"RuntimeError: Event Loop is closed\\\" on exit.\", \"state\": \"open\", \"opened_on\": \"2020-04-30\", \"closed_on\": null, \"labels\": [\"bug\", \"concurrency/asyncio\", \"external\"], \"text\": \"### Checklist\\r\\n\\r\\n<!-- Please make sure you check all these items before submitting your bug report. -->\\r\\n\\r\\n- [ x] The bug is reproducible against the latest release and/or `master`.\\r\\n- [ x] There are no similar issues or pull requests to fix it yet.\\r\\n\\r\\n### Describe the bug\\r\\nI get the following traceback when running the attached code\\r\\n\\r\\n```\\r\\n404\\r\\nException ignored in: <function _ProactorBasePipeTransport.__del__ at 0x0000017C63D5E310>\\r\\nTraceback (most recent call last):\\r\\n  File \\\"C:\\\\Python\\\\Python38\\\\lib\\\\asyncio\\\\proactor_events.py\\\", line 116, in __del__\\r\\n    self.close()\\r\\n  File \\\"C:\\\\Python\\\\Python38\\\\lib\\\\asyncio\\\\proactor_events.py\\\", line 108, in close\\r\\n    self._loop.call_soon(self._call_connection_lost, None)\\r\\n  File \\\"C:\\\\Python\\\\Python38\\\\lib\\\\asyncio\\\\base_events.py\\\", line 715, in call_soon\\r\\n    self._check_closed()\\r\\n  File \\\"C:\\\\Python\\\\Python38\\\\lib\\\\asyncio\\\\base_events.py\\\", line 508, in _check_closed\\r\\n    raise RuntimeError('Event loop is closed')\\r\\nRuntimeError: Event loop is closed\\r\\n```\\r\\n\\r\\n\\r\\n### To reproduce\\r\\n\\r\\n```\\r\\nasync def testing():\\r\\n    client = httpx.AsyncClient()\\r\\n    response = await client.get(\\\"https://www.google.com/\\\")\\r\\n    await client.aclose()\\r\\n    print(response.st"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Event loop is closed CircleCI tests run forever pytest test/test_utils.py seifertm",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "\"Event loop is closed\" warning tests CircleCI run forever test_utils",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Event loop is closed pytest warnings CircleCI never finishes",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"Treystu/harness\", \"number\": 295, \"title\": \"[burndown] TRACKER: full completion burndown \\u2014 all remaining work, waved and ordered\", \"state\": \"open\", \"opened_on\": \"2026-10-20\"}, {\"repository\": \"Treystu/harness\", \"number\": 995, \"title\": \"Driver Manager programme tracker II \\u2014 successor to #295 (comment-capped at 2500)\", \"state\": \"open\", \"opened_on\": \"2026-12-05\"}, {\"repository\": \"MSSTXNEWS/nox-helion-pp-private-build\", \"number\": 177, \"title\": \"NOX V16 \\u00b7 CURRENT 3 MANUAL PRIMARY + 15 SUPPORTING AUTO \\u00b7 \\u041e\\u0422\\u0427-1 CONTROL / NO-LOSS\", \"state\": \"open\", \"opened_on\": \"2026-10-28\"}, {\"repository\": \"TriAiiag/vertical-apps\", \"number\": 103, \"title\": \"[AI-Debate] Frontend Fabrication Purge & Rural UX Roadmap\", \"state\": \"open\", \"opened_on\": \"2026-10-10\"}, {\"repository\": \"pypa/pip\", \"number\": 9187, \"title\": \"New resolver takes a very long time to complete\", \"state\": \"closed\", \"opened_on\": \"2020-11-30\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Event loop is closed _ProactorBasePipeTransport.__del__ after pytest-asyncio tests pass",
+    "libraries": [
+     "aio-libs/aiohttp",
+     "pytest-dev/pytest-asyncio"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"encode/httpx\", \"report\": \"ISSUE-914\", \"title\": \"Windows - Python 3.8+ raises \\\"RuntimeError: Event Loop is closed\\\" on exit.\", \"state\": \"open\", \"reported_on\": \"2020-04-30\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"event\", \"loop\", \"closed\"]}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-6947\", \"title\": \"unittest.TestCase cleanup functions not invoked on test failure\", \"state\": \"fixed\", \"reported_on\": \"2020-03-20\", \"closed_by\": [\"PR-7151\"], \"first_release_after_the_fix\": \"5.4.2\", \"words_shared_with_your_description\": []}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-7989\", \"title\": \"pytest stuck after assertion fail\", \"state\": \"open\", \"reported_on\": \"2020-11-01\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"scrapy/scrapy\", \"report\": \"ISSUE-5740\", \"title\": \"asyncio exception in scrapy shell\", \"state\": \"fixed\", \"reported_on\": \"2022-11-29\", \"closed_by\": [\"PR-5760\"], \"first_release_after_the_fix\": \"2.8.0\", \"words_shared_with_your_description\": [\"asyncio\"]}, {\"library\": \"scrapy/scrapy\", \"report\": \"ISSUE-5765\", \"title\": \"AsyncioTest failures\", \"state\": \"fixed\", \"reported_on\": \"2022-12-19\", \"closed_by\": [\"PR-5782\"], \"first_release_after_the_fix\": \"2.8.0\", \"words_shared_with_your_description\": []}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-6956\", \"title\": \"ConftestImportFailure: internal traceback when non-root conftest raises"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "RuntimeError Event loop is closed _ProactorBasePipeTransport pytest-asyncio windows warnings",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"wilson-romero/ai-harness\", \"number\": 22, \"title\": \"Ejecuci\\u00f3n de la bater\\u00eda en Windows: instrucciones para el agente\", \"state\": \"open\", \"opened_on\": \"2026-11-26\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Event loop is closed proactor_events __del__ pytest",
+    "repository": "encode/httpx"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "encode/httpx",
+    "issue": 914,
+    "confidence": "low",
+    "note": "I couldn't identify the reporter's project or confirm which HTTP library it uses. The traceback matches httpx #914: the same `_ProactorBasePipeTransport.__del__` failure at proactor_events.py line 116, raising \"Event loop is closed\" on Windows with Python 3.8 or later. This is a best guess. The same error is also linked from aiohttp issues, so the project may use aiohttp instead."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

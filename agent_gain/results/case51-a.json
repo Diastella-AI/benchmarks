@@ -1,0 +1,144 @@
+{
+ "case": "case51",
+ "arm": "a",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I didn't find an existing upstream bug report that clearly explains this failure. The closest match was dapr/dapr#7834, which asks control plane services to listen on localhost by default. It doesn't clearly cover the 1.15 case of a VM reaching the host's runtime, so I'm not naming it.",
+ "tool_calls": 12,
+ "asked_diastella": 0,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 18,
+  "output": 1773,
+  "cache_read": 22331,
+  "cache_write": 5453
+ },
+ "cost_usd": 0.0336,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "1.15 standalone scheduler host address remote VM dapr init --slim",
+    "repository": "dapr/dapr"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "DAPR 1.15 not working in standalone mode when called from a VM",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "scheduler address standalone",
+    "repository": "dapr/dapr"
+   },
+   "result": "[{\"repository\": \"dapr/dapr\", \"number\": 11224, \"title\": \"Sidecar never detects a dropped connection to the standalone placement service (no client keepalive); #10572 fixed only scheduler-served placement\", \"state\": \"open\", \"opened_on\": \"2026-11-23\"}, {\"repository\": \"dapr/dapr\", \"number\": 7834, \"title\": \"Control plane services to listen on localhost by default\", \"state\": \"open\", \"opened_on\": \"2024-06-21\"}, {\"repository\": \"dapr/dapr\", \"number\": 10721, \"title\": \"v1.19 Endgame\", \"state\": \"closed\", \"opened_on\": \"2026-10-11\"}, {\"repository\": \"dapr/dapr\", \"number\": 9056, \"title\": \"Better user experience through better (less!) logging\", \"state\": \"closed\", \"opened_on\": \"2025-09-10\"}, {\"repository\": \"dapr/dapr\", \"number\": 8277, \"title\": \"[Workflows] Events are disappearing during `ContinueAsNew` \", \"state\": \"closed\", \"opened_on\": \"2024-11-13\"}, {\"repository\": \"dapr/dapr\", \"number\": 9348, \"title\": \"[1.17] integration test failure - placement leadership err\", \"state\": \"closed\", \"opened_on\": \"2026-01-23\"}, {\"repository\": \"dapr/dapr\", \"number\": 8936, \"title\": \"master branch workflow fanout integration test failures\", \"state\": \"closed\", \"opened_on\": \"2025-07-30\"}, {\"repository\": \"dapr/dapr\", \"number\": 8911, \"title\": \"jobs integration test failure\", \"state\": \"closed\", \"opened_on\": \"2025-07-23\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "dapr 1.15 standalone VM",
+    "repository": "dapr/cli"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "dapr/dapr",
+    "number": 7834
+   },
+   "result": "{\"title\": \"Control plane services to listen on localhost by default\", \"state\": \"open\", \"opened_on\": \"2024-06-21\", \"closed_on\": null, \"labels\": [\"kind/bug\", \"P1\", \"kind/security\", \"pinned\"], \"text\": \"<!-- If you need to report a security issue please visit https://docs.dapr.io/operations/support/support-security-issues -->\\r\\n\\r\\n## In what area(s)?\\r\\n\\r\\n<!-- Remove the '> ' to select -->\\r\\n\\r\\n> /area runtime\\r\\n\\r\\n/area operator\\r\\n/area placement\\r\\n/area injector\\r\\n/area sentry\\r\\n/area scheduler\\r\\n\\r\\n> /area docs\\r\\n\\r\\n> /area test-and-release\\r\\n\\r\\n## What version of Dapr?\\r\\n\\r\\n<= 1.14.x\\r\\n\\r\\n## Expected Behavior\\r\\n\\r\\nRunning any control plane service should only listen to localhost loopback by default.\\r\\n\\r\\n### Requirements\\r\\n\\r\\n1. `dapr init -k` continues to work with runtime version +/- 1\\r\\n2. `dapr init` continues to work with runtime version +/- 1\\r\\n\\r\\nThis means that the following requirements derive from 1 and 2:\\r\\n- No code change in Dapr CLI\\r\\n- Users can upgrade or downgrade (1 version step) Dapr control plane on Kubernetes as usual without any extra steps\\r\\n- Users can replace their control plane container image version tag without having to add new params\\r\\n\\r\\nBy definition, this change will break users that are running Dapr control plane without a Docker image and they will need to add an extra configuration (env var, cmd arg, or anything else).\\r\\n\\r\\n## Actual Behavior\\r\\n\\r\\nRunning any control plane service listens on all netwo"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "scheduler connection refused remote host dapr init 1.15 placement listen",
+    "repository": "dapr/dapr"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "scheduler-host-address remote sidecar cannot connect scheduler docker",
+    "repository": "dapr/dapr"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "dapr init slim remote placement scheduler host",
+    "repository": "dapr/cli"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "scheduler localhost 50006 sidecar fails",
+    "repository": "dapr/dapr"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "scheduler host address",
+    "repository": "dapr/cli"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "scheduler",
+    "repository": "dapr/cli"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "standalone VM",
+    "repository": "dapr/dapr"
+   },
+   "result": "[{\"repository\": \"dapr/dapr\", \"number\": 8936, \"title\": \"master branch workflow fanout integration test failures\", \"state\": \"closed\", \"opened_on\": \"2025-07-30\"}, {\"repository\": \"dapr/dapr\", \"number\": 8909, \"title\": \"workflow integration test failures\", \"state\": \"closed\", \"opened_on\": \"2025-07-23\"}, {\"repository\": \"dapr/dapr\", \"number\": 5389, \"title\": \"Cross cluster communication in Dapr\", \"state\": \"closed\", \"opened_on\": \"2022-10-20\"}, {\"repository\": \"dapr/dapr\", \"number\": 8056, \"title\": \"initialization error occurred for pubsub (pubsub.redis/v1)\", \"state\": \"closed\", \"opened_on\": \"2024-09-05\"}, {\"repository\": \"dapr/dapr\", \"number\": 5847, \"title\": \"Dapr sidecar working for DotNet but not Springboot app\", \"state\": \"closed\", \"opened_on\": \"2023-01-29\"}, {\"repository\": \"dapr/dapr\", \"number\": 3950, \"title\": \"I have some applications in private hosted VMs whats the best practice for self hosted dapr\", \"state\": \"closed\", \"opened_on\": \"2021-11-25\"}, {\"repository\": \"dapr/dapr\", \"number\": 3045, \"title\": \"\\\"process component pubsub error: init timeout for component pubsub exceeded after 5s\\\"\", \"state\": \"closed\", \"opened_on\": \"2021-04-12\"}, {\"repository\": \"dapr/dapr\", \"number\": 2705, \"title\": \"Actor reminders persist beyond unregister intermittently\", \"state\": \"closed\", \"opened_on\": \"2021-01-23\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "scheduler listen-address 127.0.0.1 not reachable",
+    "repository": "dapr/dapr"
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "1.15 scheduler error sidecar remote machine dapr init",
+    "repository": null
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I didn't find an existing upstream bug report that clearly explains this failure. The closest match was dapr/dapr#7834, which asks control plane services to listen on localhost by default. It doesn't clearly cover the 1.15 case of a VM reaching the host's runtime, so I'm not naming it."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

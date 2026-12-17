@@ -1,0 +1,148 @@
+{
+ "case": "case46",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no upstream bug report that matches. The searches in the OpenTelemetry helm charts, demo and prometheus-community repos returned nothing relevant. The known-bugs lookup only returned unrelated Prometheus issues, such as Caddy and Streamlit. I never confirmed the cause. My guess is that Prometheus is scraping a gRPC (HTTP/2) port, which would explain the \"malformed HTTP response\" error. That would be a configuration problem in the demo chart itself, not a bug in a dependency.",
+ "tool_calls": 12,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 2379,
+  "cache_read": 21136,
+  "cache_write": 5466
+ },
+ "cost_usd": 0.0396,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Prometheus scrape malformed HTTP response HTTP/1.x transport connection broken otel demo",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Prometheus scrape target down: net/http: HTTP/1.x transport connection broken: malformed HTTP response, Jaeger monitor tab empty, opentelemetry demo helm chart",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"caddyserver/caddy\", \"report\": \"ISSUE-3764\", \"title\": \"Promethus Metrics fail with gzip: invalid header\", \"state\": \"fixed\", \"reported_on\": \"2020-09-30\", \"closed_by\": [\"PR-3769\"], \"first_release_after_the_fix\": \"v2.2.1\", \"words_shared_with_your_description\": []}, {\"library\": \"streamlit/streamlit\", \"report\": \"ISSUE-14432\", \"title\": \"Error from prometheus when scraping /_stcore/metrics\", \"state\": \"fixed\", \"reported_on\": \"2026-03-20\", \"closed_by\": [\"PR-14476\"], \"first_release_after_the_fix\": \"1.56.0\", \"words_shared_with_your_description\": [\"prometheus\"]}, {\"library\": \"grafana/k6\", \"report\": \"ISSUE-2483\", \"title\": \"Header modification by k6/go: ++ Transfer-Encoding: chunked\", \"state\": \"open\", \"reported_on\": \"2022-04-06\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"traefik/traefik\", \"report\": \"ISSUE-13054\", \"title\": \"Errors middleware causes the metrics to not reflect real response status code\", \"state\": \"open\", \"reported_on\": \"2026-04-27\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"response\"]}, {\"library\": \"traefik/traefik\", \"report\": \"ISSUE-9362\", \"title\": \"panic when using local plugin mode\", \"state\": \"fixed\", \"reported_on\": \"2022-09-22\", \"closed_by\": [\"PR-1467\"], \"first_release_after_the_fix\": \"v2.9.4\", \"words_shared_with_your_description\": []}, {\"library\": \"grafana/k6\", \"report\": \"ISSUE-6201\", \"title\": \"Metric numVU is 0 in constant-arri"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "demo chart 0.38.0 Prometheus targets down malformed HTTP response",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Prometheus targets down malformed HTTP response Jaeger monitor tab empty",
+    "repository": "open-telemetry/opentelemetry-demo"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "OpenTelemetry demo chart default config not working correctly",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"o11y-dev/opentelemetry-skill\", \"number\": 119, \"title\": \"Upstream skill maintenance queue\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"Abhimanyu9988/oss-scout\", \"number\": 1, \"title\": \"Contribution board\", \"state\": \"open\", \"opened_on\": \"2026-10-07\"}, {\"repository\": \"cncf/endusers\", \"number\": 2114, \"title\": \"[Reference Architecture: ] Agentic RAG on Kubeflow \\u2014 Implementation Deep Dive\", \"state\": \"open\", \"opened_on\": \"2026-11-08\"}, {\"repository\": \"go-gitea/gitea\", \"number\": 32866, \"title\": \"Support for OpenTelemetry\", \"state\": \"open\", \"opened_on\": \"2024-12-16\"}, {\"repository\": \"abhishekpcnair/keelson\", \"number\": 249, \"title\": \"Coordination: cloud session \\u2194 WSL session (v0.1.0)\", \"state\": \"open\", \"opened_on\": \"2026-11-30\"}, {\"repository\": \"kubeshop/tracetest\", \"number\": 2987, \"title\": \"tracetest + signoz integration in K8S cluster not working as expected.\", \"state\": \"open\", \"opened_on\": \"2023-07-26\"}, {\"repository\": \"GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK\", \"number\": 349, \"title\": \"Release bigquery-agent-analytics-tracing 0.2.0: publish the Claude/Codex OTel admin stack to PyPI\", \"state\": \"open\", \"opened_on\": \"2026-07-08\"}, {\"repository\": \"yonatan895/rosetta\", \"number\": 1466, \"title\": \"Tool-directed research: Pipe entry, per-tool chart switches and render guards (PR-F)\", \"state\": \"open\", \"opened_on\": \"2026-12-03\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "prometheus scrape collector malformed HTTP response x00 x06 x04",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "prometheus.io/scrape annotation pod scraping gRPC port HTTP/2 malformed",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Prometheus targets down demo 0.38",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Jaeger monitor tab spanmetrics no data helm",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "prometheus targets down",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "malformed HTTP response",
+    "repository": "open-telemetry/opentelemetry-demo"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "malformed HTTP response scrape",
+    "repository": "prometheus-community/helm-charts"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "opentelemetry-demo helm Prometheus scrape targets down",
+    "repository": null
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Prometheus scraping targets fails with malformed HTTP response, HTTP/2 frames returned by gRPC port; scrape config kubernetes pods all ports",
+    "libraries": [
+     "open-telemetry/opentelemetry-helm-charts",
+     "prometheus-community/helm-charts",
+     "prometheus/prometheus"
+    ]
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no upstream bug report that matches. The searches in the OpenTelemetry helm charts, demo and prometheus-community repos returned nothing relevant. The known-bugs lookup only returned unrelated Prometheus issues, such as Caddy and Streamlit. I never confirmed the cause. My guess is that Prometheus is scraping a gRPC (HTTP/2) port, which would explain the \"malformed HTTP response\" error. That would be a configuration problem in the demo chart itself, not a bug in a dependency."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

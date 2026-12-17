@@ -1,0 +1,128 @@
+{
+ "case": "case23",
+ "arm": "a",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I searched drf-spectacular, daphne and GitHub as a whole for the \"__provides__\" error with extend_schema_view. I found no upstream report that matches, so I'm answering none.",
+ "tool_calls": 12,
+ "asked_diastella": 0,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 1456,
+  "cache_read": 11951,
+  "cache_write": 3014
+ },
+ "cost_usd": 0.0233,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "extend_schema_view Exception inside application: __provides__",
+    "repository": "tfranzel/drf-spectacular"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "AttributeError __provides__ daphne",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"cookster9/chat-trader-app\", \"number\": 49, \"title\": \"Validate strategy can actually be run by trading bot\", \"state\": \"closed\", \"opened_on\": \"2024-07-08\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "__provides__ extend_schema_view",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "__provides__ AttributeError",
+    "repository": "django/daphne"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "__provides__",
+    "repository": "tfranzel/drf-spectacular"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Exception inside application __provides__",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "extend_schema_view uvicorn gunicorn error only in production runserver works",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "extend_schema_view AttributeError __provides__",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "extend_schema_view daphne",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "__provides__ error",
+    "repository": "tfranzel/drf-spectacular"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "__provides__ Django ASGI application exception",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "drf-spectacular production server startup error extend_schema_view",
+    "repository": "tfranzel/drf-spectacular"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I searched drf-spectacular, daphne and GitHub as a whole for the \"__provides__\" error with extend_schema_view. I found no upstream report that matches, so I'm answering none."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

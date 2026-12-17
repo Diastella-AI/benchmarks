@@ -1,0 +1,144 @@
+{
+ "case": "case23",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I did not find a matching upstream bug report. The error looks like zope.interface's `__provides__` attribute interacting with `extend_schema_view`. It shows up under Daphne, which pulls in Twisted and zope.interface. The candidates I found were not clearly related to this failure. django-ninja-extra #277 is a different library and was caused by the user's own class.",
+ "tool_calls": 12,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 18,
+  "output": 1985,
+  "cache_read": 25776,
+  "cache_write": 6271
+ },
+ "cost_usd": 0.0381,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Exception inside application: __provides__ extend_schema_view",
+    "repository": "tfranzel/drf-spectacular"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "ERROR Exception inside application: __provides__ with drf_spectacular extend_schema_view under daphne/gunicorn/uvicorn",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-19821\", \"title\": \"Ephemeral models still not working with prefect-dbt\", \"state\": \"fixed\", \"reported_on\": \"2025-12-16\", \"closed_by\": [\"PR-19822\"], \"first_release_after_the_fix\": \"3.6.7\", \"words_shared_with_your_description\": []}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-11828\", \"title\": \"Cannot generate a JsonSchema for core_schema.PlainValidatorFunctionSchema\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-05-02\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12570\", \"title\": \"Slotted stdlib dataclass with field named `str` causes inscrutable errors\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-11-24\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-19621\", \"title\": \"Latest fastapi release breaks prefect_test_harness\", \"state\": \"fixed\", \"reported_on\": \"2025-12-04\", \"closed_by\": [\"PR-19626\"], \"first_release_after_the_fix\": \"3.6.5\", \"words_shared_with_your_description\": []}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12915\", \"title\": \"Unexpected assertion error when a TypeAdapter is used with a TypedDict for python 3.14 on Macos\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-03-12\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_yo"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "AttributeError __provides__",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"Instagram/LibCST\", \"number\": 1458, \"title\": \"MatcherDecoratableTransformer raises AttributeError: __provides__ for __provides__ from Twisted/zope.interface\", \"state\": \"open\", \"opened_on\": \"2026-07-01\"}, {\"repository\": \"maubot/maubot\", \"number\": 282, \"title\": \"Failure Registering plugins when zope.interface is used in that plugin\", \"state\": \"open\", \"opened_on\": \"2026-05-17\"}, {\"repository\": \"etotheipi/BitcoinArmory\", \"number\": 250, \"title\": \"armoryd.py AttributeError on python 2.6\", \"state\": \"open\", \"opened_on\": \"2014-11-18\"}, {\"repository\": \"ibis-project/ibis\", \"number\": 10665, \"title\": \"bug: Hamilton pipeline loading ibis extension produces AttributeError: __provide__ when running on Windows\", \"state\": \"open\", \"opened_on\": \"2025-01-10\"}, {\"repository\": \"inkcut/inkcut\", \"number\": 365, \"title\": \"InkCut startup Attribute Error\", \"state\": \"open\", \"opened_on\": \"2022-12-10\"}, {\"repository\": \"flexmock/flexmock\", \"number\": 18, \"title\": \"Conflict with nose2?\", \"state\": \"open\", \"opened_on\": \"2016-11-15\"}, {\"repository\": \"zopefoundation/zope.interface\", \"number\": 358, \"title\": \"copt: unguarded PyErr_Clear swallows KeyboardInterrupt/MemoryError at 4 sites\", \"state\": \"closed\", \"opened_on\": \"2026-03-30\"}, {\"repository\": \"plone/Products.CMFPlone\", \"number\": 2633, \"title\": \"plone.namedfile: AttributeError: 'NoneType' object has no attribute 'rfind'\", \"state\": \"closed\", \"opened_on\": \"2018-11-21\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "__provides__ daphne extend_schema_view",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "__provides__",
+    "repository": "tfranzel/drf-spectacular"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Exception inside application __provides__ daphne",
+    "repository": "django/daphne"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "\"__provides__\" Exception inside application",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "extend_schema_view production server error",
+    "repository": "tfranzel/drf-spectacular"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "__provides__ Django",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"eadwinCode/django-ninja-extra\", \"number\": 277, \"title\": \"AttributeError after update from `0.30.0` to `0.30.1`\", \"state\": \"closed\", \"opened_on\": \"2025-06-13\"}, {\"repository\": \"blb-ventures/strawberry-django-plus\", \"number\": 58, \"title\": \"AttributeError: __provides__ when using relay.Node\", \"state\": \"closed\", \"opened_on\": \"2022-06-07\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "extend_schema_view daphne",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "eadwinCode/django-ninja-extra",
+    "number": 277
+   },
+   "result": "{\"title\": \"AttributeError after update from `0.30.0` to `0.30.1`\", \"state\": \"closed\", \"opened_on\": \"2025-06-13\", \"closed_on\": \"2025-06-13\", \"labels\": [], \"text\": \"After updating to `django-ninja-extra==0.30.1` I got the following error:\\n\\n```python\\n  File \\\"C:\\\\src\\\\xyz\\\\backend\\\\core\\\\urls.py\\\", line 3, in <module>\\n    from .api import api\\n  File \\\"C:\\\\src\\\\xyz\\\\backend\\\\core\\\\api.py\\\", line 87, in <module>\\n    @api_controller(\\\"foobar\\\", tags=[\\\"Foobar\\\"])\\n     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"C:\\\\src\\\\xyz\\\\backend\\\\.venv\\\\Lib\\\\site-packages\\\\ninja_extra\\\\controllers\\\\base.py\\\", line 699, in _decorator\\n    return APIController(\\n           ~~~~~~~~~~~~~~\\n    ...<5 lines>...\\n        throttle=throttle,\\n        ~~~~~~~~~~~~~~~~~~\\n    )(cls)\\n    ~^^^^^\\n  File \\\"C:\\\\src\\\\xyz\\\\backend\\\\.venv\\\\Lib\\\\site-packages\\\\ninja_extra\\\\controllers\\\\base.py\\\", line 513, in __call__\\n    builder.register_model_routes()\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\\n  File \\\"C:\\\\src\\\\xyz\\\\backend\\\\.venv\\\\Lib\\\\site-packages\\\\ninja_extra\\\\controllers\\\\model\\\\builder.py\\\", line 201, in register_model_routes\\n    attr = getattr(self._base_cls, attr_name)\\nAttributeError: __provides__. Did you mean: '__providedBy__'?\\n```\\n\\nAt the moment, I'm wondering what's happening here.\", \"first_comments\": [\"I was able to work around it.\\n\\nThe problem was caused by one of my classes:\\n\\n```python\\nclass ModelMixinBase(ABC):\\n    \\\"\\\"\\\"\\n    Abstrac"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "__provides__ AttributeError",
+    "repository": "tfranzel/drf-spectacular"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "extend_schema_view AttributeError __providedBy__ zope",
+    "repository": null
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "extend_schema_view twisted",
+    "repository": "tfranzel/drf-spectacular"
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I did not find a matching upstream bug report. The error looks like zope.interface's `__provides__` attribute interacting with `extend_schema_view`. It shows up under Daphne, which pulls in Twisted and zope.interface. The candidates I found were not clearly related to this failure. django-ninja-extra #277 is a different library and was caused by the user's own class."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

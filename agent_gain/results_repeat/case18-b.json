@@ -1,0 +1,74 @@
+{
+ "case": "case18",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "nestjs/nest",
+ "answer_issue": 9622,
+ "confidence": "medium",
+ "note": "I couldn't find the nest-mongodb issue itself, so this match is an inference. The error is a lazy-loaded module failing to resolve a provider (fooDb) that the eagerly loaded root MongoModule most likely registers globally. That fits nestjs/nest#9622, \"Lazy loaded module can't access global module's providers.\" I haven't confirmed that nest-mongodb's core module is @Global.",
+ "tool_calls": 5,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 10,
+  "output": 1064,
+  "cache_read": 8067,
+  "cache_write": 4382
+ },
+ "cost_usd": 0.0224,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Lazy loading module: Nest can't resolve dependencies, UnknownDependenciesException with LazyModuleLoader, dynamic module provider not available",
+    "libraries": [
+     "nestjs/nest"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"nestjs/nest\", \"report\": \"ISSUE-9622\", \"title\": \"Lazy loaded module can't access global module's providers\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2022-05-19\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"lazy\", \"module\"]}, {\"library\": \"nestjs/nest\", \"report\": \"ISSUE-1551\", \"title\": \"UnknownDependenciesException fails to render error message for a symbol DI token\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2019-02-13\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"unknowndependenciesexception\"]}, {\"library\": \"nestjs/nest\", \"report\": \"ISSUE-7538\", \"title\": \"Http Module Injection in Auth Guard not working in version 8\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2021-07-12\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"module\"]}, {\"library\": \"nestjs/nest\", \"report\": \"ISSUE-1689\", \"title\": \"[bug] 6.0.0 Dependency Inject dont work in Testingmodule override class\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2019-03-17\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"nestjs/nest\", \"report\": \"ISSUE-2268\", \"title\": \"[PackageLoader] The \\\"class-transformer\\\" error reopen issue for nest 6.2.2\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2019-05-23\", \"closed_by\": [], \"first_release_after"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "lazy loading nest-mongodb MongoModule",
+    "repository": "nestjs/nest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "nestjs/nest",
+    "number": 9622
+   },
+   "result": "{\"title\": \"Lazy loaded module can't access global module's providers\", \"state\": \"closed\", \"opened_on\": \"2022-05-19\", \"closed_on\": \"2023-07-17\", \"labels\": [\"type: bug :sob:\", \"scope: core\", \"effort1: hours\", \"priority: medium (3)\"], \"text\": \"### Is there an existing issue for this?\\n\\n- [X] I have searched the existing issues\\n\\n### Current behavior\\n\\nIn the documentation it says:\\r\\n\\r\\n> Also, \\\"lazy-loaded\\\" modules share the same modules graph as those eagerly loaded on the application bootstrap as well as any other lazy modules registered later in your app.\\r\\n\\r\\nBut when trying to import a provider that is exported from a globally registered module (which eager modules are able to receive injected into their providers), lazy modules produce an error saying that the provider is not found.\\n\\n### Minimum reproduction code\\n\\nhttps://stackblitz.com/edit/nestjs-typescript-starter-muxzyg?file=src/app.module.ts\\n\\n### Steps to reproduce\\n\\n_No response_\\n\\n### Expected behavior\\n\\nI expected the service of the lazy module to be able to import a service from a global module.\\n\\n### Package\\n\\n- [ ] I don't know. Or some 3rd-party package\\n- [X] <code>@nestjs/common</code>\\n- [X] <code>@nestjs/core</code>\\n- [ ] <code>@nestjs/microservices</code>\\n- [ ] <code>@nestjs/platform-express</code>\\n- [ ] <code>@nestjs/platform-fastify</code>\\n- [ ] <code>@nestjs/platform-socket.io</code>\\n- [ ] <code>@nestjs/platform-ws</code>\\n- [ ] <code>@nestjs/testing</code>\\n- [ ] <code>@nestjs/"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Lazy loading doesn't work",
+    "repository": "hmake98/nest-mongodb"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "nest-mongodb lazy loading doesn't work",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "nestjs/nest",
+    "issue": 9622,
+    "confidence": "medium",
+    "note": "I couldn't find the nest-mongodb issue itself, so this match is an inference. The error is a lazy-loaded module failing to resolve a provider (fooDb) that the eagerly loaded root MongoModule most likely registers globally. That fits nestjs/nest#9622, \"Lazy loaded module can't access global module's providers.\" I haven't confirmed that nest-mongodb's core module is @Global."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

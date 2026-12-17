@@ -1,0 +1,64 @@
+{
+ "case": "case51",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no upstream library bug that matches. The closest hits were dapr/dapr scheduler issues in slim and standalone mode. Those are in Dapr itself, not in a dependency, and none of them describes a VM calling a runtime on its host.",
+ "tool_calls": 4,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 10,
+  "output": 759,
+  "cache_read": 6920,
+  "cache_write": 2943
+ },
+ "cost_usd": 0.0157,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Dapr 1.15 standalone mode from a VM connecting to placement/scheduler on host; dapr init --slim; connection fails",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8338\", \"title\": \"dapr runtime should disable watching for scheduler jobs by default when initialized in slim mode\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-12-07\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"mode\", \"scheduler\", \"slim\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8100\", \"title\": \"Allow user to completely remove/disable scheduler in 1.14+\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-09-12\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"scheduler\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-7993\", \"title\": \"dapr.runtime.scheduler transport: Error while dialing: dial tcp: address localhost: missing port in address \", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-08-14\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"scheduler\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8760\", \"title\": \"Sidecars cannot connect to placement due to lost leadership\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-06-05\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"placement\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8929\", \"title\": \"Dapr Sidecar CPU/Memory Usage Spike\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-07-29\", \"closed_by\": [], \"first_rele"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "DAPR 1.15 not working in standalone mode when called from a VM",
+    "repository": "dapr/dapr"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "dapr standalone VM Parallels host scheduler connection",
+    "repository": "dapr/dapr"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "standalone mode scheduler remote host",
+    "repository": "dapr/dapr"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no upstream library bug that matches. The closest hits were dapr/dapr scheduler issues in slim and standalone mode. Those are in Dapr itself, not in a dependency, and none of them describes a VM calling a runtime on its host."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

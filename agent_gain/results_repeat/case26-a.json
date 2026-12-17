@@ -1,0 +1,96 @@
+{
+ "case": "case26",
+ "arm": "a",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "Searches of celery and OasisPlatform found no matching upstream bug report.",
+ "tool_calls": 8,
+ "asked_diastella": 0,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 12,
+  "output": 995,
+  "cache_read": 7735,
+  "cache_write": 2993
+ },
+ "cost_usd": 0.0182,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "revoke task cancel not stopping running task prefork worker",
+    "repository": "celery/celery"
+   },
+   "result": "[{\"repository\": \"celery/celery\", \"number\": 5998, \"title\": \"Broker heartbeats not sent during graceful shutdown\", \"state\": \"closed\", \"opened_on\": \"2020-03-11\"}, {\"repository\": \"celery/celery\", \"number\": 1700, \"title\": \"chord_unlock loops endlessly after interrupted chord creation\", \"state\": \"closed\", \"opened_on\": \"2013-11-27\"}, {\"repository\": \"celery/celery\", \"number\": 8030, \"title\": \"Worker stops consuming tasks after redis reconnection on celery 5.2.3\", \"state\": \"closed\", \"opened_on\": \"2023-01-27\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "cancel_generate_inputs cancellation tasks keep running",
+    "repository": "OasisLMF/OasisPlatform"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Cancellation issue in V2 workflows Input generation",
+    "repository": "OasisLMF/OasisPlatform"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "revoke terminate=True not killing task chain",
+    "repository": "celery/celery"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "revoke task not cancelled already running",
+    "repository": "celery/celery"
+   },
+   "result": "[{\"repository\": \"celery/celery\", \"number\": 11079, \"title\": \"Cold shutdown stores RETRY for an early-ack task it cancels, and nothing runs the task again\", \"state\": \"closed\", \"opened_on\": \"2026-11-11\"}, {\"repository\": \"celery/celery\", \"number\": 11132, \"title\": \"Native `async def` tasks: a worker with async processes next to prefork, in small PRs\", \"state\": \"closed\", \"opened_on\": \"2026-11-18\"}, {\"repository\": \"celery/celery\", \"number\": 7185, \"title\": \"worker_cancel_long_running_tasks_on_connection_loss setting kills worker's main processs\", \"state\": \"closed\", \"opened_on\": \"2021-12-23\"}, {\"repository\": \"celery/celery\", \"number\": 6793, \"title\": \"Revoking a task causes state to be RETRY\", \"state\": \"closed\", \"opened_on\": \"2021-05-31\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "cancel analysis generate inputs",
+    "repository": "OasisLMF/OasisPlatform"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "revoke chain does not revoke subsequent tasks",
+    "repository": "celery/celery"
+   },
+   "result": "[{\"repository\": \"celery/celery\", \"number\": 8030, \"title\": \"Worker stops consuming tasks after redis reconnection on celery 5.2.3\", \"state\": \"closed\", \"opened_on\": \"2023-01-27\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "cancel tasks keep running in the background",
+    "repository": "OasisLMF/OasisPlatform"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "Searches of celery and OasisPlatform found no matching upstream bug report."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

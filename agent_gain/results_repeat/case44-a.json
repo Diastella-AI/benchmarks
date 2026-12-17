@@ -1,0 +1,72 @@
+{
+ "case": "case44",
+ "arm": "a",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "medium",
+ "note": "I found no upstream library issue that matches. The report describes a project-internal exit/handle race that the reporter says they fixed themselves. My searches on process-drain timeouts and exit/handle races only turned up unrelated issues.",
+ "tool_calls": 5,
+ "asked_diastella": 0,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 10,
+  "output": 975,
+  "cache_read": 8656,
+  "cache_write": 5248
+ },
+ "cost_usd": 0.0238,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "process exit handle race drain timeout child process stdio close",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"dynamous-business/local-agent-crew-archon\", \"number\": 37, \"title\": \"Detached resume reports 'not confirmed' when the child's close event arrives before its receipt data\", \"state\": \"open\", \"opened_on\": \"2026-11-20\"}, {\"repository\": \"maximhq/bifrost\", \"number\": 10616, \"title\": \"[Bug]: STDIO MCP children are killed on gateway shutdown instead of being closed gracefully\", \"state\": \"open\", \"opened_on\": \"2026-11-29\"}, {\"repository\": \"iamaamir/pi-bifrost\", \"number\": 501, \"title\": \"fix(verification): settle detached test resources before verifier exit\", \"state\": \"open\", \"opened_on\": \"2026-12-04\"}, {\"repository\": \"Wladefant/veyyon\", \"number\": 530, \"title\": \"fix(launch): launch supervisor loses child process and enters EADDRINUSE respawn loop\", \"state\": \"open\", \"opened_on\": \"2026-10-10\"}, {\"repository\": \"prathamdby/droid-mcp\", \"number\": 36, \"title\": \"Session created during shutdown leaks its droid process and worktree\", \"state\": \"open\", \"opened_on\": \"2026-11-28\"}, {\"repository\": \"modelstudioai/cli\", \"number\": 356, \"title\": \"Windows: libuv UV_HANDLE_CLOSING assertion crash on exit since 2.13.0 (upstream Node.js bug + forced process.exit())\", \"state\": \"open\", \"opened_on\": \"2026-11-28\"}, {\"repository\": \"patil-rushikesh/PipeShellX\", \"number\": 39, \"title\": \"Win32 process lifecycle: implement CreateProcessW, explicit inheritance, Job Objects, and child exit\", \"state\": \"open\", \"opened_on\": \"2026-08-30\"}, {\"repository\": \"cyzus/suzent\", \"number\": 1087, \"title\": \"[BUG] Windows: "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Pin finalization fails after process-drain timeout",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"openclaw/openclaw\", \"number\": 207852, \"title\": \"[Bug]: 2026.9.37 session lifecycle holder never settles (47 min, abort ignored) after blocked WAL checkpoint; every later mutation for that identity queues unti\", \"state\": \"open\", \"opened_on\": \"2026-11-29\"}, {\"repository\": \"TandemVector-Labs/.github\", \"number\": 1, \"title\": \"Organization finalization: shared-brand migration, security and repository acceptance gates\", \"state\": \"open\", \"opened_on\": \"2026-10-13\"}, {\"repository\": \"Checkora/Checkora\", \"number\": 2232, \"title\": \"Silent Failure on C++ Engine Timeout Allows Illegal Game States\", \"state\": \"open\", \"opened_on\": \"2026-07-03\"}, {\"repository\": \"realkarych/kora\", \"number\": 1347, \"title\": \"Remove infrastructure-caused and flaky failures from CI\", \"state\": \"open\", \"opened_on\": \"2026-11-11\"}, {\"repository\": \"jliu67/OpenRX\", \"number\": 72, \"title\": \"[Agent task] Trace-driven RandomX v2 architecture feasibility gate\", \"state\": \"open\", \"opened_on\": \"2026-10-16\"}, {\"repository\": \"sbannai/enterprise-product-engineering\", \"number\": 459, \"title\": \"feat(assets): isolate scanner calls with bounded per-job supervision\", \"state\": \"open\", \"opened_on\": \"2026-11-09\"}, {\"repository\": \"JoshuaRowePhantom/Phantom.Workspaces\", \"number\": 2070, \"title\": \"Bug: split acceptance fixtures are never deleted and accumulate real Git/index repositories\", \"state\": \"open\", \"opened_on\": \"2026-12-09\"}, {\"repository\": \"collaborationwithothers/eventhubs-kafka-dotnet\", \"number\": 334, \"title\": \"What cl"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "contained process drain timeout ship pins provenance card aftercare",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"KEYFLOWOS/KEYFLOWOS\", \"number\": 273, \"title\": \"V1 lane coordination thread (continuation of #80)\", \"state\": \"open\", \"opened_on\": \"2026-11-26\"}, {\"repository\": \"objectstack-ai/objectstack\", \"number\": 6015, \"title\": \"[PM seat] triage (objectstack-wide) \\u2014 \\ud83d\\udfe2 zhuangjianguo \\u00b7 \\u7531 zhuangjianguo \\u8d26\\u6237\\u7684\\u9879\\u76ee\\u8d1f\\u8d23 \\u00b7 state = body + the round records newer than it\", \"state\": \"open\", \"opened_on\": \"2026-08-06\"}, {\"repository\": \"SLADZARI/degradation_club\", \"number\": 228, \"title\": \"STABILIZATION \\u00b7 BQA-01\\u201322 \\u2192 stable production baseline\", \"state\": \"open\", \"opened_on\": \"2026-09-20\"}, {\"repository\": \"SLADZARI/degradation_club\", \"number\": 237, \"title\": \"IN PROGRESS \\u00b7 Club VM: Stage1 LIVE/G8 OPEN; Stage2 G3 PREP / G4 WAITING\", \"state\": \"open\", \"opened_on\": \"2026-09-22\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Windows job object process exit handle race wait drain timeout",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"salmanwnl44/Yavin-Rust-1\", \"number\": 55, \"title\": \"[TERM-10] Unix lifecycle\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"cyzus/suzent\", \"number\": 1087, \"title\": \"[BUG] Windows: asyncio.to_thread worker pool starves (up to 11k hung tasks), orphaned backend fights ~/.suzent, and agent_inbox blocks event loop\", \"state\": \"open\", \"opened_on\": \"2026-12-16\"}, {\"repository\": \"Jacob-J-Thomas/GraphGoblin\", \"number\": 459, \"title\": \"[I11/U29/B84] Bound Windows launcher helper descendants after a helper timeout\", \"state\": \"open\", \"opened_on\": \"2026-11-14\"}, {\"repository\": \"EffortlessMetrics/ripr\", \"number\": 1691, \"title\": \"Provide reviewed Windows process ownership dependency for timeout cleanup\", \"state\": \"open\", \"opened_on\": \"2026-09-08\"}, {\"repository\": \"EffortlessMetrics/ripr\", \"number\": 1673, \"title\": \"release(windows): resolve timed-process cleanup uncertainty on the shipped source path\", \"state\": \"open\", \"opened_on\": \"2026-09-07\"}, {\"repository\": \"ozand/eeebot\", \"number\": 1996, \"title\": \"Follow-up: make ExecTool cleanup survive Windows descendants and repeated cancellation\", \"state\": \"open\", \"opened_on\": \"2026-09-26\"}, {\"repository\": \"patil-rushikesh/PipeShellX\", \"number\": 39, \"title\": \"Win32 process lifecycle: implement CreateProcessW, explicit inheritance, Job Objects, and child exit\", \"state\": \"open\", \"opened_on\": \"2026-08-30\"}, {\"repository\": \"lukstafi/ludics\", \"number\": 1627, \"title\": \"proc.run_tool's bound does not reach the whole tool tree:"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "GUI Dev upload pins reconciled canonical recovery wrapper announced readiness",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"banodoco/astrid-dev\", \"number\": 2690, \"title\": \"board: lane core plan 122\", \"state\": \"open\", \"opened_on\": \"2026-12-03\"}, {\"repository\": \"ach1992/simple-tun-link\", \"number\": 142, \"title\": \"STL product readiness \\u2014 operator UX and remaining field gaps\", \"state\": \"open\", \"opened_on\": \"2026-10-19\"}, {\"repository\": \"banodoco/astrid-dev\", \"number\": 2693, \"title\": \"board: lane core plan 38\", \"state\": \"open\", \"opened_on\": \"2026-12-03\"}, {\"repository\": \"markgoodbody-bit/COM\", \"number\": 873, \"title\": \"YAC next product wave: conversations, answerability and aperture continuity\", \"state\": \"open\", \"opened_on\": \"2026-10-17\"}, {\"repository\": \"YehorBabenko88/unified-system\", \"number\": 111, \"title\": \"MASTER: four-module consolidation, canonical ownership and release (NO_GO)\", \"state\": \"open\", \"opened_on\": \"2026-11-19\"}, {\"repository\": \"OptimumAF/LocalLore\", \"number\": 14, \"title\": \"M10: Qualify reliability, privacy, performance, and story quality\", \"state\": \"open\", \"opened_on\": \"2026-10-22\"}, {\"repository\": \"Oleksii-debug/AudioTacticalFPS\", \"number\": 1, \"title\": \"[CARR] Resonance \\u2014 integration and release control\", \"state\": \"open\", \"opened_on\": \"2026-11-26\"}, {\"repository\": \"AllAloud/allaloud\", \"number\": 6, \"title\": \"D0 \\u2014 Developer Preview integration and owner delivery coordination\", \"state\": \"open\", \"opened_on\": \"2026-12-06\"}]"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "medium",
+    "note": "I found no upstream library issue that matches. The report describes a project-internal exit/handle race that the reporter says they fixed themselves. My searches on process-drain timeouts and exit/handle races only turned up unrelated issues."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

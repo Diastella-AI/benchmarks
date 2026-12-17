@@ -1,0 +1,148 @@
+{
+ "case": "case46",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no existing upstream bug report that I could read and tie to this failure. The searches I ran returned nothing relevant. The Prometheus error shows HTTP/2 frame bytes (a SETTINGS frame) coming back from a scrape target. That suggests Prometheus is scraping a gRPC or HTTP/2 port, but I couldn't confirm which library causes it.",
+ "tool_calls": 12,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 18,
+  "output": 2214,
+  "cache_read": 24721,
+  "cache_write": 5939
+ },
+ "cost_usd": 0.0395,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Prometheus scraping malformed HTTP response x00 x00 x06 x04 targets down",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "OpenTelemetry demo chart 0.38.0 Prometheus targets down \"net/http: HTTP/1.x transport connection broken: malformed HTTP response\" Jaeger monitor tab empty",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"traefik/traefik\", \"report\": \"ISSUE-9194\", \"title\": \"Prometheus metrics: Duplicated services in server up gauge\", \"state\": \"fixed\", \"reported_on\": \"2022-07-15\", \"closed_by\": [\"PR-9197\"], \"first_release_after_the_fix\": \"v2.8.2\", \"words_shared_with_your_description\": [\"prometheus\"]}, {\"library\": \"traefik/traefik\", \"report\": \"ISSUE-13054\", \"title\": \"Errors middleware causes the metrics to not reflect real response status code\", \"state\": \"open\", \"reported_on\": \"2026-04-27\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"response\"]}, {\"library\": \"grafana/k6\", \"report\": \"ISSUE-4070\", \"title\": \"K6_OTEL_EXPORTER_TYPE=http overrides K6_OTEL_GRPC_EXPORTER_ENDPOINT=prometheus:9090\", \"state\": \"open\", \"reported_on\": \"2024-11-15\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"prometheus\", \"http\"]}, {\"library\": \"traefik/traefik\", \"report\": \"ISSUE-11114\", \"title\": \"OpenTelemetry metric name issues\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-09-20\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"opentelemetry\"]}, {\"library\": \"traefik/traefik\", \"report\": \"ISSUE-9362\", \"title\": \"panic when using local plugin mode\", \"state\": \"fixed\", \"reported_on\": \"2022-09-22\", \"closed_by\": [\"PR-1467\"], \"first_release_after_the_fix\": \"v2.9.4\", \"words_shared_with_your_description\": []}, {\"library\": \"traefik/traefik\", \"report\": \"I"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Prometheus targets down malformed HTTP response chart 0.38.0",
+    "repository": "open-telemetry/opentelemetry-demo"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "demo chart default config not working correctly Prometheus targets down Jaeger monitor tab",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"o11y-dev/opentelemetry-skill\", \"number\": 119, \"title\": \"Upstream skill maintenance queue\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"SaaSy-Solutions/mockforge\", \"number\": 79, \"title\": \"mockforge version 0.3.2 generate k6 scripts which is not working and throws error Unexpected token\", \"state\": \"closed\", \"opened_on\": \"2025-11-25\"}, {\"repository\": \"A-iCan/AiCan_2.0\", \"number\": 216, \"title\": \"BUS Protocol Loop: Automated Coordination, Evidence Monitoring, Scientific Summary\", \"state\": \"closed\", \"opened_on\": \"2025-10-28\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "OpenTelemetry demo chart default config not working correctly",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Prometheus scrape collector HTTP/2 malformed HTTP response otelcol prometheus receiver",
+    "repository": "open-telemetry/opentelemetry-collector-contrib"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "demo prometheus targets down",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Jaeger monitor tab empty spanmetrics",
+    "repository": "open-telemetry/opentelemetry-demo"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "malformed HTTP response",
+    "repository": "open-telemetry/opentelemetry-demo"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "prometheus",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "opentelemetry-demo helm prometheus malformed HTTP response",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"o11y-dev/opentelemetry-skill\", \"number\": 119, \"title\": \"Upstream skill maintenance queue\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"KEYFLOWOS/KEYFLOWOS\", \"number\": 153, \"title\": \"KF-RD-GENAI-STACK-2026-001 \\u2014 Converged AI systems R&D\", \"state\": \"open\", \"opened_on\": \"2026-10-05\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Prometheus scrape error malformed HTTP response with HTTP/2 SETTINGS frame bytes x00 x00 x06 x04 from collector or jaeger endpoint",
+    "libraries": [
+     "prometheus/prometheus",
+     "jaegertracing/jaeger",
+     "open-telemetry/opentelemetry-collector"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"streamlit/streamlit\", \"report\": \"ISSUE-14432\", \"title\": \"Error from prometheus when scraping /_stcore/metrics\", \"state\": \"fixed\", \"reported_on\": \"2026-03-20\", \"closed_by\": [\"PR-14476\"], \"first_release_after_the_fix\": \"1.56.0\", \"words_shared_with_your_description\": [\"prometheus\"]}, {\"library\": \"caddyserver/caddy\", \"report\": \"ISSUE-3764\", \"title\": \"Promethus Metrics fail with gzip: invalid header\", \"state\": \"fixed\", \"reported_on\": \"2020-09-30\", \"closed_by\": [\"PR-3769\"], \"first_release_after_the_fix\": \"v2.2.1\", \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-10661\", \"title\": \"Metrics server accepts all HTTP methods; should only allow GET and HEAD\", \"state\": \"fixed\", \"reported_on\": \"2026-10-07\", \"closed_by\": [\"PR-10669\"], \"first_release_after_the_fix\": \"v1.19.0\", \"words_shared_with_your_description\": [\"http\"]}, {\"library\": \"scrapy/scrapy\", \"report\": \"ISSUE-3851\", \"title\": \"HttpErrorMiddleware not honoring handle_httpstatus_all meta as documented\", \"state\": \"fixed\", \"reported_on\": \"2019-07-03\", \"closed_by\": [\"PR-4694\"], \"first_release_after_the_fix\": \"2.5.0\", \"words_shared_with_your_description\": []}, {\"library\": \"scrapy/scrapy\", \"report\": \"ISSUE-6574\", \"title\": \"Always get a 400 error when requesting local resources\", \"state\": \"fixed\", \"reported_on\": \"2024-12-07\", \"closed_by\": [\"PR-297\"], \"first_release_after_the_fix\": \"2.18.0\", \"words_shared_with_your_description\": []}, {\"library\": \"grafana/k6\", \"report\": \"ISSUE-3823"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "malformed HTTP response scraping target",
+    "repository": "prometheus-community/helm-charts"
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "opentelemetry-demo chart 0.38.0 prometheus targets down",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no existing upstream bug report that I could read and tie to this failure. The searches I ran returned nothing relevant. The Prometheus error shows HTTP/2 frame bytes (a SETTINGS frame) coming back from a scrape target. That suggests Prometheus is scraping a gRPC or HTTP/2 port, but I couldn't confirm which library causes it."
+   },
+   "result": "Recorded."
+  }
+ ]
+}
