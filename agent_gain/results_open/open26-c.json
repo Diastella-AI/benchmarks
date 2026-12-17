@@ -1,0 +1,139 @@
+{
+ "case": "open26",
+ "arm": "c",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no existing report that explains this failure. The closest candidate was pydantic/pydantic #12942, \"Generic model with bounded type fails validation\". I read it, and it describes a different problem. In #12942, a bounded TypeVar lets an unparametrized model accept mixed types. It has nothing to do with Uvicorn.",
+ "tool_calls": 12,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 18,
+  "output": 1924,
+  "cache_read": 33566,
+  "cache_write": 8169
+ },
+ "cost_usd": 0.0431,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Uvicorn >=0.39 causes Pydantic generic models to fail validation; works when run directly in Python",
+    "libraries": [
+     "encode/uvicorn",
+     "pydantic/pydantic"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-13022\", \"title\": \"Segmentation fault off the main thread on musl Linux with uv-installed Python\", \"state\": \"fixed\", \"reported_on\": \"2026-04-03\", \"closed_by\": [\"PR-13064\"], \"first_release_after_the_fix\": \"v2.13.0\", \"words_shared_with_your_description\": [\"python\"]}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12915\", \"title\": \"Unexpected assertion error when a TypeAdapter is used with a TypedDict for python 3.14 on Macos\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-03-12\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"python\"]}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12245\", \"title\": \"Overloading `__init__` disables `strict=True` in model validate\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-09-12\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12337\", \"title\": \"false-positive warning \\\"Parameter unfilled\\\".\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-10-07\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-13158\", \"title\": \"Mypy pluging not checking arg-type error on BaseModel inherited class\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-05-06\", \"closed_by\": [], \"first_release_after_th"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Uvicorn 0.39 Pydantic generic models fail validation",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"engraamirkhan/goldbot\", \"number\": 34, \"title\": \"Progress 2026-10-01: data pull fixed, typed pydantic stack, CI split into gated jobs\", \"state\": \"open\", \"opened_on\": \"2026-10-01\"}, {\"repository\": \"noonghunna/club-3090\", \"number\": 1526, \"title\": \"[bench] 2x 5090 + DDR4 3200 / 3975x TR / sglang thinkingcap38-27b dual-fast (MTP)\", \"state\": \"open\", \"opened_on\": \"2026-10-02\"}, {\"repository\": \"marin-community/marin\", \"number\": 13183, \"title\": \"Trace audit of the mini eval suite: where limits, the harness or the grader decide the score\", \"state\": \"open\", \"opened_on\": \"2026-12-11\"}, {\"repository\": \"A-iCan/AiCan_2.0\", \"number\": 2398, \"title\": \"TEAM BUS v2 - Single Source of Truth\", \"state\": \"open\", \"opened_on\": \"2025-11-20\"}, {\"repository\": \"yalexie1/leto\", \"number\": 1, \"title\": \"Message Board\", \"state\": \"open\", \"opened_on\": \"2026-11-13\"}, {\"repository\": \"bingxche/sglang-ci-bot\", \"number\": 249, \"title\": \"[CI Monitor] Daily Report - 2026-10-27\", \"state\": \"open\", \"opened_on\": \"2026-10-27\"}, {\"repository\": \"jjgao/aibi\", \"number\": 19, \"title\": \"M4: Oncology pack\", \"state\": \"open\", \"opened_on\": \"2026-09-24\"}, {\"repository\": \"bingxche/sglang-ci-bot\", \"number\": 252, \"title\": \"[CI Monitor] Daily Report - 2026-10-28\", \"state\": \"open\", \"opened_on\": \"2026-10-28\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Uvicorn generic models validation fails under uvicorn",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "[{\"repository\": \"pydantic/pydantic\", \"number\": 6768, \"title\": \"Very slow (FastAPI) application startup after using V2 due to `_core_utils.py:walk`\", \"state\": \"closed\", \"opened_on\": \"2023-07-20\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 1421, \"title\": \"Validation: preserve invalid data\", \"state\": \"closed\", \"opened_on\": \"2020-04-23\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "0.39 pydantic generic",
+    "repository": "Kludex/uvicorn"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Uvicorn 0.39 breaks pydantic",
+    "repository": "Kludex/uvicorn"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "generic model fails validation with uvicorn but works in python",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "[{\"repository\": \"pydantic/pydantic\", \"number\": 6994, \"title\": \"Unable to parameterize a partially parameterized type alias with a Pydantic model\", \"state\": \"open\", \"opened_on\": \"2023-08-02\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 6768, \"title\": \"Very slow (FastAPI) application startup after using V2 due to `_core_utils.py:walk`\", \"state\": \"closed\", \"opened_on\": \"2023-07-20\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 4467, \"title\": \"Regression: FastAPI request fails when query param defined as pydantic model with alias being a python keyword\", \"state\": \"closed\", \"opened_on\": \"2022-09-02\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "generic pydantic model validation fails when running under uvicorn, works in plain python; class defined in __main__ module / TypeVar bound / forward reference",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-13158\", \"title\": \"Mypy pluging not checking arg-type error on BaseModel inherited class\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-05-06\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"class\"]}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12915\", \"title\": \"Unexpected assertion error when a TypeAdapter is used with a TypedDict for python 3.14 on Macos\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-03-12\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"python\"]}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12562\", \"title\": \"Protobuf structs cannot be passed to model_validate in 2.12.4\", \"state\": \"open\", \"reported_on\": \"2025-11-21\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-11846\", \"title\": \"Pydantic doesn't throw error for invalid default value\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-05-06\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12942\", \"title\": \"Generic model with bounded type fails validation\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-03-20\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_de"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "uvicorn 0.39.0 regression",
+    "repository": "Kludex/uvicorn"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "pydantic/pydantic",
+    "number": 12942
+   },
+   "result": "{\"title\": \"Generic model with bounded type fails validation\", \"state\": \"closed\", \"opened_on\": \"2026-03-20\", \"closed_on\": \"2026-03-20\", \"labels\": [\"bug V2\", \"topic-generics\", \"pending\"], \"text\": \"### Initial Checks\\n\\n- [x] I confirm that I'm using Pydantic V2\\n\\n### Description\\n\\nAlready reported in #7308 with a slightly different use case. Feel free to close this one, i just didn't want to necro an old issue\\n\\nWhen a model uses a bounded generic type, arguments in the model are allowed to use any of the types from the bound, unless explicitly overridden in the call.\\n\\nOnly a single type, among the ones defined in the bounds, should be allowed in the model\\n\\n### Example Code\\n\\n```Python\\nfrom pydantic import BaseModel\\n\\n\\nclass A[T: (int, str)](BaseModel):\\n    a: list[T]\\n\\n\\nA(a=[1, \\\"a\\\"])  # passes though it should fail\\nA[int](a=[1, \\\"a\\\"])  # workaround, validation fails\\n```\\n\\n### Python, Pydantic & OS Version\\n\\n```Text\\npydantic version: 2.12.5\\n        pydantic-core version: 2.41.5\\n          pydantic-core build: profile=release pgo=false\\n               python version: 3.14.1 (main, Dec  2 2025, 19:43:38) [MSC v.1944 64 bit (AMD64)]\\n                     platform: Windows-11-10.0.22631-SP0\\n             related packages: typing_extensions-4.15.0\\n                       commit: unknown\\n```\", \"first_comments\": []}"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Uvicorn Pydantic generic models fail validation CStr",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "generic model different behavior under uvicorn",
+    "repository": "Kludex/uvicorn"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "generic model validation fails when run with uvicorn, works with python",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"gazon1/chatgpt-use\", \"number\": 21, \"title\": \"EPIC: Migrate chatgpt-use from Rust to Python\", \"state\": \"open\", \"opened_on\": \"2026-11-30\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 6994, \"title\": \"Unable to parameterize a partially parameterized type alias with a Pydantic model\", \"state\": \"open\", \"opened_on\": \"2023-08-02\"}, {\"repository\": \"Sonkhe-Shongwe/PilotODIN\", \"number\": 2, \"title\": \"Build E QA: Master defect, validation and consolidated release register\", \"state\": \"open\", \"opened_on\": \"2026-10-23\"}, {\"repository\": \"seraph-quest/seraph\", \"number\": 1026, \"title\": \"A3.3: Make interfaces plugin-owned and retire the legacy application composition\", \"state\": \"open\", \"opened_on\": \"2026-10-08\"}, {\"repository\": \"vllm-project/vllm-omni\", \"number\": 5426, \"title\": \"[RFC]: Lifecycle-aware application plugins for vLLM-Omni serving\", \"state\": \"open\", \"opened_on\": \"2026-07-26\"}, {\"repository\": \"sixtyops/manager\", \"number\": 1066, \"title\": \"design: multi-vendor config templates, standards and change safety (research and review)\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"m0nklabs/guardian-llmprovider-gateway\", \"number\": 30, \"title\": \"Guardian loop \\u2014 run log (twice daily: 06:00 and 18:00 UTC)\", \"state\": \"open\", \"opened_on\": \"2026-10-25\"}, {\"repository\": \"vaphe1ka/urban-development-generator\", \"number\": 202, \"title\": \"P0 release blocker: configure real generation worker and prove unseeded successful run\", \"state\": \"open\", \"opened_on\": \"2026-10-31"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "uvicorn 0.39 generic",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no existing report that explains this failure. The closest candidate was pydantic/pydantic #12942, \"Generic model with bounded type fails validation\". I read it, and it describes a different problem. In #12942, a bounded TypeVar lets an unparametrized model accept mixed types. It has nothing to do with Uvicorn."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

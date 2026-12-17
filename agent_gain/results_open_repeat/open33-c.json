@@ -1,0 +1,149 @@
+{
+ "case": "open33",
+ "arm": "c",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no existing upstream report that explains this failure. The closest candidates were argoproj/argo-cd #23765, #25523 and #29332. #23765 is an operation stuck at phase Running on an app that is Synced and Healthy. It was seen after a v2 to v3 upgrade, and I did not see the \"waiting for healthy state of Application\" message in it. #25523 was a multi-replica controller misconfiguration. #29332 is about stale operation state leaking into later syncs, which is a different mechanism. None of them is a convincing match, so I'm answering none.",
+ "tool_calls": 12,
+ "asked_diastella": 3,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 18,
+  "output": 2016,
+  "cache_read": 39310,
+  "cache_write": 11996
+ },
+ "cost_usd": 0.0541,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Argo CD app-of-apps root Application operation stays Running \"waiting for healthy state of argoproj.io/Application\" while child Applications are Synced and Healthy",
+    "libraries": [
+     "argoproj/argo-cd"
+    ]
+   },
+   "result": "The lookup could not be asked: HTTPError"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "sync operation stuck Running waiting for healthy state of argoproj.io/Application child healthy",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "[{\"repository\": \"argoproj/argo-cd\", \"number\": 23765, \"title\": \"[v2 to v3] Successfully Synced and Healthy Applications (some) show up stuck at \\\"Syncing\\\" until Application is deleted/recreated\", \"state\": \"open\", \"opened_on\": \"2025-07-11\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 7437, \"title\": \"Application dependencies\", \"state\": \"open\", \"opened_on\": \"2021-10-14\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 2789, \"title\": \"Helm chart + values files from Git\", \"state\": \"closed\", \"opened_on\": \"2019-12-02\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Argo CD root Application operation stays Running waiting for healthy state of argoproj.io/Application, children Synced and Healthy",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8472\", \"title\": \"Probing Dapr's /healthz endpoint throws sidecar error\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-02-07\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-7378\", \"title\": \"daprd placement service connection loop when ha mode is enabled\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-01-14\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8507\", \"title\": \"Sidecars crash during SQLite name resolution cleanup process\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-02-20\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-10337\", \"title\": \"daprd never recovers after placement/scheduler control-plane restart. Stuck permanently on `dapr is not ready: [grpc-api-server grpc-internal-server]`\", \"state\": \"open\", \"reported_on\": \"2026-08-11\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-7311\", \"title\": \"Placement loses leadership \\\"too frequently\\\" causing \\\"no route to host\\\"\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2023-12-16\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_share"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "app of apps operation stuck Running child Application health status not refreshed",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "[{\"repository\": \"argoproj/argo-cd\", \"number\": 2789, \"title\": \"Helm chart + values files from Git\", \"state\": \"closed\", \"opened_on\": \"2019-12-02\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "sync operation \"waiting for healthy state\" stuck running forever",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "[{\"repository\": \"argoproj/argo-cd\", \"number\": 29332, \"title\": \"operationState merge patch + omitempty leaks a prior operation's `force` and resource scope into every later sync's resume \\u2014 failing multi-wave SSA syncs, and s\", \"state\": \"closed\", \"opened_on\": \"2026-08-23\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 25523, \"title\": \"ArgoCD Applications stuck syncing forever (managed namespace presync stuck in running)\", \"state\": \"closed\", \"opened_on\": \"2025-12-04\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "argoproj/argo-cd",
+    "number": 23765
+   },
+   "result": "{\"title\": \"[v2 to v3] Successfully Synced and Healthy Applications (some) show up stuck at \\\"Syncing\\\" until Application is deleted/recreated\", \"state\": \"open\", \"opened_on\": \"2025-07-11\", \"closed_on\": null, \"labels\": [\"bug\"], \"text\": \"<!-- If you are trying to resolve an environment-specific issue or have a one-off question about the edge case that does not require a feature then please consider asking a question in argocd slack [channel](https://argoproj.github.io/community/join-slack). -->\\n\\nChecklist:\\n\\n* [x] I've searched in the docs and FAQ for my answer: https://bit.ly/argocd-faq.\\n* [x] I've included steps to reproduce the bug. <-- N/A\\n* [x] I've pasted the output of `argocd version`.\\n\\n**Describe the bug**\\n\\nAfter I upgraded to ArgoCD v3.x (initially v3.0.6, now v3.0.11) from v2.x, we see some apps showing as \\\"Syncing\\\" in the UI, despite being successfully synced and healthy:\\n\\n\\n<img width=\\\"70%\\\" height=\\\"211\\\" alt=\\\"Image\\\" src=\\\"https://github.com/user-attachments/assets/778ea227-a6d8-43c9-a585-347c05149402\\\" />\\n\\nBut the app is **Synced and Healthy** and no managed resources are actually syncing:\\n\\n```\\n$ kubectl get application <redacted>\\nNAME                       SYNC STATUS   HEALTH STATUS\\n<redacted>                 Synced        Healthy\\n```\\n\\n<img width=\\\"50%\\\" height=\\\"370\\\" alt=\\\"Image\\\" src=\\\"https://github.com/user-attachments/assets/48324f03-e648-438c-a38c-ad900ef5e2e1\\\" />\\n\\n\\n**To Reproduce**\\n\\nNot entirely sure, but seemed to happen a"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "argoproj/argo-cd",
+    "number": 25523
+   },
+   "result": "{\"title\": \"ArgoCD Applications stuck syncing forever (managed namespace presync stuck in running)\", \"state\": \"closed\", \"opened_on\": \"2025-12-04\", \"closed_on\": \"2025-12-04\", \"labels\": [\"bug\", \"triage/pending\"], \"text\": \"\\n\\nChecklist:\\n\\n- [ ] I've searched in the docs and FAQ for my answer: https://bit.ly/argocd-faq.\\n- [ ] I've included steps to reproduce the bug.\\n- [ ] I've pasted the output of `argocd version`.\\n\\n```\\n{\\n    \\\"Version\\\": \\\"v3.2.0+66b2f30\\\",\\n    \\\"BuildDate\\\": \\\"2025-11-04T14:51:35Z\\\",\\n    \\\"GitCommit\\\": \\\"66b2f302d91a42cc151808da0eec0846bbe1062c\\\",\\n    \\\"GitTreeState\\\": \\\"clean\\\",\\n    \\\"GoVersion\\\": \\\"go1.25.0\\\",\\n    \\\"Compiler\\\": \\\"gc\\\",\\n    \\\"Platform\\\": \\\"linux/amd64\\\",\\n    \\\"KustomizeVersion\\\": \\\"v5.7.0 2025-06-28T07:00:07Z\\\",\\n    \\\"HelmVersion\\\": \\\"v3.18.4+gd80839c\\\",\\n    \\\"KubectlVersion\\\": \\\"v0.34.0\\\",\\n    \\\"JsonnetVersion\\\": \\\"v0.21.0\\\"\\n}\\n```\\n\\n**Describe the bug**\\n\\nWe have an ApplicationSet / Application that generates a single CR (and managed Namespace). We keep getting applications that get stuck syncing forever, It seems like the Namespace resource gets stuck Running forever, we do not have any custom health checks for Namespaces\\n\\n```\\n      resources:\\n      - group: \\\"\\\"\\n        hookPhase: Running\\n        kind: Namespace\\n        message: namespace/spark-svc-minerva-api-e2e serverside-applied\\n        name: spark-svc-minerva-api-e2e\\n        namespace: \\\"\\\"\\n        status: Synced\\n        syncPhase: PreSync\\n        vers"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "argoproj/argo-cd",
+    "number": 29332
+   },
+   "result": "{\"title\": \"operationState merge patch + omitempty leaks a prior operation's `force` and resource scope into every later sync's resume \\u2014 failing multi-wave SSA syncs, and silently narrowing non-SSA ones\", \"state\": \"closed\", \"opened_on\": \"2026-08-23\", \"closed_on\": \"2026-09-01\", \"labels\": [\"bug\", \"bug/severity:criticial\", \"bug/priority:urgent\", \"feature:sync-waves\", \"component:sync\"], \"text\": \"Checklist:\\n\\n- [x] I've searched in the docs and FAQ for my answer: https://bit.ly/argocd-faq.\\n- [x] I've included steps to reproduce the bug.\\n- [x] I've pasted the output of `argocd version`.\\n\\n**Describe the bug**\\n\\n`setOperationState` (controller/appcontroller.go) persists `status.operationState` with a **JSON merge patch**, while `SyncOperation.SyncStrategy`, `SyncOperation.Resources`, and `SyncStrategyApply.Force` are all tagged `omitempty`. Three consequences compose into a long-lived trap:\\n\\n1. A newly submitted operation with nil `syncStrategy`/`resources` marshals those keys away, so the merge patch **never clears the previous operation's persisted values** \\u2014 a `force: true` or a resource scope from an old operation survives in `status.operationState.operation.sync` indefinitely, under every later operation's own `initiatedBy`/`info`.\\n2. An explicitly submitted `syncStrategy: {apply: {force: false}}` cannot cure it: `Force bool` with `omitempty` serializes `false` to nothing, so the patch carries `{\\\"apply\\\":{}}` and the stale `true` survives even a deliberate ove"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "parent app sync waits child Application healthy never completes operation Running sync waves",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "sync stuck \"waiting for healthy state\" Application resource healthy operation never finishes",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "[{\"repository\": \"argoproj/argo-cd\", \"number\": 25523, \"title\": \"ArgoCD Applications stuck syncing forever (managed namespace presync stuck in running)\", \"state\": \"closed\", \"opened_on\": \"2025-12-04\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "app-of-apps root sync operation hangs Running child apps Healthy",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Argo CD sync operation stays Running \"waiting for healthy state of argoproj.io/Application\" although child Applications are Synced and Healthy",
+    "libraries": [
+     "argo-cd",
+     "argoproj/argo-cd"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"dapr/dapr\", \"report\": \"ISSUE-10569\", \"title\": \"BulkPublishEventAsync hangs in DaprRuntimeCapabilities when daprd has no gRPC reflection service (regression in 1.18)\", \"state\": \"open\", \"reported_on\": \"2026-09-28\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-8470\", \"title\": \"Runtime stall with large number of spawn_blocking tasks\", \"state\": \"open\", \"reported_on\": \"2026-09-14\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-5403\", \"title\": \"Watch channel with many subscribers has sub-optimal multithreaded performance\", \"state\": \"fixed\", \"reported_on\": \"2023-01-27\", \"closed_by\": [\"PR-5464\"], \"first_release_after_the_fix\": \"tokio-1.26.0\", \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8854\", \"title\": \"Dapr Operator pod crash: API server timeout and cache sync failure on startup (v1.14.4, EKS 1.31)\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-07-08\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"sync\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-8054\", \"title\": \"Livelock in `PollEvented::poll_read()` which sometimes does not transition into Pending state despite nothing to read\", \"state\": \"open\", \"reported_on\": \"2026-04-16\", \"closed_by\": [], \"first_release"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "operation stuck Running after sync wave health wait, controller does not resume operation until refresh",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "sync operation not resumed after child resource becomes healthy",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no existing upstream report that explains this failure. The closest candidates were argoproj/argo-cd #23765, #25523 and #29332. #23765 is an operation stuck at phase Running on an app that is Synced and Healthy. It was seen after a v2 to v3 upgrade, and I did not see the \"waiting for healthy state of Application\" message in it. #25523 was a multi-replica controller misconfiguration. #29332 is about stale operation state leaking into later syncs, which is a different mechanism. None of them is a convincing match, so I'm answering none."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

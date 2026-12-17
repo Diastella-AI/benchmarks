@@ -1,0 +1,72 @@
+{
+ "case": "open30",
+ "arm": "c",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "medium",
+ "note": "I found no upstream bug report that explains this failure. Searching authelia/authelia for the error text and for \"api/state 404\" returned nothing. The known-bugs lookup returned only unrelated reports about auth in gradio, dapr, streamlit and requests. A 404 on /api/state is more likely a configuration or deployment problem in the reporter's Authelia setup, for example the reverse proxy or the version or path the frontend is calling.",
+ "tool_calls": 5,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 10,
+  "output": 781,
+  "cache_read": 5631,
+  "cache_write": 3440
+ },
+ "cost_usd": 0.017,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Authelia docker: \"There was an issue fetching the current user state\", 404 for /api/state",
+    "libraries": null
+   },
+   "result": "The lookup could not be asked: HTTPError"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "There was an issue fetching the current user state 404 /api/state",
+    "repository": "authelia/authelia"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "api/state 404",
+    "repository": "authelia/authelia"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "issue fetching the current user state",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"pagaleve/example-checkout-react-native\", \"number\": 669, \"title\": \"[SENTRY] [User Feedback] Missing funds after account balance disappeared - Issue #7902062190\", \"state\": \"open\", \"opened_on\": \"2026-12-16\"}, {\"repository\": \"home-assistant/core\", \"number\": 191244, \"title\": \"BSB-LAN Error fetching state data\", \"state\": \"open\", \"opened_on\": \"2026-11-08\"}, {\"repository\": \"pagaleve/example-checkout-react-native\", \"number\": 417, \"title\": \"[SENTRY] [User Feedback] Missing Credit Limit Display in UI - Issue #CUSTOMER-NATIVE-APP-SVX\", \"state\": \"open\", \"opened_on\": \"2026-11-30\"}, {\"repository\": \"masoudghanbarii/spiral\", \"number\": 476, \"title\": \"Implement async request supersession for desktop app data fetching\", \"state\": \"open\", \"opened_on\": \"2026-12-14\"}, {\"repository\": \"masoudghanbarii/spiral\", \"number\": 353, \"title\": \"Implement async request supersession for desktop app data fetching\", \"state\": \"open\", \"opened_on\": \"2026-12-14\"}, {\"repository\": \"openclaw/openclaw\", \"number\": 223043, \"title\": \"Avoid fetching another full page when a reader stops at the first earlier answer\", \"state\": \"open\", \"opened_on\": \"2026-12-15\"}, {\"repository\": \"pagaleve/example-checkout-react-native\", \"number\": 593, \"title\": \"[SENTRY] User Feedback Issue in Credit Limit Update - Issue #7887265741\", \"state\": \"open\", \"opened_on\": \"2026-12-07\"}, {\"repository\": \"BudgetBuddyDE/BudgetBuddyDE\", \"number\": 274, \"title\": \"Standardize data fetching, URL state, and caching\", \"state\": \"open\", \"opened_on\": \"2"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "404 for /api/state, user state fetch fails on login page, authelia",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"gradio-app/gradio\", \"report\": \"ISSUE-12814\", \"title\": \"Gradio auth not working\", \"state\": \"fixed\", \"reported_on\": \"2026-01-23\", \"closed_by\": [\"PR-12817\"], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-9239\", \"title\": \"[Middleware OAuth2] Redirect URL constructed incorrectly when OAuth2 middleware uses ForceHTTPS=true\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-12-11\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"streamlit/streamlit\", \"report\": \"ISSUE-15568\", \"title\": \"\\\"OAuthError: invalid_grant: Invalid authorization code\\\" with Opera browser (mobile)\", \"state\": \"open\", \"reported_on\": \"2026-06-15\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8746\", \"title\": \"GET statestore API fails for keys with slashes despite successful save\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-05-29\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"api\"]}, {\"library\": \"psf/requests\", \"report\": \"ISSUE-56\", \"title\": \"Auth fail for private github repo\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2011-06-04\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"gradio-app/gradio\", \"report\": \"I"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "medium",
+    "note": "I found no upstream bug report that explains this failure. Searching authelia/authelia for the error text and for \"api/state 404\" returned nothing. The known-bugs lookup returned only unrelated reports about auth in gradio, dapr, streamlit and requests. A 404 on /api/state is more likely a configuration or deployment problem in the reporter's Authelia setup, for example the reverse proxy or the version or path the frontend is calling."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

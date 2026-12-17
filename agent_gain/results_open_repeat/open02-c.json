@@ -1,0 +1,145 @@
+{
+ "case": "open02",
+ "arm": "c",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no existing upstream report that explains this failure. The report looks like a bug in httpcore itself, since httpcore is the project that reported it. The candidates I read didn't match. httpx#2047 is about a ValueError after the client is closed mid-request. httpx#2073 is about proxy CONNECT timeouts not being enforced. I couldn't open httpcore#822 because it belongs to the reporting project. The one dependency search I ran (h11, anyio, trio) hit the tool-call limit, so I never saw its results.",
+ "tool_calls": 12,
+ "asked_diastella": 3,
+ "tried_to_open_the_report": true,
+ "stopped": "answered",
+ "tokens": {
+  "input": 20,
+  "output": 2055,
+  "cache_read": 35825,
+  "cache_write": 9208
+ },
+ "cost_usd": 0.0472,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Request errors on overloaded systems may poison the connection pool, unable to serve requests ever again; httpx 0.22.0 httpcore 0.14.7 race condition",
+    "libraries": [
+     "encode/httpcore"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"encode/httpx\", \"report\": \"ISSUE-2073\", \"title\": \"Specified timeout not enforced (using a proxy)\", \"state\": \"fixed\", \"reported_on\": \"2022-02-09\", \"closed_by\": [\"PR-506\"], \"first_release_after_the_fix\": \"0.23.0\", \"words_shared_with_your_description\": []}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-2047\", \"title\": \"Potential ValueError when used with high number of concurrent coros\", \"state\": \"fixed\", \"reported_on\": \"2022-01-26\", \"closed_by\": [\"PR-491\"], \"first_release_after_the_fix\": \"0.23.0\", \"words_shared_with_your_description\": []}, {\"library\": \"psf/requests\", \"report\": \"ISSUE-1029\", \"title\": \"Since 1.0, seeing a large amount of \\\"Cannot assign requested address\\\" socket.errors\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2012-12-18\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-1171\", \"title\": \"PoolTimeout when num tasks in asyncio.gather() exceeds client max_connections\", \"state\": \"fixed\", \"reported_on\": \"2020-08-11\", \"closed_by\": [\"PR-880\"], \"first_release_after_the_fix\": \"0.27.0\", \"words_shared_with_your_description\": []}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-1360\", \"title\": \"connection leaking in some network condition\", \"state\": \"fixed\", \"reported_on\": \"2020-10-13\", \"closed_by\": [\"PR-223\"], \"first_release_after_the_fix\": \"0.17.0\", \"words_shared_with_your_description\": [\"connection\", \"condition\"]}, {\"library\": \"encode/httpx\", "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Request errors on overloaded systems may poison the connection pool",
+    "repository": "encode/httpcore"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "poison connection pool",
+    "repository": "encode/httpx"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "pool race condition unable to serve requests",
+    "repository": "encode/httpcore"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "PoolTimeout connection pool stuck after exception",
+    "repository": "encode/httpcore"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "overloaded",
+    "repository": "encode/httpcore"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "connection pool",
+    "repository": "encode/httpcore"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "encode/httpx",
+    "number": 2047
+   },
+   "result": "{\"title\": \"Potential ValueError when used with high number of concurrent coros\", \"state\": \"closed\", \"opened_on\": \"2022-01-26\", \"closed_on\": \"2022-01-31\", \"labels\": [\"bug\"], \"text\": \"Escalating discussion #2043 into an issue. Doesn't currently have a reproducible example, but we've got a confirmation on it, so.\\r\\n\\r\\n### Discussed in https://github.com/encode/httpx/discussions/2043\\r\\n\\r\\n<div type='discussions-op-text'>\\r\\n\\r\\n<sup>Originally posted by **pssolanki111** January 22, 2022</sup>\\r\\nI came across this exception when I make the request to an API and after a bit of digging on my end, this *might* be a potential issue in the lib.\\r\\n\\r\\nto start, here is the exception traceback as recorded\\r\\n```py\\r\\nTraceback (most recent call last):\\r\\n  File \\\"/home/pssolanki/projects/tests/lib_test/test.py\\\", line 86, in get_market_cap\\r\\n    response = await self.ref_client.get_ticker_details_v3(stock, date)\\r\\n  File \\\"/home/pssolanki/projects/openSource/polygon/polygon/reference_apis/reference_api.py\\\", line 875, in get_ticker_details_v3\\r\\n    _res = await self._get_response(_path, params=_data)\\r\\n  File \\\"/home/pssolanki/projects/openSource/polygon/polygon/base_client.py\\\", line 240, in _get_response\\r\\n    _res = await self.session.request('GET', self.BASE + path, params=params)\\r\\n  File \\\"/home/pssolanki/projects/tests/lib_test/venv/lib/python3.8/site-packages/httpx/_client.py\\\", line 1513, in request\\r\\n    return await self.send(request, auth=auth, follow_redirects=f"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "connection pool poisoned after request errors under load; pool never serves requests again; script brute forcing client with threads, httpcore 0.14.7 sync",
+    "libraries": [
+     "encode/httpcore",
+     "encode/httpx"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"encode/httpx\", \"report\": \"ISSUE-1461\", \"title\": \"Pool connection may not be closed correctly in AsyncClient when cancelling the request\", \"state\": \"fixed\", \"reported_on\": \"2021-02-08\", \"closed_by\": [\"PR-305\"], \"first_release_after_the_fix\": \"0.18.0\", \"words_shared_with_your_description\": [\"connection\", \"pool\", \"request\"]}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-1171\", \"title\": \"PoolTimeout when num tasks in asyncio.gather() exceeds client max_connections\", \"state\": \"fixed\", \"reported_on\": \"2020-08-11\", \"closed_by\": [\"PR-880\"], \"first_release_after_the_fix\": \"0.27.0\", \"words_shared_with_your_description\": [\"client\"]}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-2047\", \"title\": \"Potential ValueError when used with high number of concurrent coros\", \"state\": \"fixed\", \"reported_on\": \"2022-01-26\", \"closed_by\": [\"PR-491\"], \"first_release_after_the_fix\": \"0.23.0\", \"words_shared_with_your_description\": []}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-1311\", \"title\": \"ConnectError: [Errno -2] Name or service not known when URL contains IPv6\", \"state\": \"fixed\", \"reported_on\": \"2020-09-23\", \"closed_by\": [\"PR-1349\"], \"first_release_after_the_fix\": \"0.16.1\", \"words_shared_with_your_description\": []}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-2073\", \"title\": \"Specified timeout not enforced (using a proxy)\", \"state\": \"fixed\", \"reported_on\": \"2022-02-09\", \"closed_by\": [\"PR-506\"], \"first_release_after_the_fix\": \"0.23.0\", \"words_shared_with_your_description\""
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "poison pool",
+    "repository": "encode/httpcore"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "encode/httpx",
+    "number": 2073
+   },
+   "result": "{\"title\": \"Specified timeout not enforced (using a proxy)\", \"state\": \"closed\", \"opened_on\": \"2022-02-09\", \"closed_on\": \"2022-02-09\", \"labels\": [\"bug\"], \"text\": \"In the process of upgrading some very old packages I noticed a huge performance drop of a specific proxy pool. I tracked the issue to the timeouts set not being enforced. \\r\\n \\r\\nFor this specific pool we usually run with `timeout = httpx.Timeout(5, connect=3.15)`. But the requests are not timed out at all and they fail when the proxy service behind returns a `httpx.ProxyError: 503 Service Unavailable` after 60 s. \\r\\n\\r\\nI tried some different combinations of httpcore and httpx with the following results below:\\r\\n\\r\\nhttpcore==0.13.7 + httpx[http2]==0.20.0: httpx.ProxyError: timed out (This happens after 5 s with a \\\"timeout = httpx.Timeout(5, connect=3.15)\\\" aka works as expected)\\r\\nhttpcore==0.14.0 + httpx[http2]==0.21.0: httpx.ProxyError: 407 Proxy Authentication Required (All the time. This happens for other proxy services as well)\\r\\nhttpcore==0.14.1 + httpx[http2]==0.21.0: httpx.ProxyError: 503 Service Unavailable (This happens after 60 s with a \\\"timeout = httpx.Timeout(5, connect=3.15)\\\")\\r\\nhttpcore==0.14.7 + httpx[http2]==0.22.0: httpx.ProxyError: 503 Service Unavailable (This happens after 60 s with a \\\"timeout = httpx.Timeout(5, connect=3.15)\\\")\\r\\nhttpcore==0.14.7 + httpx[http2]==0.22.0: httpx.ProxyError: 503 Service Unavailable (This happens after 60 s with a \\\"timeout = DEFAULT_TIMEOUT_CONFIG = Time"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "encode/httpcore",
+    "number": 822
+   },
+   "result": "That repository is the project that reported this failure. Its issues cannot be opened in this test."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "h11 connection state error under load, request errors leave connection in bad state, ConnectionNotAvailable / LocalProtocolError",
+    "libraries": [
+     "python-hyper/h11",
+     "agronholm/anyio",
+     "python-trio/trio"
+    ]
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no existing upstream report that explains this failure. The report looks like a bug in httpcore itself, since httpcore is the project that reported it. The candidates I read didn't match. httpx#2047 is about a ValueError after the client is closed mid-request. httpx#2073 is about proxy CONNECT timeouts not being enforced. I couldn't open httpcore#822 because it belongs to the reporting project. The one dependency search I ran (h11, anyio, trio) hit the tool-call limit, so I never saw its results."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

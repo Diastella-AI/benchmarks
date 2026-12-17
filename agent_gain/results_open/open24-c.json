@@ -1,0 +1,82 @@
+{
+ "case": "open24",
+ "arm": "c",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "medium",
+ "note": "The panic is raised by zenoh-runtime's own use of block_in_place on a current_thread tokio runtime. This is a zenoh regression, not a known bug in a dependency. The tokio searches found no matching report. The known-bugs lookup failed twice with an HTTP error, so it did not contribute.",
+ "tool_calls": 6,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 12,
+  "output": 1129,
+  "cache_read": 9283,
+  "cache_write": 3445
+ },
+ "cost_usd": 0.0209,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "zenoh::open panics in single threaded tokio runtime: can call blocking only when running on the multi-threaded runtime (block_in_place)",
+    "libraries": null
+   },
+   "result": "The lookup could not be asked: HTTPError"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "zenoh::open crashes in single threaded environment",
+    "repository": "eclipse-zenoh/zenoh"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "can call blocking only when running on the multi-threaded runtime",
+    "repository": "tokio-rs/tokio"
+   },
+   "result": "[{\"repository\": \"tokio-rs/tokio\", \"number\": 2542, \"title\": \"Budgeting with a conditional check against an always ready stream blocks the condition\", \"state\": \"open\", \"opened_on\": \"2020-05-17\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 2435, \"title\": \"rfc: reducing \\\"runtime not found\\\" confusion\", \"state\": \"open\", \"opened_on\": \"2020-04-23\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 7969, \"title\": \"Document environment access guarantees\", \"state\": \"closed\", \"opened_on\": \"2026-03-12\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 4730, \"title\": \"One bad task can halt all executor progress forever\", \"state\": \"closed\", \"opened_on\": \"2022-05-31\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 7712, \"title\": \"UB in multi-thread scheduler detected by Miri\", \"state\": \"closed\", \"opened_on\": \"2025-10-27\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 7632, \"title\": \"Fix wake_by_ref() weak memory issue\", \"state\": \"closed\", \"opened_on\": \"2025-09-19\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 4873, \"title\": \"Performance degradation due to PR #4383 to reduce no-op wakeups in multi-threaded scheduler \", \"state\": \"closed\", \"opened_on\": \"2022-07-28\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 2376, \"title\": \"tokio@0.2.14 + futures::executor::block_on causes hang\", \"state\": \"closed\", \"opened_on\": \"2020-04-03\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "zenoh single threaded tokio can call blocking only",
+    "repository": "eclipse-zenoh/zenoh"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "tokio::test current_thread runtime panics \"can call blocking only when running on the multi-threaded runtime\" block_in_place",
+    "libraries": [
+     "tokio-rs/tokio"
+    ]
+   },
+   "result": "The lookup could not be asked: HTTPError"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "block_in_place current_thread runtime panic",
+    "repository": "tokio-rs/tokio"
+   },
+   "result": "[{\"repository\": \"tokio-rs/tokio\", \"number\": 7747, \"title\": \"Design document of the alternative timer\", \"state\": \"closed\", \"opened_on\": \"2025-11-27\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 6452, \"title\": \"\\\"malloc_consolidate(): unaligned fastbin chunk detected\\\" when attempting to block single-threaded runtime\", \"state\": \"closed\", \"opened_on\": \"2024-04-02\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 5088, \"title\": \"Introspect runtime flavor/configuration on Handle\", \"state\": \"closed\", \"opened_on\": \"2022-10-10\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 3949, \"title\": \"Blocking on Futures in testing\", \"state\": \"closed\", \"opened_on\": \"2021-07-09\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 1838, \"title\": \"`block_in_place` panic on runtime block_on\", \"state\": \"closed\", \"opened_on\": \"2019-11-27\"}]"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "medium",
+    "note": "The panic is raised by zenoh-runtime's own use of block_in_place on a current_thread tokio runtime. This is a zenoh regression, not a known bug in a dependency. The tokio searches found no matching report. The known-bugs lookup failed twice with an HTTP error, so it did not contribute."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

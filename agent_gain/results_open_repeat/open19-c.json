@@ -1,0 +1,88 @@
+{
+ "case": "open19",
+ "arm": "c",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "tokio-rs/tokio",
+ "answer_issue": 6424,
+ "confidence": "medium",
+ "note": "Tokio 1.36.0 ref_count assertion panic. Issue 6424 is the umbrella report for these scheduler panics. It links this exact neon throttle.rs call site (neondatabase/neon#7162). Issue 6422 was closed as a duplicate of it. I did not confirm a root-cause fix.",
+ "tool_calls": 7,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 12,
+  "output": 1028,
+  "cache_read": 12451,
+  "cache_write": 5122
+ },
+ "cost_usd": 0.0244,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "tokio panic assertion failed: self.ref_count() > 0 in runtime/task/state.rs, leaky_bucket acquire poll",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-5295\", \"title\": \"panic: assertion failed: self.ref_count() > 0\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2022-12-13\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"panic\", \"assertion\", \"self\", \"ref_count\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-8391\", \"title\": \"`Handle::dump()` panics with \\\"RefCell already borrowed\\\" when a traced task wakes a task (current_thread runtime)\", \"state\": \"fixed\", \"reported_on\": \"2026-08-26\", \"closed_by\": [\"PR-8728\"], \"first_release_after_the_fix\": \"tokio-1.53.4\", \"words_shared_with_your_description\": [\"runtime\", \"task\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7881\", \"title\": \"Timer race / TOCTOU in tokio_test (unexpected WouldBlock)\", \"state\": \"fixed\", \"reported_on\": \"2026-02-03\", \"closed_by\": [\"PR-7882\"], \"first_release_after_the_fix\": \"tokio-1.50.0\", \"words_shared_with_your_description\": []}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-6416\", \"title\": \"Panic within multi-threaded scheduler\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-03-19\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"panic\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-6422\", \"title\": \"assertion failed: prev.ref_count() >= 1\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-03-22\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "leaky-bucket ref_count assertion failed tokio panic",
+    "repository": "udoprog/leaky-bucket"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "tokio-rs/tokio",
+    "number": 5295
+   },
+   "result": "{\"title\": \"panic: assertion failed: self.ref_count() > 0\", \"state\": \"closed\", \"opened_on\": \"2022-12-13\", \"closed_on\": \"2024-03-31\", \"labels\": [\"C-bug\", \"A-tokio\"], \"text\": \"**Version**\\r\\nTokio 1.21.2\\r\\n\\r\\n**Platform**\\r\\nLinux (kernel 5.15)\\r\\n\\r\\n**Description**\\r\\nI am seeing panics here: https://github.com/tokio-rs/tokio/blob/master/tokio/src/runtime/task/state.rs#L226\\r\\n\\r\\nI'm not sure what the sequence of events could be which may lead to this. I've only seen this occur a couple of times, so it seems to be pretty rare (lots of instances of this service are running).\\r\\n\\r\\nI might be able to spend some time looking at this later if need be.\\r\\n\\r\\nUpdates:\\r\\n- This seems to have happened during a shutdown when the tx half of a mpsc was dropped and wake_rx got called\\r\\n\", \"first_comments\": [\"Closing as stale. Similar to #6422.\"]}"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "tokio-rs/tokio",
+    "number": 6416
+   },
+   "result": "{\"title\": \"Panic within multi-threaded scheduler\", \"state\": \"closed\", \"opened_on\": \"2024-03-19\", \"closed_on\": \"2024-03-22\", \"labels\": [\"C-bug\", \"A-tokio\", \"M-runtime\"], \"text\": \"**Version**\\r\\ntokio v1.32.1\\r\\n\\r\\n**Platform**\\r\\n5.10.209-198.858.amzn2.x86_64\\r\\n\\r\\n**Description**\\r\\nMy application is a web service that spawns thousands of tokio tasks. In prod, we recently saw a panic caused by this line of code within the multi-threaded scheduler https://github.com/tokio-rs/tokio/blob/tokio-1.32.x/tokio/src/runtime/scheduler/multi_thread/park.rs#L144. Unfortunately, I don't have a full backtrace or example code to cause the panic.\\r\\n\\r\\n\", \"first_comments\": [\"Here's the panic message:\\r\\n\\r\\n>inconsistent park state; actual = 0\", \"What rust version was this on?\", \"Please move discussion to #6424.\", \"@hallmaxw please hop over to the new issue if you can, we are looking for more information from folks to try and narrow down what it might be.\"]}"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "tokio-rs/tokio",
+    "number": 6422
+   },
+   "result": "{\"title\": \"assertion failed: prev.ref_count() >= 1\", \"state\": \"closed\", \"opened_on\": \"2024-03-22\", \"closed_on\": \"2024-03-22\", \"labels\": [\"C-bug\", \"A-tokio\", \"M-runtime\"], \"text\": \"**Version**\\r\\ntokio 1.36.0\\r\\n\\r\\n**Platform**\\r\\nWindows 11\\r\\n\\r\\n**Description**\\r\\nerror msg:\\r\\n<img width=\\\"854\\\" alt=\\\"d29d166e93046a23131b3dadc6bd0e5\\\" src=\\\"https://github.com/tokio-rs/tokio/assets/24620124/0c28c64a-cf37-45eb-a0dd-cd29e5f98136\\\">\\r\\n\\r\\n\\r\\nI don't know which part of the code is problematic, but my program is experiencing panic!\\r\\nthis issue like #6402 \\r\\n\\r\\nIs it also because `tokio::select!` was used in the loop\", \"first_comments\": [\"That assertion isn't supposed to fail. Can you share some code that triggers it?\", \"We have a similar issue, haven't narrowed it down to a reproducer yet, but our service is open source & I've added links to the call site into our tracking ticket here: https://github.com/neondatabase/neon/issues/7162  .  I don't know that it's all that instructive, but we hadn't seen this exception before adding that particular piece of code.  \", \"@jcsp @lifeRobot what rust versions were you on when you saw this?\", \"Please move discussion to #6424.\"]}"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "leaky-bucket panic ref_count",
+    "repository": "tokio-rs/tokio"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "tokio-rs/tokio",
+    "number": 6424
+   },
+   "result": "{\"title\": \"Many people report scheduler panics recently\", \"state\": \"closed\", \"opened_on\": \"2024-03-22\", \"closed_on\": \"2024-12-29\", \"labels\": [\"C-bug\", \"A-tokio\", \"M-runtime\"], \"text\": \"Over the past few days, we've received an abnormal number of issues reporting a panic in the scheduler that really shouldn't happen. I'm wondering whether a recent change in a dependency or Rust itself is causing memory corruption.\\r\\n\\r\\nIf this is also happening to you, please add a comment to this issue. Please make sure to include your Tokio version and Rust version, and the versions of other relevant dependencies (e.g. include your lock file).\\r\\n\\r\\nI will be closing the other issues as duplicates of this one, so see the references below for the list.\", \"first_comments\": [\"Getting the rustc versions and lockfiles from reporters would be a good start\", \"Sadly I cannot ping people from the other threads in here.\", \"Summary of our instance of this issue (https://github.com/neondatabase/neon/issues/7162):\\r\\n- Tokio version 1.36\\r\\n- So far we've only hit the assertion from a single place in our code: https://github.com/neondatabase/neon/blob/77f3a30440aba4845da3a5203a2764fed4d96648/pageserver/src/tenant/throttle.rs#L146\\r\\n- We've hit it twice over the course of a few weeks (since we added that piece of code) across a fleet of a few dozen instances of  this service: so not super frequent, but not super rare eithe\", \"@jcsp what rustc version was this?\"]}"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "tokio-rs/tokio",
+    "issue": 6424,
+    "confidence": "medium",
+    "note": "Tokio 1.36.0 ref_count assertion panic. Issue 6424 is the umbrella report for these scheduler panics. It links this exact neon throttle.rs call site (neondatabase/neon#7162). Issue 6422 was closed as a duplicate of it. I did not confirm a root-cause fix."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

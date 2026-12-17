@@ -1,0 +1,144 @@
+{
+ "case": "open43",
+ "arm": "c",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I did not find an existing upstream bug report that explains this failure. The known-bugs lookup returned nothing relevant. My GitHub searches of grpc/grpc, grpc-dotnet, dotnet/runtime and dotnet/aspnetcore found no matching report either. I read none of the candidates that came back, so I am not naming one.",
+ "tool_calls": 12,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 1766,
+  "cache_read": 18157,
+  "cache_write": 5399
+ },
+ "cost_usd": 0.033,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Possible deadlock with bidirectional streaming in .NET grpc; client writes many big requests (35kb) to request stream, proxy server forwards, slow consumer, hangs",
+    "libraries": null
+   },
+   "result": "The lookup could not be asked: HTTPError"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Possible deadlock with bidirectional streaming",
+    "repository": "grpc/grpc-dotnet"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Possible deadlock with bidirectional streaming",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"syncliteio/SyncLite\", \"number\": 107, \"title\": \"synclite-logger-rust: Bidirectional replication support\", \"state\": \"open\", \"opened_on\": \"2026-07-20\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 4674, \"title\": \"tokio::io::copy_bidirectional can return with Error on MacOS\", \"state\": \"open\", \"opened_on\": \"2022-05-10\"}, {\"repository\": \"dotnet/runtime\", \"number\": 1511, \"title\": \"HTTP2: Support bidirectional content\", \"state\": \"open\", \"opened_on\": \"2019-06-14\"}, {\"repository\": \"hyperium/h2\", \"number\": 975, \"title\": \"Connection deadlock under bidirectional bulk data: both peers stop reading while a PONG/PING/SETTINGS write is pending (poll_ready gates poll_next)\", \"state\": \"open\", \"opened_on\": \"2026-10-08\"}, {\"repository\": \"dk-code-factory/agent-workflow\", \"number\": 492, \"title\": \"Epic: Add a full Node.js workflow runtime and Claude-style JavaScript SDK\", \"state\": \"open\", \"opened_on\": \"2026-12-09\"}, {\"repository\": \"LMhdez/zapfast-legacy\", \"number\": 4, \"title\": \"AGY-FINAL-01 rev2 \\u2014 full offline implementation and hardening before physical acceptance\", \"state\": \"open\", \"opened_on\": \"2026-12-05\"}, {\"repository\": \"deepseek-ai/DeepSeek-V3\", \"number\": 1809, \"title\": \"[Amoeba Protocol Research Report] Clinical Pathology & Telemetry Registry (Jan\\u2013Dec 2026) \\u2014 Continuity from #1437, #1460, and #1494: Causal Separation Across Mod\", \"state\": \"open\", \"opened_on\": \"2026-12-06\"}, {\"repository\": \"fullstorydev/grpcurl\", \"number\": 189, \"title\": \"No EOS sent for ServerRe"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "deadlock bidirectional streaming big requests slow consumer .NET",
+    "repository": "grpc/grpc"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "gRPC bidirectional streaming deadlock flow control",
+    "repository": "dotnet/runtime"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "bidirectional streaming deadlock",
+    "repository": "grpc/grpc-dotnet"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "deadlock streaming",
+    "repository": "grpc/grpc-dotnet"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "HTTP/2 deadlock flow control window stream hang",
+    "repository": "dotnet/aspnetcore"
+   },
+   "result": "[{\"repository\": \"dotnet/aspnetcore\", \"number\": 17730, \"title\": \"Real multithreading in Blazor WebAssembly\", \"state\": \"open\", \"opened_on\": \"2019-12-10\"}, {\"repository\": \"dotnet/aspnetcore\", \"number\": 2022, \"title\": \"The new ASP.NET Core 2.0 packages can no longer be used on .NET Desktop\", \"state\": \"closed\", \"opened_on\": \"2017-05-05\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "deadlock bidirectional streaming grpc .NET large messages slow consumer",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"Kludex/starlette\", \"report\": \"ISSUE-1012\", \"title\": \"Memory usage streaming large responses\", \"state\": \"fixed\", \"reported_on\": \"2020-07-27\", \"closed_by\": [\"PR-1018\"], \"first_release_after_the_fix\": \"0.13.7\", \"words_shared_with_your_description\": [\"streaming\", \"large\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-10335\", \"title\": \"Pub/Sub error use of closed network connection not seen in previous released, 1.13 tests ok\", \"state\": \"fixed\", \"reported_on\": \"2026-08-10\", \"closed_by\": [\"PR-10336\"], \"first_release_after_the_fix\": \"v1.18.3\", \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-7218\", \"title\": \"GRPC data receive limits\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2023-11-20\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"grpc\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-9626\", \"title\": \"[Service Invoke] HTTP Responses which are streamed via chunked transfer are buffered in sidecar\", \"state\": \"fixed\", \"reported_on\": \"2026-03-11\", \"closed_by\": [\"PR-9627\", \"PR-9638\"], \"first_release_after_the_fix\": \"v1.17.2\", \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8747\", \"title\": \"HTTP Binding does not respect configured max response size limit, gRPC error occurs for response > 4MB\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-05-21\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Possible deadlock with bidirectional streaming",
+    "repository": "grpc/grpc"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Kestrel HTTP/2 request stream deadlock large messages",
+    "repository": "dotnet/aspnetcore"
+   },
+   "result": "[{\"repository\": \"dotnet/aspnetcore\", \"number\": 5623, \"title\": \"Server side Blazor + Paste large amount of text into text area with binding = Disconnection of client\", \"state\": \"closed\", \"opened_on\": \"2018-10-31\"}, {\"repository\": \"dotnet/aspnetcore\", \"number\": 2022, \"title\": \"The new ASP.NET Core 2.0 packages can no longer be used on .NET Desktop\", \"state\": \"closed\", \"opened_on\": \"2017-05-05\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Http2 deadlock bidirectional streaming",
+    "repository": "dotnet/runtime"
+   },
+   "result": "[{\"repository\": \"dotnet/runtime\", \"number\": 1511, \"title\": \"HTTP2: Support bidirectional content\", \"state\": \"open\", \"opened_on\": \"2019-06-14\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "deadlock streaming C# server handler WriteAsync",
+    "repository": "grpc/grpc"
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "deadlock bidirectional streaming client-server proxy",
+    "repository": "grpc/grpc-dotnet"
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I did not find an existing upstream bug report that explains this failure. The known-bugs lookup returned nothing relevant. My GitHub searches of grpc/grpc, grpc-dotnet, dotnet/runtime and dotnet/aspnetcore found no matching report either. I read none of the candidates that came back, so I am not naming one."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

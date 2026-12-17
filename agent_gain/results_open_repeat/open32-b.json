@@ -1,0 +1,150 @@
+{
+ "case": "open32",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no upstream bug report that explains this failure. The nearest candidate was tokio-rs/tokio#7367, about a file descriptor that tokio::signal keeps open after the runtime is dropped. I ruled it out because that descriptor is shared by the whole process. It would not grow with each worker, so it can't produce \"Too many open files\" in a long-running process. Searches of denoland/deno found nothing relevant. The known-bugs lookup failed on its first call and returned only loose matches on the later ones.",
+ "tool_calls": 12,
+ "asked_diastella": 3,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 18,
+  "output": 1986,
+  "cache_read": 28906,
+  "cache_write": 8055
+ },
+ "cost_usd": 0.0429,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Too many open files in long-running Deno process with many dynamic imports, workers closed, fetches",
+    "libraries": null
+   },
+   "result": "The lookup could not be asked: HTTPError"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Too many open files long-running process worker imports",
+    "repository": "denoland/deno"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Too many open files",
+    "repository": "denoland/deno"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Too many open files error file descriptors leak with many imports and workers",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"psf/requests\", \"report\": \"ISSUE-239\", \"title\": \"Too many open files\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2011-11-05\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"too\", \"many\", \"open\", \"files\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7367\", \"title\": \"FD used by `tokio::signal` is not closed when dropping runtime\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-05-27\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"gradio-app/gradio\", \"report\": \"ISSUE-13884\", \"title\": \"Markdown and Chatbot rendering leaks a Document per render: amuchina creates its node iterator on the main document\", \"state\": \"fixed\", \"reported_on\": \"2026-09-23\", \"closed_by\": [\"PR-13885\"], \"first_release_after_the_fix\": \"@gradio/accordion@0.7.0\", \"words_shared_with_your_description\": []}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7979\", \"title\": \"Cancelled io-uring open futures leak fds\", \"state\": \"fixed\", \"reported_on\": \"2026-03-20\", \"closed_by\": [\"PR-7983\"], \"first_release_after_the_fix\": \"tokio-1.51.1\", \"words_shared_with_your_description\": [\"open\", \"leak\"]}, {\"library\": \"mlflow/mlflow\", \"report\": \"ISSUE-23894\", \"title\": \"[BUG] Run Artifacts tab crashes (Maximum call stack size exceeded) on large multi-line log files\", \"state\": \"fixed\", \"reported_on\": \"2026-06-10\", \"closed_by\": [\"PR-23899\"], \"first_release_after_the_fix\": "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "\"Too many open files\" Framer SSR workers dynamic imports",
+    "repository": "denoland/deno"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Too many open files long-running Deno process lot of imports",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"graphql/graphql-js\", \"number\": 4442, \"title\": \"Implement optimal JavaScript module design\", \"state\": \"open\", \"opened_on\": \"2025-06-27\"}, {\"repository\": \"nodejs/node\", \"number\": 58429, \"title\": \"Transpile TypeScript code inside `node_modules`.\", \"state\": \"open\", \"opened_on\": \"2025-05-23\"}, {\"repository\": \"light-cms/light-cms.github.io\", \"number\": 1, \"title\": \"announcement\", \"state\": \"open\", \"opened_on\": \"2026-10-26\"}, {\"repository\": \"o11y-dev/opentelemetry-skill\", \"number\": 119, \"title\": \"Upstream skill maintenance queue\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"SymoHTL/Kurz\", \"number\": 19, \"title\": \"Low findings of the automated review\", \"state\": \"open\", \"opened_on\": \"2026-10-03\"}, {\"repository\": \"microsoft/WSL\", \"number\": 4699, \"title\": \"WSL 2 should automatically release disk space back to the host OS\", \"state\": \"open\", \"opened_on\": \"2019-11-20\"}, {\"repository\": \"microsoft/language-server-protocol\", \"number\": 1755, \"title\": \"Chunk, scope, or shard LSIF for better processing throughput\", \"state\": \"open\", \"opened_on\": \"2023-06-23\"}, {\"repository\": \"jsmigendevelopment/onRails\", \"number\": 1228, \"title\": \"Two coordinators: A and B share the build loop\", \"state\": \"open\", \"opened_on\": \"2026-12-02\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "tokio-rs/tokio",
+    "number": 7367
+   },
+   "result": "{\"title\": \"FD used by `tokio::signal` is not closed when dropping runtime\", \"state\": \"closed\", \"opened_on\": \"2025-05-27\", \"closed_on\": \"2025-05-28\", \"labels\": [\"C-bug\", \"A-tokio\", \"M-signal\"], \"text\": \"**Version**\\n```\\ntokio-leak v0.1.0 (/tmp/tokio-leak)\\n\\u2514\\u2500\\u2500 tokio v1.45.1\\n    \\u2514\\u2500\\u2500 tokio-macros v2.5.0 (proc-macro)\\n```\\n\\n**Platform**\\nLinux pc 6.8.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Tue Aug 13 13:35:26 UTC 2024 x86_64 x86_64 x86_64 GNU/Linux\\n\\n**Description**\\nWhen initializing and subsequently shutting down a Tokio runtime, two file descriptors are not properly closed. The issue is reproducible using a minimal program that tracks open file descriptors before and after dropping the runtime.\\n\\nSteps to reproduce:\\n\\nClone the repro repo: https://github.com/shaylee-fadva/tokio-fd-leak\\nRun the program with:\\n\\n    cargo run -r\\n\\nObserved behavior:\\n\\nThe output shows 2 sockets remain open after the Tokio runtime is dropped and the process sleeps for 1 second:\\n\\n```text\\nInside Tokio runtime:\\nOpen file descriptors:\\n  /proc/self/fd/0 -> /dev/pts/2\\n  /proc/self/fd/1 -> /dev/pts/2\\n  /proc/self/fd/2 -> /dev/pts/2\\n  /proc/self/fd/3 -> anon_inode:[eventpoll]\\n  /proc/self/fd/4 -> anon_inode:[eventfd]\\n  /proc/self/fd/5 -> anon_inode:[eventpoll]\\n  /proc/self/fd/6 -> socket:[1946733]\\n  /proc/self/fd/7 -> socket:[1946734]\\n  /proc/self/fd/8 -> socket:[1946733]\\n  /proc/self/fd/9 -> /proc/462636/fd\\n\\nAfter dropping Tokio runtime and slee"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "file descriptor leak worker close",
+    "repository": "denoland/deno"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Too many open files Deno 2.4.3 workers",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"o11y-dev/opentelemetry-skill\", \"number\": 119, \"title\": \"Upstream skill maintenance queue\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"Zeta-Techs/mesa\", \"number\": 6, \"title\": \"\\u4e0a\\u6e38\\u6709\\u65b0\\u7684\\u7ed3\\u6784\\u5316\\u901a\\u9053\\uff1a\\u804a\\u5929\\u5c42\\u53ef\\u4ee5\\u66f4\\u63a5\\u8fd1\\u4e0a\\u6e38\", \"state\": \"open\", \"opened_on\": \"2026-11-04\"}, {\"repository\": \"developing-today/code\", \"number\": 13879, \"title\": \"AUDIT-7 Lane 4 \\u2014 MERGED-PR-AUDIT: merged PRs since 2026-10-23 vs their spawning issues\", \"state\": \"open\", \"opened_on\": \"2026-11-24\"}, {\"repository\": \"developing-today/code\", \"number\": 7079, \"title\": \"Closure audit: every closed issue/PR verified; unmerged branches + unpushed worktrees inventoried\", \"state\": \"open\", \"opened_on\": \"2026-11-08\"}, {\"repository\": \"Mingla-LLC/mingla-main\", \"number\": 3872, \"title\": \"Mingla Creators program: host discounts everywhere, creator gigs hosts book through Mingla, and paid Mingla Locals\", \"state\": \"closed\", \"opened_on\": \"2026-10-14\"}, {\"repository\": \"bloodf/durindoor\", \"number\": 1073, \"title\": \"Source inventory: OmniRoute PRs, issues and port candidates\", \"state\": \"closed\", \"opened_on\": \"2026-10-08\"}, {\"repository\": \"sleep2agi/agent-network\", \"number\": 18, \"title\": \"[docs] Deep-dive: claude-agent-sdk vs codex-sdk adapter comparison\", \"state\": \"closed\", \"opened_on\": \"2026-05-12\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "EMFILE too many open files remote imports fetch",
+    "repository": "denoland/deno"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "file descriptors leak when worker terminated; sockets not closed; connections leak EMFILE",
+    "libraries": [
+     "denoland/deno_core",
+     "tokio-rs/tokio",
+     "hyperium/hyper",
+     "seanmonstar/reqwest",
+     "denoland/deno"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7367\", \"title\": \"FD used by `tokio::signal` is not closed when dropping runtime\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-05-27\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"closed\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-6820\", \"title\": \"AsyncFd didn't close file descriptor on Drop\", \"state\": \"fixed\", \"reported_on\": \"2024-09-04\", \"closed_by\": [\"PR-6821\"], \"first_release_after_the_fix\": \"tokio-1.41.0\", \"words_shared_with_your_description\": [\"file\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-6394\", \"title\": \"Handle `pid_shutdown_sockets` when accepting connections\", \"state\": \"open\", \"reported_on\": \"2024-03-12\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"connections\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-8538\", \"title\": \"AsyncFd turns a raw descriptor into an unjustified lifetime-bearing borrow\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-10-02\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7979\", \"title\": \"Cancelled io-uring open futures leak fds\", \"state\": \"fixed\", \"reported_on\": \"2026-03-20\", \"closed_by\": [\"PR-7983\"], \"first_release_after_the_fix\": \"tokio-1.51.1\", \"words_shared_with_your_description\": [\"leak\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"I"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Too many open files",
+    "repository": "denoland/deno_core"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Deno persistent process spawns workers import render pages Too many open files Lambda",
+    "repository": null
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "worker terminate leaks file descriptors",
+    "repository": "denoland/deno"
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no upstream bug report that explains this failure. The nearest candidate was tokio-rs/tokio#7367, about a file descriptor that tokio::signal keeps open after the runtime is dropped. I ruled it out because that descriptor is shared by the whole process. It would not grow with each worker, so it can't produce \"Too many open files\" in a long-running process. Searches of denoland/deno found nothing relevant. The known-bugs lookup failed on its first call and returned only loose matches on the later ones."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

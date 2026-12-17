@@ -1,0 +1,140 @@
+{
+ "case": "open04",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no report that matches this failure. The error is a generic React Native/Metro message that appears when the bundle can't be fetched or built. That doesn't explain why only the app name \"objstor\" fails. The closest hit was react/metro #686, a general help request about the same error. I didn't read it and it doesn't mention the app-name trigger, so I'm not naming it. I used all 12 tool calls. Several repository-scoped searches returned 422 errors, so I couldn't search the React Native repository directly.",
+ "tool_calls": 12,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 2006,
+  "cache_read": 25681,
+  "cache_write": 7719
+ },
+ "cost_usd": 0.042,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "iOS app fails to load: Expected MIME-Type to be 'application/javascript' or 'text/javascript', but got '(null)'; app named \"objstor\" fails, other names work",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"streamlit/streamlit\", \"report\": \"ISSUE-12387\", \"title\": \"Incorrect MIME types for `st.pdf` script on Windows\", \"state\": \"fixed\", \"reported_on\": \"2025-09-01\", \"closed_by\": [\"PR-12399\"], \"first_release_after_the_fix\": \"1.50.0\", \"words_shared_with_your_description\": [\"mime\"]}, {\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-10438\", \"title\": \"Svelte 5: Doesn't work on iOS 15.0\", \"state\": \"fixed\", \"reported_on\": \"2024-02-09\", \"closed_by\": [\"PR-10619\", \"PR-12314\"], \"first_release_after_the_fix\": \"svelte@4.2.13\", \"words_shared_with_your_description\": [\"ios\", \"work\"]}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-12002\", \"title\": \"Vite Web Worker plugin fails in resctricted environments (iframe)\", \"state\": \"fixed\", \"reported_on\": \"2023-02-09\", \"closed_by\": [\"PR-12014\"], \"first_release_after_the_fix\": \"v4.2.1\", \"words_shared_with_your_description\": []}, {\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-12737\", \"title\": \"Svelte 5: Dynamically rendered string renders incorrectly on iOS WebKit if it contains a link\", \"state\": \"fixed\", \"reported_on\": \"2024-08-05\", \"closed_by\": [\"PR-12755\"], \"first_release_after_the_fix\": \"svelte@4.2.19\", \"words_shared_with_your_description\": [\"ios\"]}, {\"library\": \"streamlit/streamlit\", \"report\": \"ISSUE-11943\", \"title\": \"st.chat_input box not visible on iOS devices (Streamlit v1.46)\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-07-15\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_desc"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "app name objstor fails Expected MIME-Type application/javascript",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "objstor",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"privateerproj/privateer-sdk\", \"number\": 431, \"title\": \"feat(pluginkit): add plugintest to run a plugin's steps against its catalog in go test\", \"state\": \"open\", \"opened_on\": \"2026-12-09\"}, {\"repository\": \"finos/common-cloud-controls\", \"number\": 1329, \"title\": \"VS Code controls snippets use entities instead of entries for threat mappings\", \"state\": \"open\", \"opened_on\": \"2026-12-13\"}, {\"repository\": \"bcgov/upptime\", \"number\": 122, \"title\": \"CronJob objstor-pvc-data-sync is stuck\", \"state\": \"open\", \"opened_on\": \"2023-02-27\"}, {\"repository\": \"mattermost/mattermost-helm\", \"number\": 362, \"title\": \"No filestore found in values.yaml, can it be added?\", \"state\": \"open\", \"opened_on\": \"2022-08-10\"}, {\"repository\": \"privateerproj/privateer-sdk\", \"number\": 505, \"title\": \"bug(pluginkit): published evaluates entries use the raw catalog id, not the grc.store slug\", \"state\": \"closed\", \"opened_on\": \"2026-12-14\"}, {\"repository\": \"finos/calm-schema\", \"number\": 26, \"title\": \"Schema: attach external Gemara governance catalogs to nodes and documents (`governance` property)\", \"state\": \"open\", \"opened_on\": \"2026-07-02\"}, {\"repository\": \"fog/fog-softlayer\", \"number\": 5, \"title\": \"Fail for authenticating to the Object Storage.\", \"state\": \"open\", \"opened_on\": \"2017-09-20\"}, {\"repository\": \"JaneliaSciComp/mia-snippets\", \"number\": 414, \"title\": \"New snippet for jpeg/zip: zenodo-16693636-hupatho2-brain-tumor-histology\", \"state\": \"open\", \"opened_on\": \"2026-12-13\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "app name fails to load iOS Expected MIME-Type got (null)",
+    "repository": "facebook/react-native"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "project name causes metro bundle fail \"objstor\"",
+    "repository": "facebook/metro"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Expected MIME-Type to be application/javascript but got (null) app name",
+    "repository": "facebook/react-native"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "react-native init app name fails to load iOS simulator MIME-Type null specific name",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"milanradics89-beep/USEIT\", \"number\": 74, \"title\": \"USEIT \\u2013 kanonikus fejleszt\\u00e9si \\u00e9s min\\u0151s\\u00e9gbiztos\\u00edt\\u00e1si checklist\", \"state\": \"open\", \"opened_on\": \"2026-11-13\"}, {\"repository\": \"kudzimusar/htp-zw\", \"number\": 154, \"title\": \"HT-MVP-PUBLIC-LAUNCH-01-G3-LR01 \\u2014 P0 production readiness and client delivery candidate (parallel with held G2)\", \"state\": \"open\", \"opened_on\": \"2026-11-08\"}, {\"repository\": \"microsoft/vscode\", \"number\": 298248, \"title\": \"`vscode.lm.registerTool` API broken in `1.109.0` release.\", \"state\": \"open\", \"opened_on\": \"2026-02-27\"}, {\"repository\": \"o11y-dev/opentelemetry-skill\", \"number\": 119, \"title\": \"Upstream skill maintenance queue\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"loftwah/app-composer\", \"number\": 11, \"title\": \"[P0] Verify the supported public release: real journeys, presentation, safety and operations\", \"state\": \"open\", \"opened_on\": \"2026-10-11\"}, {\"repository\": \"kylebrooks86/first-in-response-website\", \"number\": 19, \"title\": \"FIRE Business App release \\u2014 9/10 scoped gates; 90/95 accepted; Gate 10 open\", \"state\": \"open\", \"opened_on\": \"2026-10-22\"}, {\"repository\": \"ldavis2700/ai-revenue-agent\", \"number\": 85, \"title\": \"APEX: Autonomous Job-to-Cash Engine \\u2014 discovery \\u2192 winning \\u2192 execution \\u2192 payout\", \"state\": \"open\", \"opened_on\": \"2026-09-03\"}, {\"repository\": \"Mingla-LLC/mingla-main\", \"number\": 3859, \"title\": \"Explorer public pages and checkout match buyer w"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Expected MIME-Type application/javascript",
+    "repository": "facebook/react-native"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "React Native iOS app fails to load with specific app name; Metro bundle returns no MIME type; project name",
+    "libraries": [
+     "facebook/react-native",
+     "facebook/metro",
+     "react-native-community/cli"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"vitejs/vite\", \"report\": \"ISSUE-12931\", \"title\": \"vite build fails to resolve real file in 4.3\", \"state\": \"fixed\", \"reported_on\": \"2023-04-21\", \"closed_by\": [\"PR-12971\"], \"first_release_after_the_fix\": \"v4.3.2\", \"words_shared_with_your_description\": []}, {\"library\": \"streamlit/streamlit\", \"report\": \"ISSUE-13909\", \"title\": \"`AppTest` fails to resolve imports when using a src layout\", \"state\": \"fixed\", \"reported_on\": \"2026-02-11\", \"closed_by\": [\"PR-15775\"], \"first_release_after_the_fix\": \"1.61.0\", \"words_shared_with_your_description\": []}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-16457\", \"title\": \"`url()` in a CSS file imported by `@import` is not resolved correctly when using lightningcss\", \"state\": \"fixed\", \"reported_on\": \"2024-04-18\", \"closed_by\": [\"PR-17856\"], \"first_release_after_the_fix\": \"v5.4.1\", \"words_shared_with_your_description\": []}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-22596\", \"title\": \"Static asset imports fail to load on first page load in dev mode with `bundledDev: true`\", \"state\": \"fixed\", \"reported_on\": \"2026-06-03\", \"closed_by\": [\"PR-9815\", \"PR-22745\"], \"first_release_after_the_fix\": \"v8.1.0\", \"words_shared_with_your_description\": [\"load\"]}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-10258\", \"title\": \"`optimizeDeps.exclude` removes `default` property from exports\", \"state\": \"fixed\", \"reported_on\": \"2022-09-27\", \"closed_by\": [\"PR-10406\"], \"first_release_after_the_fix\": \"v3.2.5\", \"words_shared_with_your_description\": []}, {\""
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "react-native ios \"Expected MIME-Type to be 'application/javascript' or 'text/javascript', but got '(null)'\" app name",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "objstor react native",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Expected MIME-Type got null iOS simulator bundle",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"react/react-native\", \"number\": 44657, \"title\": \"Network Error when send file with formData(axios or fetch) on Android. Works fine on IOS.\", \"state\": \"open\", \"opened_on\": \"2024-05-23\"}, {\"repository\": \"anohi-memories/kabumori\", \"number\": 628, \"title\": \"G9-TSUNAPIC-01\\uff5c\\u4e00\\u6642\\u505c\\u6b62\\u30fbTASK\\u306a\\u3057\", \"state\": \"open\", \"opened_on\": \"2026-11-03\"}, {\"repository\": \"hodaharraz1/edmn-eg\", \"number\": 12, \"title\": \"EDMN \\u2014 Instinct Code Delivery Hub (part 2)\", \"state\": \"open\", \"opened_on\": \"2026-12-12\"}, {\"repository\": \"milanradics89-beep/USEIT\", \"number\": 74, \"title\": \"USEIT \\u2013 kanonikus fejleszt\\u00e9si \\u00e9s min\\u0151s\\u00e9gbiztos\\u00edt\\u00e1si checklist\", \"state\": \"open\", \"opened_on\": \"2026-11-13\"}, {\"repository\": \"Priysharan19/Final-Pri-learning\", \"number\": 686, \"title\": \"[CTO Coordination] 30-Step V2 Six-Phase Ownership & Release Ledger (non-authorizing)\", \"state\": \"open\", \"opened_on\": \"2026-10-26\"}, {\"repository\": \"cabalmail/cabal-infra\", \"number\": 742, \"title\": \"Daily fixer log\", \"state\": \"open\", \"opened_on\": \"2026-07-22\"}, {\"repository\": \"yash-rai-93/udyam-digital\", \"number\": 11, \"title\": \"Udyam Digital build coordination\", \"state\": \"open\", \"opened_on\": \"2026-11-05\"}, {\"repository\": \"react/metro\", \"number\": 686, \"title\": \"Help debugging: Expected MIME-Type to be 'application/javascript'... but got '(null)'\", \"state\": \"closed\", \"opened_on\": \"2021-07-12\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "app name causes Metro bundle failure iOS only certain names",
+    "repository": null
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no report that matches this failure. The error is a generic React Native/Metro message that appears when the bundle can't be fetched or built. That doesn't explain why only the app name \"objstor\" fails. The closest hit was react/metro #686, a general help request about the same error. I didn't read it and it doesn't mention the app-name trigger, so I'm not naming it. I used all 12 tool calls. Several repository-scoped searches returned 422 errors, so I couldn't search the React Native repository directly."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

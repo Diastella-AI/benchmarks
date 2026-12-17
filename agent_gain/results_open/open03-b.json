@@ -1,0 +1,104 @@
+{
+ "case": "open03",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "pytest-dev/pytest",
+ "answer_issue": 15435,
+ "confidence": "low",
+ "note": "I'm guessing here. The warning comes from pytest's tmp-dir cleanup (`rm_rf` of an old `garbage-*` dir, Errno 39). Jenkins jobs probably share `/tmp/pytest-of-jenkins`, so concurrent sessions racing on cleanup is the most likely cause. That matches pytest issue 15435. I couldn't find the inmanta-core issue to check this. The other candidate is issue 7821, where unreadable (chmod 0) directories in tmpdirs can't be removed, but nothing in the report points to that.",
+ "tool_calls": 9,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 14,
+  "output": 2162,
+  "cache_read": 28483,
+  "cache_write": 8969
+ },
+ "cost_usd": 0.0469,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "PytestWarning: (rm_rf) error removing pytest-of-user/garbage-... OSError Errno 39 Directory not empty",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-7821\", \"title\": \"Limited permission directories in tmpdirs don't get removed & show warnings\", \"state\": \"open\", \"reported_on\": \"2020-09-30\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-5524\", \"title\": \"Race condition error while creating basetemp concurrently\", \"state\": \"fixed\", \"reported_on\": \"2019-06-29\", \"closed_by\": [\"PR-5588\"], \"first_release_after_the_fix\": \"4.6.5\", \"words_shared_with_your_description\": []}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-5974\", \"title\": \"rm_rf fails for a set of tests\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2019-10-16\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"rm_rf\"]}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-6754\", \"title\": \"files created in tmpdir can not always be deleted on windows (paths over 260 characters)\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2020-02-17\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-10506\", \"title\": \"`pytest` uses filesystem root (`C:\\\\`) as root dir on Windows\", \"state\": \"fixed\", \"reported_on\": \"2022-11-17\", \"closed_by\": [\"PR-10526\"], \"first_release_after_the_fix\": \"7.2.1\", \"words_shared_with_your_description\": []}, {\"library\": \"pytest-dev/pytest"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "rm_rf error removing garbage Directory not empty",
+    "repository": "pytest-dev/pytest"
+   },
+   "result": "[{\"repository\": \"pytest-dev/pytest\", \"number\": 7821, \"title\": \"Limited permission directories in tmpdirs don't get removed & show warnings\", \"state\": \"open\", \"opened_on\": \"2020-09-30\"}, {\"repository\": \"pytest-dev/pytest\", \"number\": 15435, \"title\": \"Concurrent sessions sharing a temp root: removing an old `garbage-*` directory warns \\\"Directory not empty\\\"\", \"state\": \"closed\", \"opened_on\": \"2026-11-22\"}, {\"repository\": \"pytest-dev/pytest\", \"number\": 15169, \"title\": \"mode 0o000 directory causes following test suites with -W error to fail\", \"state\": \"closed\", \"opened_on\": \"2026-10-12\"}, {\"repository\": \"pytest-dev/pytest\", \"number\": 13480, \"title\": \"pytest's test suite fails if run with `-Wdefault`\", \"state\": \"closed\", \"opened_on\": \"2025-06-03\"}, {\"repository\": \"pytest-dev/pytest\", \"number\": 9016, \"title\": \"6.2.4: pytest selftest is failing when `pytest-randomly` is instaled\", \"state\": \"closed\", \"opened_on\": \"2021-08-18\"}, {\"repository\": \"pytest-dev/pytest\", \"number\": 6754, \"title\": \"files created in tmpdir can not always be deleted on windows (paths over 260 characters)\", \"state\": \"closed\", \"opened_on\": \"2020-02-17\"}, {\"repository\": \"pytest-dev/pytest\", \"number\": 5974, \"title\": \"rm_rf fails for a set of tests\", \"state\": \"closed\", \"opened_on\": \"2019-10-16\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "pytest-dev/pytest",
+    "number": 15435
+   },
+   "result": "{\"title\": \"Concurrent sessions sharing a temp root: removing an old `garbage-*` directory warns \\\"Directory not empty\\\"\", \"state\": \"closed\", \"opened_on\": \"2026-11-22\", \"closed_on\": \"2026-11-27\", \"labels\": [], \"text\": \"- [x] a detailed description of the bug or problem you are having\\n- [x] output of `pip list` from the virtual environment you are using\\n- [x] pytest and operating system versions\\n- [x] minimal example if possible\\n\\nWhen two pytest sessions finish at about the same time and share a temporary directory root (`<temp>/pytest-of-<user>`), one session's cleanup of old numbered directories can warn:\\n\\n```\\nPytestWarning: (rm_rf) error removing /.../pytest-of-<user>/garbage-<uuid>\\n<class 'OSError'>: [Errno 66] Directory not empty: '/.../pytest-of-<user>/garbage-<uuid>'\\n```\\n\\nWith `-W error` or `filterwarnings = error`, every test passes and the session then exits 1 before printing its summary. Running the reproduction below with `-W error` added, 6 of 480 sessions did that, each with a traceback ending in `pytest.PytestWarning: (rm_rf) error removing ...` and `[Errno 66] Directory not empty`. The failure can also look different: forcing the same interleaving at session finish from a `conftest.py` gives a run whose only output is a `PytestUnraisableExceptionWarning` traceback for `ResourceWarning: unclosed scandir iterator` in `find_prefixed`, raised at unconfigure (as in #15169), which hides the cause.\\n\\nReproduced with pytest 9.2.0 on CPython 3.12.13, 3.13.13 "
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "pytest-dev/pytest",
+    "number": 7821
+   },
+   "result": "{\"title\": \"Limited permission directories in tmpdirs don't get removed & show warnings\", \"state\": \"open\", \"opened_on\": \"2020-09-30\", \"closed_on\": null, \"labels\": [\"type: bug\", \"plugin: tmpdir\"], \"text\": \"Context: I wanted to write a test to check behavior when permissions were not available, so turned to `tmpdir` with `mkdir` and `chmod`, assuming the temporary folder would be removed properly. However, admittedly at least in a rather extreme case of `chmod(0)`, this leads to various warnings ending in:\\r\\n```\\r\\n...python3.7/site-packages/_pytest/pathlib.py:73: PytestWarning: (rm_rf) error removing /tmp/pytest-of-neil/garbage-07a6704d-839b-4882-8e94-9ae396c07a40/test_10\\r\\n<class 'OSError'>: [Errno 39] Directory not empty: 'test_10'\\r\\n```\\r\\nI have tested this with pytest 6.1.0, though also 5.3.5.\\r\\n\\r\\nThe simplified test case, with error reproducible in a fresh venv with pytest 6.1.0 comes from something as simple as:\\r\\n```python3\\r\\ndef test_1(tmpdir):\\r\\n    tmpdir.mkdir(\\\"X\\\").chmod(0)\\r\\n```\\r\\nInstalled packages in the venv are:\\r\\n```\\r\\nPackage            Version\\r\\n------------------ -------\\r\\nattrs              20.2.0 \\r\\nimportlib-metadata 2.0.0  \\r\\niniconfig          1.0.1  \\r\\npackaging          20.4   \\r\\npip                18.1   \\r\\npkg-resources      0.0.0  \\r\\npluggy             0.13.1 \\r\\npy                 1.9.0  \\r\\npyparsing          2.4.7  \\r\\npytest             6.1.0  \\r\\nsetuptools         40.8.0 \\r\\nsix                1.15.0 \\r\\ntoml          "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "PytestWarning Directory not empty function0",
+    "repository": "inmanta/inmanta-core"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "rm_rf Directory not empty warning tmp_path cleanup garbage",
+    "repository": "pytest-dev/pytest"
+   },
+   "result": "[{\"repository\": \"pytest-dev/pytest\", \"number\": 15435, \"title\": \"Concurrent sessions sharing a temp root: removing an old `garbage-*` directory warns \\\"Directory not empty\\\"\", \"state\": \"closed\", \"opened_on\": \"2026-11-22\"}, {\"repository\": \"pytest-dev/pytest\", \"number\": 15169, \"title\": \"mode 0o000 directory causes following test suites with -W error to fail\", \"state\": \"closed\", \"opened_on\": \"2026-10-12\"}, {\"repository\": \"pytest-dev/pytest\", \"number\": 6754, \"title\": \"files created in tmpdir can not always be deleted on windows (paths over 260 characters)\", \"state\": \"closed\", \"opened_on\": \"2020-02-17\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "PytestWarning (rm_rf) error removing garbage function0",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "pytest warning rm_rf tmp directory not empty test suite",
+    "repository": "inmanta/inmanta-core"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "garbage directory not empty rm_rf",
+    "repository": "pytest-dev/pytest-xdist"
+   },
+   "result": "[{\"repository\": \"pytest-dev/pytest-xdist\", \"number\": 1068, \"title\": \"3.5.0: pytest fails in `testing/acceptance_test.py::TestLoadScope::test_workqueue_ordered_by_size` unit\", \"state\": \"closed\", \"opened_on\": \"2024-04-16\"}]"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "pytest-dev/pytest",
+    "issue": 15435,
+    "confidence": "low",
+    "note": "I'm guessing here. The warning comes from pytest's tmp-dir cleanup (`rm_rf` of an old `garbage-*` dir, Errno 39). Jenkins jobs probably share `/tmp/pytest-of-jenkins`, so concurrent sessions racing on cleanup is the most likely cause. That matches pytest issue 15435. I couldn't find the inmanta-core issue to check this. The other candidate is issue 7821, where unreadable (chmod 0) directories in tmpdirs can't be removed, but nothing in the report points to that."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

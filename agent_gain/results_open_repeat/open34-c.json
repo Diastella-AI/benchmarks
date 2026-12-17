@@ -1,0 +1,107 @@
+{
+ "case": "open34",
+ "arm": "c",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "The report is too vague to match to a bug. It gives no error text and doesn't say which framework or library is involved. The lookups returned nothing that fit. The closest hit was fastapi/fastapi #829 (OpenAPI routes ignore root_path), but I never read it. I have no evidence that this app uses FastAPI or a root path. Several lookups also failed with HTTP errors, so the search was thin.",
+ "tool_calls": 9,
+ "asked_diastella": 5,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 18,
+  "output": 1470,
+  "cache_read": 25741,
+  "cache_write": 6240
+ },
+ "cost_usd": 0.0329,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "FastAPI deployed on AWS Lambda API Gateway, unable to access /docs page, error; /openapi.json missing stage prefix",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-428\", \"title\": \"OpenAPI: response keys are limited to be status codes\", \"state\": \"fixed\", \"reported_on\": \"2019-08-12\", \"closed_by\": [\"PR-435\"], \"first_release_after_the_fix\": \"0.37.0\", \"words_shared_with_your_description\": [\"openapi\"]}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-14271\", \"title\": \"\\ud83d\\udc1b 0.120.3 breaks `SecurityBase` based dependencies in OpenAPI\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-10-31\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"openapi\"]}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-829\", \"title\": \"OpenAPI routes do not acknowledge root_path\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2020-01-06\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"openapi\"]}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-5857\", \"title\": \"In fastapi==0.89.0 add_api_route fails with FileResponse\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2023-01-08\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-14454\", \"title\": \"OAuth2 security schemes duplicated in OpenAPI, with and without scopes, when used at the router level\", \"state\": \"fixed\", \"reported_on\": \"2025-12-04\", \"closed_by\": [\"PR-14455\", \"PR-14459\"], \"first_release_after_the_fix\": \"0.123.8\", \"words_shared"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "unable to access /docs Lambda START RequestId error",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"serverless/serverless\", \"number\": 3896, \"title\": \"API gateway: Ensure CORS headers for non 200 status codes\", \"state\": \"open\", \"opened_on\": \"2017-07-05\"}, {\"repository\": \"aws/aws-sam-cli\", \"number\": 2360, \"title\": \"SELinux prevents volume mount on Fedora\", \"state\": \"open\", \"opened_on\": \"2020-11-07\"}, {\"repository\": \"VigneshSRM/Sales_Automation\", \"number\": 1, \"title\": \"CI build report (automated)\", \"state\": \"open\", \"opened_on\": \"2026-11-01\"}, {\"repository\": \"simonw/datasette\", \"number\": 850, \"title\": \"Proof of concept for Datasette on AWS Lambda with EFS\", \"state\": \"open\", \"opened_on\": \"2020-06-16\"}, {\"repository\": \"rollthecloudinc/hedge\", \"number\": 245, \"title\": \"Shapeshift api docs\", \"state\": \"open\", \"opened_on\": \"2025-07-13\"}, {\"repository\": \"jobdeputy/jobdeputy\", \"number\": 183, \"title\": \"Session sync: A \\u2194 B coordination log\", \"state\": \"open\", \"opened_on\": \"2026-11-29\"}, {\"repository\": \"aws/aws-sam-cli\", \"number\": 6569, \"title\": \"Bug: sam local invoke \\\"Cannot find module 'index'\\\" (happens when running from docker container only)\", \"state\": \"open\", \"opened_on\": \"2024-01-17\"}, {\"repository\": \"serverless/serverless\", \"number\": 6771, \"title\": \"Setting existing:true on S3 bucket causes deployment to fail\", \"state\": \"open\", \"opened_on\": \"2019-09-30\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "/docs page returns internal server error on AWS Lambda with Mangum / lambda web adapter, swagger UI docs not accessible after deploy",
+    "libraries": null
+   },
+   "result": "The lookup could not be asked: HTTPError"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "/docs internal server error lambda fastapi swagger",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"abhimishra91/insight\", \"number\": 6, \"title\": \"Internal server error invoking NER predict end point\", \"state\": \"open\", \"opened_on\": \"2020-08-26\"}, {\"repository\": \"vrjbvishnu/wanted\", \"number\": 1, \"title\": \"project development \", \"state\": \"open\", \"opened_on\": \"2020-03-01\"}, {\"repository\": \"mambuilder/terraform-rest-api-dynamodb\", \"number\": 34, \"title\": \"[SPEC] User Profile Management REST API\", \"state\": \"open\", \"opened_on\": \"2026-08-10\"}, {\"repository\": \"mambuilder/terraform-rest-api-dynamodb\", \"number\": 33, \"title\": \"[SPEC] User Profile Management REST API\", \"state\": \"open\", \"opened_on\": \"2026-08-10\"}, {\"repository\": \"mambuilder/terraform-rest-api-dynamodb\", \"number\": 32, \"title\": \"[SPEC] User Profile Management REST API\", \"state\": \"open\", \"opened_on\": \"2026-08-10\"}, {\"repository\": \"mambuilder/terraform-rest-api-dynamodb\", \"number\": 31, \"title\": \"[SPEC] User Profile Management REST API\", \"state\": \"open\", \"opened_on\": \"2026-08-10\"}, {\"repository\": \"Teketkom/metascan-xbow-ai-pentester\", \"number\": 1, \"title\": \"\\ud83d\\uddfa\\ufe0f Project Roadmap & Development Plan: XBOW-Metascan AI Pentesting Platform\", \"state\": \"open\", \"opened_on\": \"2025-11-28\"}, {\"repository\": \"WangShuXian6/blog\", \"number\": 260, \"title\": \"FastAPI\\u53ca\\u540e\\u7aef\\u5f00\\u53d1\\u7684\\u7ec8\\u6781\\u6307\\u5357\", \"state\": \"open\", \"opened_on\": \"2025-10-28\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "/docs page error when deployed on AWS Lambda behind API Gateway; Swagger UI docs fails to load",
+    "libraries": null
+   },
+   "result": "The lookup could not be asked: HTTPError"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "FastAPI /docs not working on AWS Lambda",
+    "libraries": [
+     "fastapi/fastapi",
+     "jordaneremieff/mangum"
+    ]
+   },
+   "result": "The lookup could not be asked: HTTPError"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "docs page Internal Server Error lambda",
+    "repository": "jordaneremieff/mangum"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "/docs lambda 500 error",
+    "repository": "fastapi/fastapi"
+   },
+   "result": "[{\"repository\": \"fastapi/fastapi\", \"number\": 500, \"title\": \"How to add default values for forms in security schemes?\", \"state\": \"closed\", \"opened_on\": \"2019-09-03\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 284, \"title\": \"OpenAPI fails when forcing query params to be body and multiple params in each\", \"state\": \"closed\", \"opened_on\": \"2019-06-03\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 582, \"title\": \"Elegant way to exclude middleware in unit tests?\", \"state\": \"closed\", \"opened_on\": \"2019-10-01\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 1663, \"title\": \"CORSMiddleware not work\", \"state\": \"closed\", \"opened_on\": \"2020-07-01\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 1891, \"title\": \"Issue: Fatal Python error: Cannot recover from stack overflow.\", \"state\": \"closed\", \"opened_on\": \"2020-08-13\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 3198, \"title\": \"`default_factory` of pydantic's `Field` not used when included in `response_model`\", \"state\": \"closed\", \"opened_on\": \"2021-05-09\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 2062, \"title\": \"Choosing the Right ASGI Server for Deploying FastAPI\", \"state\": \"closed\", \"opened_on\": \"2020-09-16\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 68, \"title\": \"Use third party class as property in pydantic schema\", \"state\": \"closed\", \"opened_on\": \"2019-03-05\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "unable to access /docs after deploying app, error on docs page, logs show nothing relevant, START RequestId",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"grafana/k6\", \"report\": \"ISSUE-5323\", \"title\": \"K6 OSS Documentation site is down/Broken\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-10-18\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-6165\", \"title\": \"\\\"use of undeclared crate or module `mio`\\\" when building docs of dependent on nightly with `--cfg docsrs`\", \"state\": \"fixed\", \"reported_on\": \"2023-11-23\", \"closed_by\": [\"PR-6166\"], \"first_release_after_the_fix\": \"tokio-1.35.0\", \"words_shared_with_your_description\": [\"docs\"]}, {\"library\": \"traefik/traefik\", \"report\": \"ISSUE-9230\", \"title\": \"errors middleware trigged on 404, forwards request and offers download instead\", \"state\": \"fixed\", \"reported_on\": \"2022-08-04\", \"closed_by\": [\"PR-9620\"], \"first_release_after_the_fix\": \"v2.9.7\", \"words_shared_with_your_description\": []}, {\"library\": \"gradio-app/gradio\", \"report\": \"ISSUE-11859\", \"title\": \"Documentation page always timeout after few seconds\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-09-11\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"page\"]}, {\"library\": \"traefik/traefik\", \"report\": \"ISSUE-7020\", \"title\": \"Intermittent 404 on v2.2.2\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2020-07-09\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"traefi"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "The report is too vague to match to a bug. It gives no error text and doesn't say which framework or library is involved. The lookups returned nothing that fit. The closest hit was fastapi/fastapi #829 (OpenAPI routes ignore root_path), but I never read it. I have no evidence that this app uses FastAPI or a root path. Several lookups also failed with HTTP errors, so the search was thin."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

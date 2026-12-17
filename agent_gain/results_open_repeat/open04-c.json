@@ -1,0 +1,141 @@
+{
+ "case": "open04",
+ "arm": "c",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no report that explains this failure. The closest match was react/metro#686, which has the same MIME-Type error. That report points to an old macOS version on physical devices, and the failure here happens only for an app named \"objstor\" on the simulator. That doesn't fit, so I'm not naming it.",
+ "tool_calls": 12,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 1835,
+  "cache_read": 38964,
+  "cache_write": 9756
+ },
+ "cost_usd": 0.0467,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "React Native iOS app fails to load: Expected MIME-Type to be 'application/javascript' or 'text/javascript', but got '(null)'. Only app named \"objstor\" fails, other names work",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-10438\", \"title\": \"Svelte 5: Doesn't work on iOS 15.0\", \"state\": \"fixed\", \"reported_on\": \"2024-02-09\", \"closed_by\": [\"PR-10619\", \"PR-12314\"], \"first_release_after_the_fix\": \"svelte@4.2.13\", \"words_shared_with_your_description\": [\"ios\", \"work\"]}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-12002\", \"title\": \"Vite Web Worker plugin fails in resctricted environments (iframe)\", \"state\": \"fixed\", \"reported_on\": \"2023-02-09\", \"closed_by\": [\"PR-12014\"], \"first_release_after_the_fix\": \"v4.2.1\", \"words_shared_with_your_description\": []}, {\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-12737\", \"title\": \"Svelte 5: Dynamically rendered string renders incorrectly on iOS WebKit if it contains a link\", \"state\": \"fixed\", \"reported_on\": \"2024-08-05\", \"closed_by\": [\"PR-12755\"], \"first_release_after_the_fix\": \"svelte@4.2.19\", \"words_shared_with_your_description\": [\"ios\"]}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-22749\", \"title\": \"experimental.bundledDev crashes on date-fns locale imports\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-06-23\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-22596\", \"title\": \"Static asset imports fail to load on first page load in dev mode with `bundledDev: true`\", \"state\": \"fixed\", \"reported_on\": \"2026-06-03\", \"closed_by\": [\"PR-9815\", \"PR-22745\"], \"first_release_after_the_fix\": \"v8.1.0\", \"words"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Expected MIME-Type to be 'application/javascript' or 'text/javascript', but got '(null)'",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"humanitylabs-org/wizard-ux\", \"number\": 3044, \"title\": \"Looks: whole-window looks in a sandboxed frame (Look API v1) and a Settings \\u203a Look picker\", \"state\": \"open\", \"opened_on\": \"2026-12-16\"}, {\"repository\": \"oddbird/css-anchor-positioning\", \"number\": 303, \"title\": \"[BUG] Polyfill doesn't handle Vite loading CSS files as JS\", \"state\": \"open\", \"opened_on\": \"2025-03-29\"}, {\"repository\": \"quarto-dev/quarto-cli\", \"number\": 7967, \"title\": \"A single bokeh plot is wrongly identified as several subfigures\", \"state\": \"open\", \"opened_on\": \"2023-12-19\"}, {\"repository\": \"modxbot/migrate\", \"number\": 7345, \"title\": \"Database row ID assumption\", \"state\": \"open\", \"opened_on\": \"2012-03-12\"}, {\"repository\": \"WICG/webcomponents\", \"number\": 807, \"title\": \"Make JavaScript Files a Valid Entry Point to a Web Page\", \"state\": \"open\", \"opened_on\": \"2019-04-24\"}, {\"repository\": \"moby/moby\", \"number\": 52945, \"title\": \"The IP address is not exposed through the Docker Bridge network.\", \"state\": \"open\", \"opened_on\": \"2026-06-24\"}, {\"repository\": \"react/metro\", \"number\": 686, \"title\": \"Help debugging: Expected MIME-Type to be 'application/javascript'... but got '(null)'\", \"state\": \"closed\", \"opened_on\": \"2021-07-12\"}, {\"repository\": \"nwjs/nw.js\", \"number\": 6303, \"title\": \"Cannot compile es6 module source\", \"state\": \"open\", \"opened_on\": \"2017-11-23\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "app name objstor fails to load",
+    "repository": "facebook/react-native"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "objstor",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"privateerproj/privateer-sdk\", \"number\": 431, \"title\": \"feat(pluginkit): add plugintest to run a plugin's steps against its catalog in go test\", \"state\": \"open\", \"opened_on\": \"2026-12-09\"}, {\"repository\": \"bcgov/upptime\", \"number\": 122, \"title\": \"CronJob objstor-pvc-data-sync is stuck\", \"state\": \"open\", \"opened_on\": \"2023-02-27\"}, {\"repository\": \"mattermost/mattermost-helm\", \"number\": 362, \"title\": \"No filestore found in values.yaml, can it be added?\", \"state\": \"open\", \"opened_on\": \"2022-08-10\"}, {\"repository\": \"privateerproj/privateer-sdk\", \"number\": 505, \"title\": \"bug(pluginkit): published evaluates entries use the raw catalog id, not the grc.store slug\", \"state\": \"closed\", \"opened_on\": \"2026-12-14\"}, {\"repository\": \"finos/calm-schema\", \"number\": 26, \"title\": \"Schema: attach external Gemara governance catalogs to nodes and documents (`governance` property)\", \"state\": \"open\", \"opened_on\": \"2026-07-02\"}, {\"repository\": \"fog/fog-softlayer\", \"number\": 5, \"title\": \"Fail for authenticating to the Object Storage.\", \"state\": \"open\", \"opened_on\": \"2017-09-20\"}, {\"repository\": \"JaneliaSciComp/mia-snippets\", \"number\": 414, \"title\": \"New snippet for jpeg/zip: zenodo-16693636-hupatho2-brain-tumor-histology\", \"state\": \"open\", \"opened_on\": \"2026-12-13\"}, {\"repository\": \"JaneliaSciComp/mia-snippets\", \"number\": 442, \"title\": \"New snippet for ome-zarr/http: s-biad1939-ebb-human-brain-hipct\", \"state\": \"open\", \"opened_on\": \"2026-12-14\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "react/metro",
+    "number": 686
+   },
+   "result": "{\"title\": \"Help debugging: Expected MIME-Type to be 'application/javascript'... but got '(null)'\", \"state\": \"closed\", \"opened_on\": \"2021-07-12\", \"closed_on\": \"2026-09-22\", \"labels\": [], \"text\": \"<!-- *Before creating an issue please make sure you are using the latest version of Metro, try re-installing your node_modules folder and run Metro once with `--reset-cache` to see if that fixes the problem you are experiencing.* -->\\r\\n\\r\\n**Do you want to request a *feature* or report a *bug*?**\\r\\n\\r\\nReport a bug and request help debugging.\\r\\n\\r\\n**What is the current behavior?**\\r\\n\\r\\nWhen running a React Native 0.64 app with Hermes on a physical iOS device, I eventually hit an error while trying to load the app JS, which says `Expected MIME-Type to be 'application/javascript' or 'text/javascript', but got '(null)'`.\\r\\n\\r\\nClearing out node_modules and running with `--reset-cache` does fix the issue (edit: just `--reset-cache` is sufficient, no need to delete node_modules), but it doesn't take long to occur again. It's inconsistent, but I've even seen it fail on the first refresh after a reset-cache launch.\\r\\n\\r\\nI haven't seen this on an Android device, or on an iOS simulator. Android continues to be able to load JS from metro after this happens.\\r\\n\\r\\n**If the current behavior is a bug, please provide the steps to reproduce and a minimal repository on GitHub that we can `yarn install` and `yarn test`.**\\r\\n\\r\\nI unfortunately have no idea how to reproduce this. If anyone c"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "React Native new app with specific name fails to load bundle on iOS simulator, \"Expected MIME-Type to be 'application/javascript'\" got (null); other app names work",
+    "libraries": [
+     "facebook/react-native",
+     "react/metro",
+     "react-native-community/cli",
+     "expo/expo"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"streamlit/streamlit\", \"report\": \"ISSUE-13909\", \"title\": \"`AppTest` fails to resolve imports when using a src layout\", \"state\": \"fixed\", \"reported_on\": \"2026-02-11\", \"closed_by\": [\"PR-15775\"], \"first_release_after_the_fix\": \"1.61.0\", \"words_shared_with_your_description\": []}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-13747\", \"title\": \"ESLint was configured to run on `<tsconfigRootDir>/.eslintrc.cjs` using `parserOptions.project`\", \"state\": \"fixed\", \"reported_on\": \"2023-07-07\", \"closed_by\": [\"PR-13749\"], \"first_release_after_the_fix\": \"v4.4.5\", \"words_shared_with_your_description\": []}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-22227\", \"title\": \"Vite 8 dev pre-bundler doesn't unwrap exports.default for CJS packages\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-04-13\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-22749\", \"title\": \"experimental.bundledDev crashes on date-fns locale imports\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-06-23\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-22596\", \"title\": \"Static asset imports fail to load on first page load in dev mode with `bundledDev: true`\", \"state\": \"fixed\", \"reported_on\": \"2026-06-03\", \"closed_by\": [\"PR-9815\", \"PR-22745\"], \"first_release_after_the_fix\": \"v8.1.0\", \"words_shar"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "app name causes bundle fails to load iOS MIME-Type (null) specific project name",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"modelcontextprotocol/ext-apps\", \"number\": 671, \"title\": \"Bug Report: MCP Apps UI Resource Not Rendering in Claude Desktop / claude.ai\", \"state\": \"open\", \"opened_on\": \"2026-05-27\"}, {\"repository\": \"patasherry/Protein_Purification_Bench\", \"number\": 222, \"title\": \"Direction board\", \"state\": \"open\", \"opened_on\": \"2026-10-24\"}, {\"repository\": \"Sh-TB/MiniAndroid-Compatibility-Runtime\", \"number\": 364, \"title\": \"MASTER EXECUTION REQUEST \\u2014 Upstream Reuse + Complete Compatibility Campaign\", \"state\": \"open\", \"opened_on\": \"2026-10-02\"}, {\"repository\": \"Sh-TB/MiniAndroid-Compatibility-Runtime\", \"number\": 770, \"title\": \"SESSION 15 \\u2014 Build Architecture Evolution, Knowledge Preservation & Remaining Regression Work\", \"state\": \"open\", \"opened_on\": \"2026-12-09\"}, {\"repository\": \"gahonsh-blip/gahonsh-blip.github.io\", \"number\": 136, \"title\": \"fix(storage): reconcile browser and Worker file-type policies\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"rayytor/desktop_gifs\", \"number\": 93, \"title\": \"YouTube is blocking GIF comments from desktop (since 14 October 2026). Help wanted.\", \"state\": \"open\", \"opened_on\": \"2026-10-14\"}, {\"repository\": \"izipawsltd-Tony/idogs-app\", \"number\": 103, \"title\": \"iDOGS GROWTH V1 \\u2014 72H LANDING PAGE & CONVERSION\", \"state\": \"open\", \"opened_on\": \"2026-11-20\"}, {\"repository\": \"kudzimusar/htp-zw\", \"number\": 154, \"title\": \"HT-MVP-PUBLIC-LAUNCH-01-G3-LR01 \\u2014 P0 production readiness and client delivery candidate (parallel wit"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "MIME-Type (null) app name",
+    "repository": "facebook/react-native"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Expected MIME-Type to be application/javascript but got (null) project name",
+    "repository": "react-native-community/cli"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Expected MIME-Type application/javascript got (null)",
+    "repository": "facebook/react-native"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Expected MIME-Type application/javascript got (null)",
+    "repository": "expo/expo"
+   },
+   "result": "[{\"repository\": \"expo/expo\", \"number\": 585, \"title\": \"Expected JavaScript, but got content type 'application/javascript; chartset=UTF-8'. Check that your internet connection is working.\", \"state\": \"closed\", \"opened_on\": \"2017-09-02\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "MIME-Type null iOS simulator bundle fails",
+    "repository": "react/metro"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "MIME-Type null iOS bundle app name",
+    "repository": "react-native-community/cli"
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no report that explains this failure. The closest match was react/metro#686, which has the same MIME-Type error. That report points to an old macOS version on physical devices, and the failure here happens only for an app named \"objstor\" on the simulator. That doesn't fit, so I'm not naming it."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

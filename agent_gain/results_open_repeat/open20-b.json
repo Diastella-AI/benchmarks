@@ -1,0 +1,40 @@
+{
+ "case": "open20",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "medium",
+ "note": "The cause is in svelthree's own code. Components that the GLTF loader creates by hand are never destroyed, so they keep reading store state after the scene is gone. The known-bugs lookup returned no upstream report that matches.",
+ "tool_calls": 1,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 6,
+  "output": 434,
+  "cache_read": 1506,
+  "cache_write": 2582
+ },
+ "cost_usd": 0.011,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Svelte component created manually (new Component) not destroyed on page switch in SvelteKit; store subscription $svelthreeStores.scenes[...] undefined error when navigating",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-13605\", \"title\": \"From `svelte@5.0.0-next.265` an error with `svelte-flatpickr`. Works with `264`.\", \"state\": \"fixed\", \"reported_on\": \"2024-10-14\", \"closed_by\": [\"PR-13611\"], \"first_release_after_the_fix\": \"svelte@5.0.0\", \"words_shared_with_your_description\": []}, {\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-13148\", \"title\": \"Svelte 5: legacy mode wrong `export_let_unused` for `svelte:component`\", \"state\": \"fixed\", \"reported_on\": \"2024-09-06\", \"closed_by\": [\"PR-13151\"], \"first_release_after_the_fix\": \"svelte@5.0.0\", \"words_shared_with_your_description\": [\"component\"]}, {\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-14025\", \"title\": \"Svelte 5: Props consumed from onDestroy are revalidated if not consumed in the template\", \"state\": \"fixed\", \"reported_on\": \"2024-10-29\", \"closed_by\": [\"PR-14043\"], \"first_release_after_the_fix\": \"svelte@5.1.6\", \"words_shared_with_your_description\": []}, {\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-11984\", \"title\": \"Svelte 5: cannot bind to a `<svelte:component/>` element\", \"state\": \"fixed\", \"reported_on\": \"2024-06-10\", \"closed_by\": [\"PR-11985\"], \"first_release_after_the_fix\": \"svelte@4.2.19\", \"words_shared_with_your_description\": [\"component\"]}, {\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-14233\", \"title\": \"Svelte 5.1.13: Reassigning store leads to `undefined`\", \"state\": \"fixed\", \"reported_on\": \"2024-11-09\", \"closed_by\": [\"PR-14236\"], \"first_release_after_the_fix\": \"svelte@5.1."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "medium",
+    "note": "The cause is in svelthree's own code. Components that the GLTF loader creates by hand are never destroyed, so they keep reading store state after the scene is gone. The known-bugs lookup returned no upstream report that matches."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

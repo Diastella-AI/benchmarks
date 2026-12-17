@@ -1,0 +1,143 @@
+{
+ "case": "open47",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "celery/celery",
+ "answer_issue": 10205,
+ "confidence": "low",
+ "note": "Best guess, not confirmed. Celery issue 10205 describes a worker that stops consuming Redis tasks after a broker connection reset and needs a restart. It reports Celery 5.5.0, which fits an Airflow deployment in May 2025. Its root cause was in kombu's `maybe_restore_messages` timer callback, and it was fixed in PR-10218 (first release v5.6.3). Older issues (8030, 8091, 8384, 9054) describe the same symptom, but the kombu fix for them shipped in 5.4.0 in 2024, so they probably do not explain a May 2025 failure. I could not find the original Airflow report or confirm which Celery or kombu version it used.",
+ "tool_calls": 12,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 20,
+  "output": 2380,
+  "cache_read": 60085,
+  "cache_write": 13925
+ },
+ "cost_usd": 0.0647,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "celery workers stop consuming tasks after redis connection errors/reconnect; worker idle until restart",
+    "libraries": [
+     "celery/celery",
+     "celery/kombu"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"celery/celery\", \"report\": \"ISSUE-10302\", \"title\": \"Celery worker stops consuming Redis tasks after broker connection reset (Connection reset by peer) and does not recover automatically - Reopen #10205\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-05-06\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"consuming\", \"tasks\", \"redis\", \"connection\", \"worker\"]}, {\"library\": \"celery/celery\", \"report\": \"ISSUE-8384\", \"title\": \"After redis reconnects, the worker can not consume \", \"state\": \"closed without a linked fix\", \"reported_on\": \"2023-07-21\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"redis\", \"worker\"]}, {\"library\": \"celery/celery\", \"report\": \"ISSUE-10205\", \"title\": \"Celery worker stops consuming Redis tasks after broker connection reset (Connection reset by peer) and does not recover automatically\", \"state\": \"fixed\", \"reported_on\": \"2026-03-16\", \"closed_by\": [\"PR-10218\"], \"first_release_after_the_fix\": \"v5.6.3\", \"words_shared_with_your_description\": [\"consuming\", \"tasks\", \"redis\", \"connection\", \"worker\"]}, {\"library\": \"celery/celery\", \"report\": \"ISSUE-8030\", \"title\": \"Worker stops consuming tasks after redis reconnection on celery 5.2.3\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2023-01-27\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"consuming\", \"tasks\", \"redis\", \"worker\"]}, {"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "worker stops consuming tasks after redis connection loss reconnect",
+    "repository": "celery/celery"
+   },
+   "result": "[{\"repository\": \"celery/celery\", \"number\": 4758, \"title\": \"Celery worker state changes to offline after a while\", \"state\": \"open\", \"opened_on\": \"2018-05-22\"}, {\"repository\": \"celery/celery\", \"number\": 10502, \"title\": \"Celery 5.6.3 worker stops responding to inspect commands and stops consuming tasks after running for some time with Redis/ElastiCache broker\", \"state\": \"closed\", \"opened_on\": \"2026-08-20\"}, {\"repository\": \"celery/celery\", \"number\": 10888, \"title\": \"5.7 regression: broker reconnect clears the shared worker timer, silently dropping soft/hard time limits of running tasks\", \"state\": \"closed\", \"opened_on\": \"2026-10-18\"}, {\"repository\": \"celery/celery\", \"number\": 10325, \"title\": \"Celery constantly looses connection to redis\", \"state\": \"closed\", \"opened_on\": \"2026-05-22\"}, {\"repository\": \"celery/celery\", \"number\": 10302, \"title\": \"Celery worker stops consuming Redis tasks after broker connection reset (Connection reset by peer) and does not recover automatically - Reopen #10205\", \"state\": \"closed\", \"opened_on\": \"2026-05-06\"}, {\"repository\": \"celery/celery\", \"number\": 10205, \"title\": \"Celery worker stops consuming Redis tasks after broker connection reset (Connection reset by peer) and does not recover automatically\", \"state\": \"closed\", \"opened_on\": \"2026-03-16\"}, {\"repository\": \"celery/celery\", \"number\": 8030, \"title\": \"Worker stops consuming tasks after redis reconnection on celery 5.2.3\", \"state\": \"closed\", \"opened_on\": \"2023-01-27\"}, {\"repository\": \"celery/celery\", "
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "celery/celery",
+    "number": 8384
+   },
+   "result": "{\"title\": \"After redis reconnects, the worker can not consume \", \"state\": \"closed\", \"opened_on\": \"2023-07-21\", \"closed_on\": \"2024-07-24\", \"labels\": [\"Component: Redis Broker\", \"Issue Type: Bug Report\"], \"text\": \"\\u3010version\\u3011\\r\\ncelery                 5.3.0rc1\\r\\nredis                   4.6.0\\r\\nkombu                5.3.0b3 \\r\\n\\r\\n\\u3010bug info\\u3011\\r\\nprogramme run normally for a few days\\uff0cwhen redis reconnect, but worker stop consume.\\r\\n\\r\\n\\u3010debug detail\\u3011\\r\\n![Xnip2023-07-19_10-13-35](https://github.com/celery/celery/assets/18531174/ddbd4e96-b1fa-4c97-9187-711d3cc74e37)\\r\\n\", \"first_comments\": [\"I would request you to use the latest stable release of celery==5.3.1 atleast\", \"> I would request you to use the latest stable release of celery==5.3.1 atleast\\r\\n\\r\\nI have tried v5.3.1, but the same error.\", \"which redis-py version you are using?\", \"Seems to be the same as https://github.com/celery/celery/issues/8091\"]}"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "celery/celery",
+    "number": 8030
+   },
+   "result": "{\"title\": \"Worker stops consuming tasks after redis reconnection on celery 5.2.3\", \"state\": \"closed\", \"opened_on\": \"2023-01-27\", \"closed_on\": \"2024-07-24\", \"labels\": [\"Component: Redis Broker\", \"Issue Type: Bug Report\", \"Issue Type: Regression\", \"HeartBeat\"], \"text\": \"### Discussed in https://github.com/celery/celery/discussions/7276\\r\\n\\r\\n<div type='discussions-op-text'>\\r\\n\\r\\n<sup>Originally posted by **fcovatti** February  3, 2022</sup>\\r\\nI am experiencing an issue with celery==5.2.3 that I did not experience with celery 4.4.7 which I have recently migrated from.\\r\\n\\r\\nI am using redis (5.0.9) as the message broker. When I manually restart redis, the celery worker from time to time (after the restart of redis) stops consuming tasks indefinitely. Celery beat is able to publish tasks to the broker without any problem after the redis restarts. Once I force a restart of the worker, it will get all the past scheduled tasks by beat.\\r\\n\\r\\nOnly if I run celery 5 worker without heartbeat/gossip/mingle this does not happen and I can restart redis without the worker stopping to consume tasks after it reconnects to it.\\r\\n \\r\\nI am running the worker with the following options to \\\"make it work\\\":\\r\\n\\r\\n`celery -A proj worker -l info --without-heartbeat --without-gossip --without-mingle`\\r\\n\\r\\nWhen I try running celery with rabbitmq as the message broker and with mingle/gossip/heartbeat I cannot reproduce the bug (this only happens with redis). But for the scenario I am using "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "workers idle after redis connection errors celery executor timed out waiting in the queue",
+    "repository": "apache/airflow"
+   },
+   "result": "[{\"repository\": \"apache/airflow\", \"number\": 39717, \"title\": \"Executor reports task instance (...) finished (failed) although the task says it's queued\", \"state\": \"closed\", \"opened_on\": \"2024-05-20\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "worker stops consuming after redis connection error ForkPoolWorker",
+    "repository": "celery/celery"
+   },
+   "result": "[{\"repository\": \"celery/celery\", \"number\": 4185, \"title\": \"celery workers randomly hang on IPC (causing all jobs to queue, but no longer run)\", \"state\": \"closed\", \"opened_on\": \"2017-08-07\"}, {\"repository\": \"celery/celery\", \"number\": 8030, \"title\": \"Worker stops consuming tasks after redis reconnection on celery 5.2.3\", \"state\": \"closed\", \"opened_on\": \"2023-01-27\"}, {\"repository\": \"celery/celery\", \"number\": 8990, \"title\": \"#8796: Worker not consuming tasks after Redis broker restart, maybe not fixed in version 5.4.0\", \"state\": \"closed\", \"opened_on\": \"2024-04-29\"}, {\"repository\": \"celery/celery\", \"number\": 9054, \"title\": \"Celery worker stops consuming after Redis restart\", \"state\": \"closed\", \"opened_on\": \"2024-05-30\"}, {\"repository\": \"celery/celery\", \"number\": 8091, \"title\": \"Worker stops consuming tasks after Redis re-connection on celery 5\", \"state\": \"closed\", \"opened_on\": \"2023-02-28\"}, {\"repository\": \"celery/celery\", \"number\": 5642, \"title\": \"Catastrophic failure by worker starvation on error in result backend\", \"state\": \"closed\", \"opened_on\": \"2019-07-14\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "celery/celery",
+    "number": 8091
+   },
+   "result": "{\"title\": \"Worker stops consuming tasks after Redis re-connection on celery 5\", \"state\": \"closed\", \"opened_on\": \"2023-02-28\", \"closed_on\": \"2024-07-24\", \"labels\": [], \"text\": \"### Discussed in https://github.com/celery/celery/discussions/7276\\r\\n\\r\\n<div type='discussions-op-text'>\\r\\n\\r\\n<sup>Originally posted by **fcovatti** February  3, 2022</sup>\\r\\nI am experiencing an issue with celery==5.2.3 that I did not experience with celery 4.4.7 which I have recently migrated from.\\r\\n\\r\\nI am using redis (5.0.9) as the message broker. When I manually restart redis, the celery worker from time to time (after the restart of redis) stops consuming tasks indefinitely. Celery beat is able to publish tasks to the broker without any problem after the redis restarts. Once I force a restart of the worker, it will get all the past scheduled tasks by beat.\\r\\n\\r\\nOnly if I run celery 5 worker without heartbeat/gossip/mingle this does not happen and I can restart redis without the worker stopping to consume tasks after it reconnects to it.\\r\\n \\r\\nI am running the worker with the following options to \\\"make it work\\\":\\r\\n\\r\\n`celery -A proj worker -l info --without-heartbeat --without-gossip --without-mingle`\\r\\n\\r\\nWhen I try running celery with rabbitmq as the message broker and with mingle/gossip/heartbeat I cannot reproduce the bug (this only happens with redis). But for the scenario I am using I need to keep using redis.\\r\\n\\r\\nI have 2 questions:\\r\\n1) Is it okay to run celery without"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "airflow celery worker redis connection reconnect stops executing tasks",
+    "repository": "celery/kombu"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "celery/celery",
+    "number": 9054
+   },
+   "result": "{\"title\": \"Celery worker stops consuming after Redis restart\", \"state\": \"closed\", \"opened_on\": \"2024-05-30\", \"closed_on\": \"2024-08-25\", \"labels\": [\"Issue Type: Bug Report\"], \"text\": \"Hello Dears,\\r\\n\\r\\nI am running into an issue that Celery worker stops consuming after Redis restart. Below are the used versions in the code. I upgraded celery version to 5.4.0 but with no luck:\\r\\n\\r\\ncelery==5.2.7\\r\\nredis==4.4.0\\r\\n\\r\\nCelery worker logs:\\r\\n2024-05-30 16:15:04 [2024-05-30 13:15:04,319: ERROR/MainProcess] consumer: Cannot connect to redis://redis:6379//: Error 111 connecting to redis:6379. Connection refused..\\r\\n2024-05-30 16:15:04 Trying again in 2.00 seconds... (1/100)\\r\\n2024-05-30 16:15:04 \\r\\n2024-05-30 16:15:06 [2024-05-30 13:15:06,330: INFO/MainProcess] Connected to redis://redis:6379//\\r\\n2024-05-30 16:15:06 [2024-05-30 13:15:06,336: INFO/MainProcess] mingle: searching for neighbors\\r\\n2024-05-30 16:15:07 [2024-05-30 13:15:07,343: INFO/MainProcess] mingle: all alone\\r\\n2024-05-30 16:15:12 [2024-05-30 13:15:12,355: INFO/MainProcess] missed heartbeat from celery@0982a8702471\\r\\n2024-05-30 16:15:12 [2024-05-30 13:15:12,356: INFO/MainProcess] missed heartbeat from celery@4d1d8209e0e3\\r\\n\\r\\nI would appreciate your great support to solve this issue. Thank you.\", \"first_comments\": [\"This is a duplicate of #8091 and #8030\", \"@mmuht if possible, try using Kombu v5.2.2 until we\\u2019ll have an official fix.\", \"@Nusnus Thank you for getting back. Its working after downgrading"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "worker stops processing tasks after redis connection error prefork pool idle",
+    "repository": "celery/celery"
+   },
+   "result": "[{\"repository\": \"celery/celery\", \"number\": 4843, \"title\": \"Continuous memory leak\", \"state\": \"open\", \"opened_on\": \"2018-06-23\"}, {\"repository\": \"celery/celery\", \"number\": 8030, \"title\": \"Worker stops consuming tasks after redis reconnection on celery 5.2.3\", \"state\": \"closed\", \"opened_on\": \"2023-01-27\"}, {\"repository\": \"celery/celery\", \"number\": 2464, \"title\": \"Stuck/deadlocked workers in Celery 3.1.x with Redis broker\", \"state\": \"closed\", \"opened_on\": \"2015-01-22\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "workers idle after redis connection errors",
+    "repository": "apache/airflow"
+   },
+   "result": "[{\"repository\": \"apache/airflow\", \"number\": 64195, \"title\": \"Status of testing Providers that were prepared on March 24, 2026\", \"state\": \"closed\", \"opened_on\": \"2026-03-24\"}, {\"repository\": \"apache/airflow\", \"number\": 42136, \"title\": \"Task fails and cannot read logs. Invalid URL 'http://:8793/log/...': No host supplied\", \"state\": \"closed\", \"opened_on\": \"2024-09-10\"}, {\"repository\": \"apache/airflow\", \"number\": 39717, \"title\": \"Executor reports task instance (...) finished (failed) although the task says it's queued\", \"state\": \"closed\", \"opened_on\": \"2024-05-20\"}, {\"repository\": \"apache/airflow\", \"number\": 23361, \"title\": \"Scheduler crashes with psycopg2.errors.DeadlockDetected exception\", \"state\": \"closed\", \"opened_on\": \"2022-04-29\"}, {\"repository\": \"apache/airflow\", \"number\": 30615, \"title\": \"dags_are_paused_at_creation = False AND is_paused_upon_creation param are not working\", \"state\": \"closed\", \"opened_on\": \"2023-04-13\"}, {\"repository\": \"apache/airflow\", \"number\": 19192, \"title\": \"The scheduler does not appear to be running. Last heartbeat was received X minutes ago. \", \"state\": \"closed\", \"opened_on\": \"2021-10-24\"}, {\"repository\": \"apache/airflow\", \"number\": 24690, \"title\": \"sql_alchemy_conn environment variable raises airflow.exceptions.AirflowConfigException\", \"state\": \"closed\", \"opened_on\": \"2022-06-27\"}, {\"repository\": \"apache/airflow\", \"number\": 7935, \"title\": \"scheduler gets stuck without a trace\", \"state\": \"closed\", \"opened_on\": \"2020-03-27\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "celery/celery",
+    "number": 10205
+   },
+   "result": "{\"title\": \"Celery worker stops consuming Redis tasks after broker connection reset (Connection reset by peer) and does not recover automatically\", \"state\": \"closed\", \"opened_on\": \"2026-03-16\", \"closed_on\": \"2026-03-26\", \"labels\": [\"Component: Redis Broker\", \"Issue Type: Bug Report\"], \"text\": \"****Description****\\n\\nWe are running a Celery worker with Redis as the broker. When the Redis connection is reset (for example by network interruption or Redis closing idle connections), Celery logs that the broker connection was lost and that it is trying to reconnect.\\n\\nHowever, after this happens the worker stops consuming tasks from Redis and does not recover automatically. Tasks remain in the queue until the worker process/container is restarted.\\n\\nWe expected Celery to automatically reconnect to the Redis broker and resume consuming tasks. Previously also we faced this type issue and in the documentation it mentioned that broker connection issues has been fixed in latest version so we updated the celery version last month. 2 days back again faced the same issue. \\n\\n**Celery** : 5.5.0\\n\\n**Python** : 3.10.19\\n\\nCelery connection Config - \\n`celery_app = Celery('CeleryMain', broker=\\\"redis://default:<password>=@prod.redis.cache.windows.net:6379/0\\\")`\\n\\n**Logs:**\\n\\n```\\n{\\\"log\\\":\\\"[2026-03-13 06:15:42,336: INFO/MainProcess] missed heartbeat from celery@173e77ebcc94\\\\n\\\",\\\"stream\\\":\\\"stderr\\\",\\\"time\\\":\\\"2026-03-13T06:15:42.336800662Z\\\"}\\n{\\\"log\\\":\\\"[2026-03-13 06:16:17,946: WARNI"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "after redis was offline and back, celery worker reconnects but does not execute any task; tasks wait in queue until worker restart",
+    "libraries": [
+     "celery/kombu",
+     "redis/redis-py",
+     "celery/celery"
+    ]
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "celery/celery",
+    "issue": 10205,
+    "confidence": "low",
+    "note": "Best guess, not confirmed. Celery issue 10205 describes a worker that stops consuming Redis tasks after a broker connection reset and needs a restart. It reports Celery 5.5.0, which fits an Airflow deployment in May 2025. Its root cause was in kombu's `maybe_restore_messages` timer callback, and it was fixed in PR-10218 (first release v5.6.3). Older issues (8030, 8091, 8384, 9054) describe the same symptom, but the kombu fix for them shipped in 5.4.0 in 2024, so they probably do not explain a May 2025 failure. I could not find the original Airflow report or confirm which Celery or kombu version it used."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

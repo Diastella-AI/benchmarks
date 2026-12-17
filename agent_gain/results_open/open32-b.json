@@ -1,0 +1,126 @@
+{
+ "case": "open32",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no upstream report that matches. The closest candidates were tokio-rs/tokio#7367 (the signal FD isn't closed when the runtime is dropped) and some hyper connection-leak issues. I read #7367. It describes a deliberate process-global FD, not a leak that grows with each worker or import, so it doesn't explain this failure. The failure is probably a bug in Deno itself.",
+ "tool_calls": 11,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 1635,
+  "cache_read": 24019,
+  "cache_write": 6912
+ },
+ "cost_usd": 0.0361,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "\"Too many open files\" in long-running Deno process with many dynamic remote imports, workers spawned and closed",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"psf/requests\", \"report\": \"ISSUE-239\", \"title\": \"Too many open files\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2011-11-05\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"too\", \"many\", \"open\", \"files\"]}, {\"library\": \"celery/celery\", \"report\": \"ISSUE-8306\", \"title\": \"Celery worker using beat, stays at 100% cpu for long time when used in docker\", \"state\": \"open\", \"reported_on\": \"2023-06-10\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"long\"]}, {\"library\": \"grafana/k6\", \"report\": \"ISSUE-5080\", \"title\": \"CSV Parser causes OOM when loading big files\", \"state\": \"open\", \"reported_on\": \"2025-08-21\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"files\"]}, {\"library\": \"mlflow/mlflow\", \"report\": \"ISSUE-27607\", \"title\": \"[BUG] Server job processes load litellm at startup, about 110 MB each, though they never use it\", \"state\": \"fixed\", \"reported_on\": \"2026-11-09\", \"closed_by\": [\"PR-27608\"], \"first_release_after_the_fix\": \"v3.18.1\", \"words_shared_with_your_description\": []}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7367\", \"title\": \"FD used by `tokio::signal` is not closed when dropping runtime\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-05-27\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"closed\"]}, {\"library\": \"tokio-rs/tokio\", \"repo"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Too many open files long-running process many imports workers",
+    "repository": "denoland/deno"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "\"Too many open files\" Deno Framer SSR workers",
+    "repository": "denoland/deno"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "tokio-rs/tokio",
+    "number": 7367
+   },
+   "result": "{\"title\": \"FD used by `tokio::signal` is not closed when dropping runtime\", \"state\": \"closed\", \"opened_on\": \"2025-05-27\", \"closed_on\": \"2025-05-28\", \"labels\": [\"C-bug\", \"A-tokio\", \"M-signal\"], \"text\": \"**Version**\\n```\\ntokio-leak v0.1.0 (/tmp/tokio-leak)\\n\\u2514\\u2500\\u2500 tokio v1.45.1\\n    \\u2514\\u2500\\u2500 tokio-macros v2.5.0 (proc-macro)\\n```\\n\\n**Platform**\\nLinux pc 6.8.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Tue Aug 13 13:35:26 UTC 2024 x86_64 x86_64 x86_64 GNU/Linux\\n\\n**Description**\\nWhen initializing and subsequently shutting down a Tokio runtime, two file descriptors are not properly closed. The issue is reproducible using a minimal program that tracks open file descriptors before and after dropping the runtime.\\n\\nSteps to reproduce:\\n\\nClone the repro repo: https://github.com/shaylee-fadva/tokio-fd-leak\\nRun the program with:\\n\\n    cargo run -r\\n\\nObserved behavior:\\n\\nThe output shows 2 sockets remain open after the Tokio runtime is dropped and the process sleeps for 1 second:\\n\\n```text\\nInside Tokio runtime:\\nOpen file descriptors:\\n  /proc/self/fd/0 -> /dev/pts/2\\n  /proc/self/fd/1 -> /dev/pts/2\\n  /proc/self/fd/2 -> /dev/pts/2\\n  /proc/self/fd/3 -> anon_inode:[eventpoll]\\n  /proc/self/fd/4 -> anon_inode:[eventfd]\\n  /proc/self/fd/5 -> anon_inode:[eventpoll]\\n  /proc/self/fd/6 -> socket:[1946733]\\n  /proc/self/fd/7 -> socket:[1946734]\\n  /proc/self/fd/8 -> socket:[1946733]\\n  /proc/self/fd/9 -> /proc/462636/fd\\n\\nAfter dropping Tokio runtime and slee"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Too many open files dynamic import worker leak",
+    "repository": "denoland/deno"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "file descriptor leak worker terminate remote import Too many open files",
+    "repository": "denoland/deno_core"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Too many open files",
+    "repository": "denoland/deno"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Deno Too many open files long-running process imports",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"ruihe774/de-runtime\", \"number\": 10, \"title\": \"Tracking: reproduced and inconclusive non-security upstream bugs\", \"state\": \"open\", \"opened_on\": \"2026-12-04\"}, {\"repository\": \"dicode-ayo/dicode-core\", \"number\": 952, \"title\": \"design: v2, local agent platform for planned and validated work (Laravel Go, microVMs, pi)\", \"state\": \"open\", \"opened_on\": \"2026-12-11\"}, {\"repository\": \"pxianghui/openwrt-yt-dlp-manager\", \"number\": 1, \"title\": \"[r8] Close real-device test findings: storage settings, live logs, YouTube reliability, FFmpeg\", \"state\": \"open\", \"opened_on\": \"2026-12-14\"}, {\"repository\": \"tamnd/zou\", \"number\": 369, \"title\": \"100% Supabase Edge Functions compatibility: the checklist\", \"state\": \"open\", \"opened_on\": \"2026-08-14\"}, {\"repository\": \"wechaty/wechaty\", \"number\": 3417, \"title\": \"\\ud83d\\udcda Wechaty AI Agent Handbook \\u2014 Architecture, Decision History, Engineering Philosophy & Community Knowledge\", \"state\": \"open\", \"opened_on\": \"2026-12-12\"}, {\"repository\": \"voces/vl\", \"number\": 11060, \"title\": \"Soundness architecture review (2026-11-30): adopted steps and owners\", \"state\": \"open\", \"opened_on\": \"2026-11-30\"}, {\"repository\": \"tinaaminian/retail-sales-analytics-lakehouse\", \"number\": 23, \"title\": \"Programme: open data platform \\u2014 plan, working rules and research\", \"state\": \"open\", \"opened_on\": \"2026-12-05\"}, {\"repository\": \"tale-project/tale\", \"number\": 4942, \"title\": \"Epic: Ship Tale as one PerryTS-compiled executable within a 500 MB memory budget\""
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "file descriptors leak, too many open files, fetch and remote imports over HTTP connections not closed, worker closed",
+    "libraries": [
+     "denoland/deno_core",
+     "hyperium/hyper",
+     "seanmonstar/reqwest",
+     "tokio-rs/tokio",
+     "denoland/deno"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7367\", \"title\": \"FD used by `tokio::signal` is not closed when dropping runtime\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-05-27\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"closed\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7979\", \"title\": \"Cancelled io-uring open futures leak fds\", \"state\": \"fixed\", \"reported_on\": \"2026-03-20\", \"closed_by\": [\"PR-7983\"], \"first_release_after_the_fix\": \"tokio-1.51.1\", \"words_shared_with_your_description\": [\"leak\", \"open\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7563\", \"title\": \"The AsyncFd in Tokio has a serious memory leak issue.\", \"state\": \"fixed\", \"reported_on\": \"2025-08-30\", \"closed_by\": [\"PR-7773\"], \"first_release_after_the_fix\": \"tokio-1.50.0\", \"words_shared_with_your_description\": [\"leak\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-8538\", \"title\": \"AsyncFd turns a raw descriptor into an unjustified lifetime-bearing borrow\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-10-02\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7513\", \"title\": \"tokio::net::tcp::ReadHalf never return when peer closed\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-08-05\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"closed\"]}, {\"librar"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "\"Too many open files\" Lambda persistent Deno process spawns workers import render",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"SymoHTL/Kurz\", \"number\": 19, \"title\": \"Low findings of the automated review\", \"state\": \"open\", \"opened_on\": \"2026-10-03\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "EMFILE leak inotify OR file descriptors not released after worker close",
+    "repository": "denoland/deno"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no upstream report that matches. The closest candidates were tokio-rs/tokio#7367 (the signal FD isn't closed when the runtime is dropped) and some hyper connection-leak issues. I read #7367. It describes a deliberate process-global FD, not a leak that grows with each worker or import, so it doesn't explain this failure. The failure is probably a bug in Deno itself."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

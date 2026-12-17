@@ -2,7 +2,8 @@
 
 One file, to be read and run by anyone. It gives a Claude model a failure report and a small set of tools, and asks it
 to name the bug report that explains the failure, in an open-source library the project depends on. It is run twice
-for each case: once with GitHub search only ("a"), once with GitHub search and Diastella's lookup ("b"). Everything
+for each case: once with GitHub search only ("a"), once with GitHub search and Diastella's lookup ("b"). A third
+arm ("c") is "b" with one sentence more in the lookup's description, telling the model to open the first reports. Everything
 the model does goes through this file, so the limits are enforced here and not left to the model's word:
 
   - a tool call past the limit is refused, and the count in the record is this file's own;
@@ -49,6 +50,9 @@ READ = {"name": "github_read_issue", "description": "Read one GitHub issue: its 
         "input_schema": {"type": "object", "properties": {"repository": {"type": "string"}, "number": {"type": "integer"}}, "required": ["repository", "number"], "additionalProperties": False}, "strict": True}
 ASK = {"name": "known_upstream_bug", "description": "Diastella's known-bugs lookup. Describe the failure or paste the error, and it returns bug reports of widely used libraries that resemble it, closest first: library, report number, title, state, the change that closed it and the first release after that change, and the words of your description that the report shares. `libraries` narrows it to named repositories or packages; leave it null to search every library it holds. The results are candidates, not answers: read one on GitHub before relying on it.",
        "input_schema": {"type": "object", "properties": {"problem": {"type": "string"}, "libraries": {"type": ["array", "null"], "items": {"type": "string"}}}, "required": ["problem", "libraries"], "additionalProperties": False}, "strict": True}
+# Arm "c", added on 17 December 2026: the same lookup, with one sentence more in its description. Nothing else differs.
+OPEN_FIRST = " Open the first one or two reports it returns with github_read_issue before you rule them out: a title often does not show whether a report explains a failure."
+ASK_OPEN = {**ASK, "description": ASK["description"] + OPEN_FIRST}
 SUBMIT = {"name": "submit_answer", "description": "Give your final answer and end. Use null for both `repository` and `issue` to answer none.",
           "input_schema": {"type": "object", "properties": {"repository": {"type": ["string", "null"]}, "issue": {"type": ["integer", "null"]}, "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
                                                             "note": {"type": "string"}}, "required": ["repository", "issue", "confidence", "note"], "additionalProperties": False}, "strict": True}
@@ -112,7 +116,7 @@ class Session:
             return json.dumps({"title": got["title"], "state": got["state"], "opened_on": got["created_at"][:10], "closed_on": (got.get("closed_at") or "")[:10] or None,
                                "labels": [l["name"] for l in got.get("labels", [])][:8], "text": (got.get("body") or "")[:3000],
                                "first_comments": [(c.get("body") or "")[:500] for c in comments if isinstance(c, dict)][:4]})
-        if name == "known_upstream_bug" and self.arm == "b":
+        if name == "known_upstream_bug" and self.arm in ("b", "c"):
             url = f"{LOOKUP}/api/upstream?q={urllib.parse.quote(args['problem'][:600])}" + (f"&libs={urllib.parse.quote(','.join(args['libraries'])[:400])}" if args.get("libraries") else "")
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "diastella-test-agent"}), timeout=90) as r:
@@ -126,7 +130,7 @@ class Session:
         return "No such tool."
 
     def run(self, client: anthropic.Anthropic) -> dict:
-        tools = [SEARCH, READ] + ([ASK] if self.arm == "b" else []) + [SUBMIT]
+        tools = [SEARCH, READ] + ([ASK] if self.arm == "b" else [ASK_OPEN] if self.arm == "c" else []) + [SUBMIT]
         messages = [{"role": "user", "content": f"You may make at most {self.limit} tool calls before submit_answer.\n\nThe failure, as its reporter wrote it (links removed; the text may be cut short):\n\n{self.case['report']}"}]
         stop, nudged = None, False
         for _ in range(self.limit + 6):

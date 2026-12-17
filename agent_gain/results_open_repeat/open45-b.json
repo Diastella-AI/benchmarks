@@ -1,0 +1,88 @@
+{
+ "case": "open45",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "dapr/dapr",
+ "answer_issue": 8086,
+ "confidence": "medium",
+ "note": "dapr/dapr#8086 reports the same sidecar error: run-activity reminder calling AddWorkflowEvent fails with \"no such instance exists\". The runtime treats this as recoverable and retries forever, once the workflow instance is gone. That matches the endless repetition here. I could not find the original dapr-agents report, and the reporter's text doesn't say how the workflow instance went missing. The purge/terminate race described in #8086 is therefore inferred rather than confirmed.",
+ "tool_calls": 7,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 12,
+  "output": 1284,
+  "cache_read": 14381,
+  "cache_write": 7333
+ },
+ "cost_usd": 0.0326,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "failed to invoke scheduled actor reminder named: run-activity: failed to invoke 'AddWorkflowEvent' method on workflow actor: no such instance exists",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8078\", \"title\": \"Workflow API: No Activity State Found\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-09-10\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"activity\", \"workflow\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8316\", \"title\": \"[Workflows] Scheduler causing workflows to hang\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-11-27\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-7751\", \"title\": \"Workflows often throw errors and get stuck\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-05-22\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-7821\", \"title\": \"GetWorkflowStateAsync \\\"error from internal actor: no such instance exists\\\"\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-06-19\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"actor\", \"such\", \"instance\", \"exists\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8855\", \"title\": \"Workflow start time is ignored\", \"state\": \"fixed\", \"reported_on\": \"2025-07-08\", \"closed_by\": [\"PR-8856\"], \"first_release_after_the_fix\": \"v1.15.7\", \"words_shared_with_your_description\": [\"workflow\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-7824\", \"titl"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "run-activity reminder AddWorkflowEvent no such instance exists",
+    "repository": "dapr/dapr"
+   },
+   "result": "[{\"repository\": \"dapr/dapr\", \"number\": 8086, \"title\": \"[Workflows] Race condition in purge can result in infinite retry loop\", \"state\": \"closed\", \"opened_on\": \"2024-02-28\"}, {\"repository\": \"dapr/dapr\", \"number\": 8323, \"title\": \"Dapr workflow: stuck of a long running workflow\", \"state\": \"closed\", \"opened_on\": \"2024-12-01\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "LLMOrchestrator never stops AddWorkflowEvent no such instance exists",
+    "repository": "dapr/dapr-agents"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "dapr/dapr",
+    "number": 8086
+   },
+   "result": "{\"title\": \"[Workflows] Race condition in purge can result in infinite retry loop\", \"state\": \"closed\", \"opened_on\": \"2024-02-28\", \"closed_on\": \"2026-01-05\", \"labels\": [\"P0\", \"stale\"], \"text\": \"1) Do we need to purge workflows when they are completed or terminated? \\r\\n\\r\\n2) I terminate a workflow, wait for its termination and then purge it, however, its activity gets rescheduled\\r\\n\\r\\n```\\r\\ntime=\\\"2024-02-28T14:30:01.0010509Z\\\" level=debug msg=\\\"Executing reminder for actor dapr.internal.default.proposal-management-workflows.activity||RfpProcessingWorkflow_/test-site-2-20-1/w/04b5583e-2f2c-4706-9cc1-7892ccd85471_key-asks_b827433e-f36b-1410-83e6-0026361783f1::1::1||run-activity\\\" app_id=proposal-management-workflows instance=5d72465eef73 scope=dapr.runtime.actor type=log ver=1.12.0\\r\\n\\r\\ntime=\\\"2024-02-28T14:30:01.0013402Z\\\" level=debug msg=\\\"Invoking reminder 'run-activity' on activity actor 'RfpProcessingWorkflow_/test-site-2-20-1/w/04b5583e-2f2c-4706-9cc1-7892ccd85471_key-asks_b827433e-f36b-1410-83e6-0026361783f1::1::1'\\\" app_id=proposal-management-workflows instance=5d72465eef73 scope=dapr.runtime.wfengine type=log ver=1.12.0\\r\\ntime=\\\"2024-02-28T14:30:01.0014389Z\\\" level=debug msg=\\\"activity-processor: processing work item: RfpProcessingWorkflow_/test-site-2-20-1/w/04b5583e-2f2c-4706-9cc1-7892ccd85471_key-asks_b827433e-f36b-1410-83e6-0026361783f1/ProcessRfpReportActivity#1\\\" app_id=proposal-management-workflows instance=5d72465eef73 scope=wfengine.backend type=log ver="
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "failed to invoke scheduled actor reminder run-activity AddWorkflowEvent no such instance exists",
+    "repository": "dapr/dapr"
+   },
+   "result": "[{\"repository\": \"dapr/dapr\", \"number\": 8323, \"title\": \"Dapr workflow: stuck of a long running workflow\", \"state\": \"closed\", \"opened_on\": \"2024-12-01\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "workflow actor no such instance exists activity reminder retry forever",
+    "repository": "dapr/dapr"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "dapr/dapr",
+    "number": 8323
+   },
+   "result": "{\"title\": \"Dapr workflow: stuck of a long running workflow\", \"state\": \"closed\", \"opened_on\": \"2024-12-01\", \"closed_on\": \"2025-06-26\", \"labels\": [\"kind/bug\", \"stale\"], \"text\": \"## In what area(s)?\\r\\n\\r\\n/area runtime\\r\\n\\r\\n## What version of Dapr?\\r\\n\\r\\n1.14.4\\r\\n\\r\\n## Expected Behavior\\r\\n\\r\\nI expect a workflow with numerous child workflows that requires a long execution time (8h) to complete without errors.\\r\\n\\r\\n## Actual Behavior\\r\\n\\r\\nAfter some hours the workfow gets stuck.\\r\\n\\r\\nThe only strange message that I see in the sidecar log is:\\r\\n`Workflow actor '59b01e659ad450a4bf6268f574344931': execution failed with a non-recoverable error: no workflow state found`\\r\\n\\r\\nI attach a log export.\\r\\n\\r\\n## Steps to Reproduce the Problem\\r\\n\\r\\nI have this behavior with a complex workflow\\r\\n``` C#\\r\\n\\r\\npublic class CaricamentoMassivoWorkflow() : Workflow<CaricamentoMassivoWorkflowRequest, EmptyResponse>\\r\\n{\\r\\n  public override async Task<EmptyResponse> RunAsync(WorkflowContext context, CaricamentoMassivoWorkflowRequest input)\\r\\n  {\\r\\n    ...\\r\\n    context.SetCustomStatus(CaricamentoMassivoWorkflowStatus.Started.ToString());\\r\\n     \\r\\n    ...\\r\\n          loopCheckResponse = await context.CallChildWorkflowAsync<LoopCheckNotificationListStatusWorkflow>(...);\\r\\n     ...\\r\\n\\r\\n/********************************************************************************/\\r\\n\\r\\npublic class LoopCheckNotificationListStatusWorkflow : Workflow<LoopCheckNotificationListStatusWo"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "dapr/dapr",
+    "issue": 8086,
+    "confidence": "medium",
+    "note": "dapr/dapr#8086 reports the same sidecar error: run-activity reminder calling AddWorkflowEvent fails with \"no such instance exists\". The runtime treats this as recoverable and retries forever, once the workflow instance is gone. That matches the endless repetition here. I could not find the original dapr-agents report, and the reporter's text doesn't say how the workflow instance went missing. The purge/terminate race described in #8086 is therefore inferred rather than confirmed."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

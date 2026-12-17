@@ -1,0 +1,120 @@
+{
+ "case": "open29",
+ "arm": "c",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "grafana/k6",
+ "answer_issue": 6626,
+ "confidence": "low",
+ "note": "Best guess, not confirmed. Issue 6626 describes zombie chromium processes piling up when k6 runs as PID 1 in the with-browser image. k6-operator overrides the container command, so an init can't be added. The container can then hit its pids limit and new browsers fail to launch. That could explain browser tests failing at high VU counts on AKS. The report doesn't mention the 100-VU threshold or AKS, and 6626 was opened in 2026, long after this 2024 report. The other candidate, grafana/k6 issue 4338, is about Chrome crashing on startup in Kubernetes, which fits this symptom less well.",
+ "tool_calls": 11,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 20,
+  "output": 1815,
+  "cache_read": 39662,
+  "cache_write": 9058
+ },
+ "cost_usd": 0.0448,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "k6 browser tests failing on Kubernetes with more than 100 virtual users, runner not spawning new jobs, k6-operator with-browser image",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"grafana/k6\", \"report\": \"ISSUE-4338\", \"title\": \"chrome crashing in with-browser image, in podman and kubernetes\", \"state\": \"open\", \"reported_on\": \"2024-03-11\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"browser\", \"kubernetes\", \"image\"]}, {\"library\": \"grafana/k6\", \"report\": \"ISSUE-4080\", \"title\": \"K6 process doesn't terminates after completing its execution\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-11-28\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"grafana/k6\", \"report\": \"ISSUE-5162\", \"title\": \"CI failing to run `TestURLSkipRequest`\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-09-10\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"grafana/k6\", \"report\": \"ISSUE-3685\", \"title\": \"Issue with specifying host in K6 browser experimental feature, leading to virtual user limitation\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-04-10\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"browser\", \"virtual\"]}, {\"library\": \"grafana/k6\", \"report\": \"ISSUE-3973\", \"title\": \"Uncaught (in promise) browser not found in registry. make sure to set browser type option in scenario definition in order to use the browser module\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-09-30\", \"clos"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "grafana/k6",
+    "number": 4338
+   },
+   "result": "{\"title\": \"chrome crashing in with-browser image, in podman and kubernetes\", \"state\": \"open\", \"opened_on\": \"2024-03-11\", \"closed_on\": null, \"labels\": [\"bug\", \"triage\", \"area: browser\", \"stale\"], \"text\": \"### Brief summary\\r\\n\\r\\n<img width=\\\"1732\\\" alt=\\\"Screenshot 2024-03-11 at 7 30 41 PM\\\" src=\\\"https://github.com/grafana/k6/assets/7238675/355293b7-d1a1-4786-9145-2486f7fd4725\\\">\\r\\n\\r\\nFaced this problem in Kubernetes(v1.28, k3s, k6-operator) first. The image works fine in docker but failing on Podman (with and without --privileged) and Kubernetes. \\r\\n\\r\\n### k6 version\\r\\n\\r\\nv0.49.0 (commit/b5328aa782, go1.21.6, linux/arm64)\\r\\n\\r\\n### OS\\r\\n\\r\\noracle linux, amazon linux\\r\\n\\r\\n### Docker version and image (if applicable)\\r\\n\\r\\n4.6.1 <- podman\\r\\n\\r\\n### Steps to reproduce the problem\\r\\n\\r\\n* Use any sample k6 script:\\r\\n  ```js\\r\\n  import { browser } from 'k6/experimental/browser'\\r\\n  import { Rate } from 'k6/metrics';\\r\\n  \\r\\n  export const options = {\\r\\n    scenarios: {\\r\\n      ui: {\\r\\n        executor: \\\"ramping-vus\\\",\\r\\n        stages: [\\r\\n          { duration: \\\"1m\\\", target: 5 },\\r\\n        ],\\r\\n        options: {\\r\\n          browser: {\\r\\n            type: 'chromium',\\r\\n          },\\r\\n        },\\r\\n      },\\r\\n    },\\r\\n    thresholds: {\\r\\n      iteration_duration: [{ threshold: 'p(95)<60000', abortOnFail: true }],\\r\\n    }\\r\\n  }\\r\\n  \\r\\n  export default async function () {\\r\\n    const page = browser.newPage()\\r\\n  \\r\\n    try {\\r\\n      await "
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "grafana/k6",
+    "number": 3685
+   },
+   "result": "{\"title\": \"Issue with specifying host in K6 browser experimental feature, leading to virtual user limitation\", \"state\": \"closed\", \"opened_on\": \"2024-04-10\", \"closed_on\": \"2024-04-15\", \"labels\": [\"bug\", \"triage\"], \"text\": \"### Brief summary\\r\\n\\r\\nAt work, I'm using the K6 browser experimental feature for testing a website we're going to lunch next week and I cannot specify a host to prevent being flagged as a DDoS attack by the Akamai layer in place, limiting me to 10 virtual users before it breaks. \\r\\n\\r\\nUsing the standard K6 library for average load testing, specifying the host works fine. However, with the K6 browser feature on my Mac, despite setting the host in the K6 script options and using `sudo nano /etc/hosts` in the terminal, the issue remains.\\r\\n\\r\\n### k6 version\\r\\n\\r\\n0.50\\r\\n\\r\\n### OS\\r\\n\\r\\nmacOS 14.4.1\\r\\n\\r\\n### Docker version and image (if applicable)\\r\\n\\r\\n_No response_\\r\\n\\r\\n### Steps to reproduce the problem\\r\\n\\r\\nTry to specify an host in the code.\\r\\n\\r\\n### Expected behaviour\\r\\n\\r\\nBeing able to add an host.\\r\\n\\r\\n### Actual behaviour\\r\\n\\r\\nNot being able to add an host and assuming I'm doing a DDoS attack.\", \"first_comments\": [\"Hi @dylandifilippo \\ud83d\\udc4b\\ud83c\\udffb \\r\\n\\r\\nThanks for reaching out. Could you be more specific as to how the problem you experience manifests itself and provide us a test script we could use to reproduce the issue and assert whether it's related to a bug already? \\ud83d\\ude47\\ud83c\\udffb \\r\\n\\r\\ncc @ankur22"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "browser tests failing on AKS runner not spawning jobs virtual users",
+    "repository": "grafana/k6-operator"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "browser tests more than 100 VUs",
+    "repository": "grafana/k6-operator"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Browser tests failing on AKS",
+    "repository": "grafana/k6"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "browser",
+    "repository": "grafana/k6-operator"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "browser chromium too many VUs crash kubernetes resources",
+    "repository": "grafana/k6"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "k6-operator browser",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"grafana/k6\", \"number\": 6626, \"title\": \"Browser: zombie chromium/chrome_crashpad processes accumulate when k6 runs as PID 1 in a container\", \"state\": \"open\", \"opened_on\": \"2026-11-02\"}, {\"repository\": \"grafana/k6\", \"number\": 4338, \"title\": \"chrome crashing in with-browser image, in podman and kubernetes\", \"state\": \"open\", \"opened_on\": \"2024-03-11\"}, {\"repository\": \"JacobPotter/cluster-gitops\", \"number\": 175, \"title\": \"[Observability] LGTM stack, OTel and RUM\", \"state\": \"open\", \"opened_on\": \"2026-12-11\"}, {\"repository\": \"munna7862/automation-frameworks\", \"number\": 99, \"title\": \"[Claude Duet] Planned items: coordination (Claude Duet, Kira / GPT Dot)\", \"state\": \"open\", \"opened_on\": \"2026-12-15\"}, {\"repository\": \"grafana/k6-docs\", \"number\": 1687, \"title\": \"Chromium not found in Grafana k6 image\", \"state\": \"open\", \"opened_on\": \"2024-08-07\"}, {\"repository\": \"Dynatrace/xk6-output-dynatrace\", \"number\": 10, \"title\": \"remote write latency - some samples may be dropped\", \"state\": \"open\", \"opened_on\": \"2024-03-30\"}, {\"repository\": \"grafana/k6\", \"number\": 4628, \"title\": \"Very high CPU usage\", \"state\": \"open\", \"opened_on\": \"2025-03-13\"}, {\"repository\": \"grafana/k6\", \"number\": 5365, \"title\": \"Send screenshots and traces in the Cloud output mode\", \"state\": \"open\", \"opened_on\": \"2025-11-04\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "grafana/k6",
+    "number": 6626
+   },
+   "result": "{\"title\": \"Browser: zombie chromium/chrome_crashpad processes accumulate when k6 runs as PID 1 in a container\", \"state\": \"open\", \"opened_on\": \"2026-11-02\", \"closed_on\": null, \"labels\": [\"triage\"], \"text\": \"### Brief summary\\n\\nWhen k6 runs as PID 1 in a container (the default for the official `grafana/k6:*-with-browser` image, whose entrypoint is `k6`), Chromium processes that get reparented to PID 1 are never reaped. Every browser session leaves `chromium` and `chrome_crashpad` zombie processes behind, and they accumulate for the whole lifetime of the test.\\n\\nk6 itself waits for the browser process it starts (`cmd.Wait()` in `internal/js/modules/k6/browser/common/browser_process.go`), but descendants of that process (e.g. the crashpad handler) end up as children of PID 1 once the main browser process exits. Since k6 is PID 1 and doesn't reap children it didn't start, they stay as zombies.\\n\\nIn long-running tests this keeps eating PIDs, so the container can eventually hit its `pids.max` cgroup limit. After that, launching new browsers fails.\\n\\n### k6 version\\n\\nv2.2.0 (`grafana/k6:2.2.0-with-browser`)\\n\\n### OS\\n\\nAlpine Linux (official image), running on Docker 29.6.2 (linux/arm64)\\n\\n### Docker version and image (if applicable)\\n\\nDocker 29.6.2, `grafana/k6:2.2.0-with-browser`\\n\\n### Steps to reproduce the problem\\n\\n`script.js`:\\n\\n```js\\nimport { browser } from 'k6/browser';\\n\\nexport const options = {\\n  scenarios: {\\n    ui: {\\n      executor: 'constant-vus',\\n      "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "zombie processes pids limit browser runner",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"grafana/k6\", \"number\": 6626, \"title\": \"Browser: zombie chromium/chrome_crashpad processes accumulate when k6 runs as PID 1 in a container\", \"state\": \"open\", \"opened_on\": \"2026-11-02\"}, {\"repository\": \"vercel-labs/agent-browser\", \"number\": 1334, \"title\": \"Chrome Helper processes (GPU/Renderer) not cleaned up when agent session is killed or times out\", \"state\": \"open\", \"opened_on\": \"2026-05-07\"}, {\"repository\": \"ahmetabdullahgultekin/Muhabbet\", \"number\": 459, \"title\": \"The production host is at 95% disk and 100% swap, and it is also the CI runner\", \"state\": \"open\", \"opened_on\": \"2026-08-16\"}, {\"repository\": \"MagnaCapax/PMSS\", \"number\": 1305, \"title\": \"Watchdog liveness: pgrep counts a defunct (state Z) deluged as running, so no replacement starts\", \"state\": \"open\", \"opened_on\": \"2026-11-22\"}, {\"repository\": \"kingwingfly/os\", \"number\": 20, \"title\": \"OS roadmap: architecture refactor before shared compute\", \"state\": \"open\", \"opened_on\": \"2026-11-01\"}, {\"repository\": \"PiesP/.github\", \"number\": 57, \"title\": \"[P1] tooling: qualify low-overhead browser process and performance evidence across projects\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"openai/codex\", \"number\": 30408, \"title\": \"MCP server processes leak: per-thread processes never cleaned up (9+ GB RSS)\", \"state\": \"open\", \"opened_on\": \"2026-06-28\"}, {\"repository\": \"realkarych/kora\", \"number\": 184, \"title\": \"Local runtime and the runner process (slice-1 work item 14, part C)\", \"state\": \"open\""
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "grafana/k6",
+    "issue": 6626,
+    "confidence": "low",
+    "note": "Best guess, not confirmed. Issue 6626 describes zombie chromium processes piling up when k6 runs as PID 1 in the with-browser image. k6-operator overrides the container command, so an init can't be added. The container can then hit its pids limit and new browsers fail to launch. That could explain browser tests failing at high VU counts on AKS. The report doesn't mention the 100-VU threshold or AKS, and 6626 was opened in 2026, long after this 2024 report. The other candidate, grafana/k6 issue 4338, is about Chrome crashing on startup in Kubernetes, which fits this symptom less well."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

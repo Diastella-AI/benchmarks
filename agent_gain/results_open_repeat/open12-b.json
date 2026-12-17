@@ -1,0 +1,64 @@
+{
+ "case": "open12",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "vitejs/vite",
+ "answer_issue": 9148,
+ "confidence": "medium",
+ "note": "The report names the same regression: font files that a node_modules CSS file references fail to load from Vite v2.9.13 onward. Issue 9148 was fixed in Vite 3.0.3 by PR 9173. I didn't check the Nuxt rc.5 repro directly, so the match rests on the symptom and version range.",
+ "tool_calls": 4,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 8,
+  "output": 748,
+  "cache_read": 4198,
+  "cache_write": 4683
+ },
+ "cost_usd": 0.0196,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Font 404 error when loading css using vite in monorepo; bootstrap-icons.woff2 url in css gives 404, nuxt 3 rc.5, Vite 2.9.13",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"vitejs/vite\", \"report\": \"ISSUE-9148\", \"title\": \"Unable to load font files referenced in a node_modules CSS file\", \"state\": \"fixed\", \"reported_on\": \"2022-07-15\", \"closed_by\": [\"PR-9173\"], \"first_release_after_the_fix\": \"v3.0.3\", \"words_shared_with_your_description\": [\"font\", \"css\"]}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-9174\", \"title\": \"[v3.x] - `public/fonts/font.woff` in `index.html` contains `__VITE_PUBLIC_ASSET__`\", \"state\": \"fixed\", \"reported_on\": \"2022-07-17\", \"closed_by\": [\"PR-9247\"], \"first_release_after_the_fix\": \"v3.0.5\", \"words_shared_with_your_description\": [\"font\"]}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-8091\", \"title\": \"regression: inlined css @font-face src url crashes Vite 2.9.7 and above \", \"state\": \"fixed\", \"reported_on\": \"2022-05-10\", \"closed_by\": [\"PR-8094\"], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"font\", \"css\", \"url\"]}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-10068\", \"title\": \"Sourcemap for '...bootstrap.min.css' points to missing source files\", \"state\": \"fixed\", \"reported_on\": \"2022-09-10\", \"closed_by\": [\"PR-13662\"], \"first_release_after_the_fix\": \"v4.4.0\", \"words_shared_with_your_description\": [\"css\", \"bootstrap\"]}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-17830\", \"title\": \"Assets used in HTML template elements are not bundled correctly\", \"state\": \"fixed\", \"reported_on\": \"2024-08-07\", \"closed_by\": [\"PR-17988\"], \"first_release_after_the_fix\": \"v5.4.3\", \"words_shared_with_yo"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "font 404 css url monorepo woff2 2.9.13",
+    "repository": "vitejs/vite"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "font 404 monorepo css node_modules url bootstrap-icons",
+    "repository": "vitejs/vite"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "vitejs/vite",
+    "number": 9148
+   },
+   "result": "{\"title\": \"Unable to load font files referenced in a node_modules CSS file\", \"state\": \"closed\", \"opened_on\": \"2022-07-15\", \"closed_on\": \"2022-07-18\", \"labels\": [\"p3-minor-bug\", \"regression\"], \"text\": \"### Describe the bug\\n\\nFrom version v2.9.13 up to the latest, if you try to import @mdi/font the icon is not displayed.\\r\\nIn build mode everything works fine, but in dev mode it doesn't.\\r\\n\\r\\nhttp://127.0.0.1:5173/@fs/C:/Users/sak32/Documents/GitHub/Vite/node_modules/@mdi/font/fonts/materialdesignicons-webfont.woff2?v=6.9.96\\r\\n\\r\\nIf you try to open the url directly it doesn't work, if you remove the query string it works.\\r\\n\\r\\nI think it's his fault: https://github.com/vitejs/vite/commit/e109d64\\n\\n### Reproduction\\n\\nhttps://stackblitz.com/edit/vitejs-vite-x9um9q?file=main.js\\n\\n### System Info\\n\\n```shell\\nSystem:\\r\\n    OS: Windows 10 10.0.22000\\r\\n    CPU: (12) x64 AMD Ryzen 5 2600 Six-Core Processor\\r\\n    Memory: 7.58 GB / 15.93 GB\\r\\n  Binaries:\\r\\n    Node: 16.16.0 - C:\\\\Program Files\\\\nodejs\\\\node.EXE\\r\\n    Yarn: 3.2.1 - C:\\\\Program Files\\\\nodejs\\\\yarn.CMD\\r\\n    npm: 8.11.0 - C:\\\\Program Files\\\\nodejs\\\\npm.CMD\\r\\n  Browsers:\\r\\n    Edge: Spartan (44.22000.120.0), Chromium (103.0.1264.49)\\r\\n    Internet Explorer: 11.0.22000.120\\r\\n  npmPackages:\\r\\n    vite: ^3.0.0 => 3.0.0\\n```\\n\\n\\n### Used Package Manager\\n\\nyarn\\n\\n### Logs\\n\\n_No response_\\n\\n### Validations\\n\\n- [X] Follow our [Code of Conduct](https://github.com/vitejs/vite/blob/main/CODE_OF_CONDUCT.md)"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "vitejs/vite",
+    "issue": 9148,
+    "confidence": "medium",
+    "note": "The report names the same regression: font files that a node_modules CSS file references fail to load from Vite v2.9.13 onward. Issue 9148 was fixed in Vite 3.0.3 by PR 9173. I didn't check the Nuxt rc.5 repro directly, so the match rests on the symptom and version range."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

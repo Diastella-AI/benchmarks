@@ -1,0 +1,100 @@
+{
+ "case": "open34",
+ "arm": "c",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "The report is too vague to tie to a specific upstream bug. It doesn't name the framework or show the actual error. The searches found only loosely related FastAPI issues. One example is #4955, about the Swagger page not loading behind API Gateway, but nothing in the report supports that cause.",
+ "tool_calls": 8,
+ "asked_diastella": 3,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 14,
+  "output": 1423,
+  "cache_read": 20650,
+  "cache_write": 7942
+ },
+ "cost_usd": 0.0362,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "FastAPI deployed on AWS Lambda API Gateway: unable to access /docs page, error (Swagger UI / openapi.json) ",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-14271\", \"title\": \"\\ud83d\\udc1b 0.120.3 breaks `SecurityBase` based dependencies in OpenAPI\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-10-31\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"openapi\"]}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-428\", \"title\": \"OpenAPI: response keys are limited to be status codes\", \"state\": \"fixed\", \"reported_on\": \"2019-08-12\", \"closed_by\": [\"PR-435\"], \"first_release_after_the_fix\": \"0.37.0\", \"words_shared_with_your_description\": [\"openapi\"]}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-9780\", \"title\": \"\\ud83d\\udc1b OpenAPI validation errors after upgrading from FastAPI 0.98.0 to 0.99.0, valid JSON Schema includes `bool`\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2023-07-02\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"openapi\", \"json\"]}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-5857\", \"title\": \"In fastapi==0.89.0 add_api_route fails with FileResponse\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2023-01-08\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-12017\", \"title\": \"\\ud83d\\udc77\\ud83c\\udffb Recently, the CI is failing due to docs building failures\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-08-14\", \"close"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "unable to access /docs lambda START RequestId error",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"serverless/serverless\", \"number\": 3896, \"title\": \"API gateway: Ensure CORS headers for non 200 status codes\", \"state\": \"open\", \"opened_on\": \"2017-07-05\"}, {\"repository\": \"aws/aws-sam-cli\", \"number\": 2360, \"title\": \"SELinux prevents volume mount on Fedora\", \"state\": \"open\", \"opened_on\": \"2020-11-07\"}, {\"repository\": \"VigneshSRM/Sales_Automation\", \"number\": 1, \"title\": \"CI build report (automated)\", \"state\": \"open\", \"opened_on\": \"2026-11-01\"}, {\"repository\": \"simonw/datasette\", \"number\": 850, \"title\": \"Proof of concept for Datasette on AWS Lambda with EFS\", \"state\": \"open\", \"opened_on\": \"2020-06-16\"}, {\"repository\": \"rollthecloudinc/hedge\", \"number\": 245, \"title\": \"Shapeshift api docs\", \"state\": \"open\", \"opened_on\": \"2025-07-13\"}, {\"repository\": \"jobdeputy/jobdeputy\", \"number\": 183, \"title\": \"Session sync: A \\u2194 B coordination log\", \"state\": \"open\", \"opened_on\": \"2026-11-29\"}, {\"repository\": \"aws/aws-sam-cli\", \"number\": 6569, \"title\": \"Bug: sam local invoke \\\"Cannot find module 'index'\\\" (happens when running from docker container only)\", \"state\": \"open\", \"opened_on\": \"2024-01-17\"}, {\"repository\": \"serverless/serverless\", \"number\": 6771, \"title\": \"Setting existing:true on S3 bucket causes deployment to fail\", \"state\": \"open\", \"opened_on\": \"2019-09-30\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "unable to access to /docs",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"raetha/ha-dockhand\", \"number\": 114, \"title\": \"unable to access dockhand app\", \"state\": \"open\", \"opened_on\": \"2026-11-27\"}, {\"repository\": \"JigSawFr/dockhand-ha-addon\", \"number\": 45, \"title\": \"[Ingress]: Unable to access from home assistant integration\", \"state\": \"open\", \"opened_on\": \"2026-11-28\"}, {\"repository\": \"bbhtborah-create/daily-free-content\", \"number\": 1, \"title\": \"Expand Free Access to Daily Content\", \"state\": \"open\", \"opened_on\": \"2026-12-06\"}, {\"repository\": \"WhitewaterFoundry/Fedora-Remix-for-WSL\", \"number\": 250, \"title\": \"systemd unable to connect to d-bus\", \"state\": \"open\", \"opened_on\": \"2026-12-10\"}, {\"repository\": \"FlowCrypt/flowcrypt-android\", \"number\": 3385, \"title\": \"Unable to send password-protected messages\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"storybookjs/storybook\", \"number\": 20634, \"title\": \"[Bug]: Unable to access context in docs.container\", \"state\": \"open\", \"opened_on\": \"2023-01-16\"}, {\"repository\": \"KittyCAD/modeling-app\", \"number\": 15487, \"title\": \"Generate KCL documentation per version to be accessed on our website\", \"state\": \"open\", \"opened_on\": \"2026-12-02\"}, {\"repository\": \"docker/docs\", \"number\": 26731, \"title\": \"[404]: Unable to find Postgresql related doc\", \"state\": \"open\", \"opened_on\": \"2026-11-23\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Lambda deployed app, /docs page returns error \"Internal server error\", logs show nothing relevant, START RequestId",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"streamlit/streamlit\", \"report\": \"ISSUE-13111\", \"title\": \"Streamlit Cloud: App randomly crashes with \\u201cOh no. Error running app\\u201d after recent updates\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-11-24\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"app\"]}, {\"library\": \"streamlit/streamlit\", \"report\": \"ISSUE-13389\", \"title\": \"st.login('microsoft') authentication fails with authlib==1.6.6 - redirects to \\\"400: 'NoneType' object does not support item assignment\\\"\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-12-16\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"mlflow/mlflow\", \"report\": \"ISSUE-24535\", \"title\": \"[BUG] Tracking server returns HTTP 500 instead of 404 for a missing artifact, causing client retry storms (esp. runs:/<run_id>/<model> for MLflow-3 logged models)\", \"state\": \"open\", \"reported_on\": \"2026-07-20\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"returns\", \"server\"]}, {\"library\": \"streamlit/streamlit\", \"report\": \"ISSUE-16523\", \"title\": \"Unable to access Streamlit Cloud account and application: \\\"source IP address not allowed\\\"\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-08-16\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"streamlit/streamlit\", \"report\": \""
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "lambda /docs swagger ui internal server error api gateway",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"DataBiosphere/azul\", \"number\": 8527, \"title\": \"Requests dropped between API Gateway and Lambda\", \"state\": \"open\", \"opened_on\": \"2026-12-01\"}, {\"repository\": \"NovapharmHealthacre/novapharm-website\", \"number\": 176, \"title\": \"NovaPharm Intelligence: complete governed web-app, NOVA and global API integration\", \"state\": \"open\", \"opened_on\": \"2026-11-09\"}, {\"repository\": \"NovapharmHealthacre/novapharm-website\", \"number\": 808, \"title\": \"Intelligence global data: audit source rights and activate official API adapters by country\", \"state\": \"open\", \"opened_on\": \"2026-11-17\"}, {\"repository\": \"exadel-inc/CompreFace\", \"number\": 631, \"title\": \"Error 502 bad gateway\", \"state\": \"open\", \"opened_on\": \"2021-10-14\"}, {\"repository\": \"aws/serverless-java-container\", \"number\": 454, \"title\": \"Issue integrating with Azure AD\", \"state\": \"open\", \"opened_on\": \"2022-03-30\"}, {\"repository\": \"QualityUnit/captainvfr\", \"number\": 109, \"title\": \"Safesky data in map layer\", \"state\": \"open\", \"opened_on\": \"2025-08-19\"}, {\"repository\": \"gargi-indic/gargi-flow\", \"number\": 67, \"title\": \"Orchestrator Logs\", \"state\": \"open\", \"opened_on\": \"2026-10-05\"}, {\"repository\": \"inchang-ing/zcode-PR\", \"number\": 2, \"title\": \"Fresh issue inbox (fast lane)\", \"state\": \"open\", \"opened_on\": \"2026-11-02\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "/docs not working Lambda Mangum openapi.json 404 stage",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"danvk/dygraphs\", \"number\": 404, \"title\": \"Add a @license tag to all toplevel source files\", \"state\": \"closed\", \"opened_on\": \"2014-10-20\"}, {\"repository\": \"calzoneman/sync\", \"number\": 404, \"title\": \"Add user option to disable emote rendering\", \"state\": \"closed\", \"opened_on\": \"2014-10-23\"}, {\"repository\": \"openfl/openfl\", \"number\": 404, \"title\": \"Can't change Vector's length on neko target\", \"state\": \"closed\", \"opened_on\": \"2014-11-26\"}, {\"repository\": \"dustinrue/ControlPlane\", \"number\": 404, \"title\": \"Ampersand being incorrectly escaped\", \"state\": \"closed\", \"opened_on\": \"2015-04-13\"}, {\"repository\": \"chw1989/reaver-wps\", \"number\": 404, \"title\": \"1.3 perfect for Virginmedia Superhubs...dont upgrade\", \"state\": \"open\", \"opened_on\": \"2015-04-06\"}, {\"repository\": \"xuelangcxy/robotium\", \"number\": 404, \"title\": \"APK test stuck after app is automatically opened\", \"state\": \"closed\", \"opened_on\": \"2015-04-02\"}, {\"repository\": \"swig/swig\", \"number\": 404, \"title\": \"bug in python swig wrapper generation\", \"state\": \"closed\", \"opened_on\": \"2015-05-03\"}, {\"repository\": \"netfengxia/js-test-driver\", \"number\": 404, \"title\": \"running tests with code coverage doesn't finish\", \"state\": \"closed\", \"opened_on\": \"2015-05-13\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "docs page error Lambda function URL FastAPI",
+    "repository": "fastapi/fastapi"
+   },
+   "result": "[{\"repository\": \"fastapi/fastapi\", \"number\": 617, \"title\": \"Further develop startup and shutdown events\", \"state\": \"closed\", \"opened_on\": \"2019-10-13\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 829, \"title\": \"OpenAPI routes do not acknowledge root_path\", \"state\": \"closed\", \"opened_on\": \"2020-01-06\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 4955, \"title\": \" Unable to load fast api swagger docs page when deployed to Aws Api gateway with fast api versioning \", \"state\": \"closed\", \"opened_on\": \"2022-05-26\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 2678, \"title\": \"get_swagger_ui_html does not pass X-API-Key to openapi_url for authorized access\", \"state\": \"closed\", \"opened_on\": \"2021-01-20\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 3121, \"title\": \"Attribute error with updater\", \"state\": \"closed\", \"opened_on\": \"2021-04-23\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 521, \"title\": \"msgpack response if client asks for application/x-msgpack\", \"state\": \"closed\", \"opened_on\": \"2019-09-11\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "/docs page error after deploying to AWS Lambda, memory increase doesn't change, nothing in logs",
+    "libraries": [
+     "fastapi/fastapi",
+     "Kludex/mangum",
+     "awslabs/aws-lambda-web-adapter"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-1458\", \"title\": \"http 204 causes gunicorn shutdown on appengine [BUG]\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2020-05-23\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-2\", \"title\": \"file uploads > 65536 characters, binary blobs/mp4s etc.\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2019-01-05\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-428\", \"title\": \"OpenAPI: response keys are limited to be status codes\", \"state\": \"fixed\", \"reported_on\": \"2019-08-12\", \"closed_by\": [\"PR-435\"], \"first_release_after_the_fix\": \"0.37.0\", \"words_shared_with_your_description\": []}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-914\", \"title\": \"Sending incorrect data cause 500 error\", \"state\": \"fixed\", \"reported_on\": \"2020-01-24\", \"closed_by\": [\"PR-918\"], \"first_release_after_the_fix\": \"0.48.0\", \"words_shared_with_your_description\": []}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-332\", \"title\": \"OpenAPI schema generation sometimes fails\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2019-06-24\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-87\", \"title\": \"FastAPI does not set additionalProperties"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "The report is too vague to tie to a specific upstream bug. It doesn't name the framework or show the actual error. The searches found only loosely related FastAPI issues. One example is #4955, about the Swagger page not loading behind API Gateway, but nothing in the report supports that cause."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

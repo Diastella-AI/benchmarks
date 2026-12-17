@@ -1,0 +1,119 @@
+{
+ "case": "open32",
+ "arm": "c",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no upstream bug report that explains this failure. The candidates were tokio #7367 (the signal fd is process-global and shared, so it isn't leaked per worker) and tokio #7979 (io-uring open leak, which Deno doesn't use). Neither matches a per-worker fd leak during imports and fetches. I did not check whether the Deno issue has a root cause in a dependency.",
+ "tool_calls": 10,
+ "asked_diastella": 3,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 14,
+  "output": 1708,
+  "cache_read": 22918,
+  "cache_write": 9348
+ },
+ "cost_usd": 0.0428,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "\"Too many open files\" in a long-running Deno process that does a lot of dynamic and remote imports in workers; file descriptors leak",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"psf/requests\", \"report\": \"ISSUE-239\", \"title\": \"Too many open files\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2011-11-05\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"too\", \"many\", \"open\", \"files\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7367\", \"title\": \"FD used by `tokio::signal` is not closed when dropping runtime\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-05-27\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7563\", \"title\": \"The AsyncFd in Tokio has a serious memory leak issue.\", \"state\": \"fixed\", \"reported_on\": \"2025-08-30\", \"closed_by\": [\"PR-7773\"], \"first_release_after_the_fix\": \"tokio-1.50.0\", \"words_shared_with_your_description\": [\"leak\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7979\", \"title\": \"Cancelled io-uring open futures leak fds\", \"state\": \"fixed\", \"reported_on\": \"2026-03-20\", \"closed_by\": [\"PR-7983\"], \"first_release_after_the_fix\": \"tokio-1.51.1\", \"words_shared_with_your_description\": [\"open\", \"leak\"]}, {\"library\": \"mlflow/mlflow\", \"report\": \"ISSUE-23894\", \"title\": \"[BUG] Run Artifacts tab crashes (Maximum call stack size exceeded) on large multi-line log files\", \"state\": \"fixed\", \"reported_on\": \"2026-06-10\", \"closed_by\": [\"PR-23899\"], \"first_release_after_the_fix\": \"v3.15.0\", \"words_shared_with_your_description\": [\"files\"]}, {\"library\":"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Too many open files long-running process workers imports",
+    "repository": "denoland/deno"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "tokio-rs/tokio",
+    "number": 7367
+   },
+   "result": "{\"title\": \"FD used by `tokio::signal` is not closed when dropping runtime\", \"state\": \"closed\", \"opened_on\": \"2025-05-27\", \"closed_on\": \"2025-05-28\", \"labels\": [\"C-bug\", \"A-tokio\", \"M-signal\"], \"text\": \"**Version**\\n```\\ntokio-leak v0.1.0 (/tmp/tokio-leak)\\n\\u2514\\u2500\\u2500 tokio v1.45.1\\n    \\u2514\\u2500\\u2500 tokio-macros v2.5.0 (proc-macro)\\n```\\n\\n**Platform**\\nLinux pc 6.8.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Tue Aug 13 13:35:26 UTC 2024 x86_64 x86_64 x86_64 GNU/Linux\\n\\n**Description**\\nWhen initializing and subsequently shutting down a Tokio runtime, two file descriptors are not properly closed. The issue is reproducible using a minimal program that tracks open file descriptors before and after dropping the runtime.\\n\\nSteps to reproduce:\\n\\nClone the repro repo: https://github.com/shaylee-fadva/tokio-fd-leak\\nRun the program with:\\n\\n    cargo run -r\\n\\nObserved behavior:\\n\\nThe output shows 2 sockets remain open after the Tokio runtime is dropped and the process sleeps for 1 second:\\n\\n```text\\nInside Tokio runtime:\\nOpen file descriptors:\\n  /proc/self/fd/0 -> /dev/pts/2\\n  /proc/self/fd/1 -> /dev/pts/2\\n  /proc/self/fd/2 -> /dev/pts/2\\n  /proc/self/fd/3 -> anon_inode:[eventpoll]\\n  /proc/self/fd/4 -> anon_inode:[eventfd]\\n  /proc/self/fd/5 -> anon_inode:[eventpoll]\\n  /proc/self/fd/6 -> socket:[1946733]\\n  /proc/self/fd/7 -> socket:[1946734]\\n  /proc/self/fd/8 -> socket:[1946733]\\n  /proc/self/fd/9 -> /proc/462636/fd\\n\\nAfter dropping Tokio runtime and slee"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Too many open files Deno workers dynamic import",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"ruihe774/de-runtime\", \"number\": 10, \"title\": \"Tracking: reproduced and inconclusive non-security upstream bugs\", \"state\": \"open\", \"opened_on\": \"2026-12-04\"}, {\"repository\": \"kody-hq/kody-celld\", \"number\": 192, \"title\": \"Plan: hosted Kody plus self-hosted Kody (strategy and phased plan)\", \"state\": \"open\", \"opened_on\": \"2026-11-16\"}, {\"repository\": \"Tobi-MX/weekly-feedback-tool\", \"number\": 29, \"title\": \"Task 29: Parse transcript files and pasted text\", \"state\": \"open\", \"opened_on\": \"2026-10-27\"}, {\"repository\": \"light-cms/light-cms.github.io\", \"number\": 1, \"title\": \"announcement\", \"state\": \"open\", \"opened_on\": \"2026-10-26\"}, {\"repository\": \"dicode-ayo/dicode-core\", \"number\": 952, \"title\": \"design: v2, local agent platform for planned and validated work (Laravel Go, microVMs, pi)\", \"state\": \"open\", \"opened_on\": \"2026-12-11\"}, {\"repository\": \"JustYannicc/signalbox\", \"number\": 1055, \"title\": \"Own a POSIX layer on V8 + WASM so agents and the dev loop run in Durable Objects\", \"state\": \"open\", \"opened_on\": \"2026-10-18\"}, {\"repository\": \"nodejs/node\", \"number\": 49442, \"title\": \"Invalidate cache when using import\", \"state\": \"open\", \"opened_on\": \"2019-04-05\"}, {\"repository\": \"evanw/esbuild\", \"number\": 253, \"title\": \"support for top level await\", \"state\": \"open\", \"opened_on\": \"2020-07-12\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "file descriptors leak when worker is terminated; sockets/fds not closed after fetch or remote import, EMFILE too many open files",
+    "libraries": [
+     "denoland/deno_core",
+     "hyperium/hyper",
+     "seanmonstar/reqwest",
+     "denoland/deno"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"celery/celery\", \"report\": \"ISSUE-9250\", \"title\": \"AttributeError: 'NoneType' object has no attribute 'fileno' on reconnection with worker_cancel_long_running_tasks_on_connection_loss\", \"state\": \"fixed\", \"reported_on\": \"2024-09-10\", \"closed_by\": [\"PR-10318\"], \"first_release_after_the_fix\": \"v5.7.0\", \"words_shared_with_your_description\": []}, {\"library\": \"psf/requests\", \"report\": \"ISSUE-239\", \"title\": \"Too many open files\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2011-11-05\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"too\", \"many\", \"open\", \"files\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7367\", \"title\": \"FD used by `tokio::signal` is not closed when dropping runtime\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-05-27\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"closed\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7979\", \"title\": \"Cancelled io-uring open futures leak fds\", \"state\": \"fixed\", \"reported_on\": \"2026-03-20\", \"closed_by\": [\"PR-7983\"], \"first_release_after_the_fix\": \"tokio-1.51.1\", \"words_shared_with_your_description\": [\"leak\", \"fds\", \"open\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-8538\", \"title\": \"AsyncFd turns a raw descriptor into an unjustified lifetime-bearing borrow\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-10-02\", \"closed_by\": [], \"first_release_after_the_fix\": "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Too many open files",
+    "repository": "denoland/deno"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "tokio-rs/tokio",
+    "number": 7979
+   },
+   "result": "{\"title\": \"Cancelled io-uring open futures leak fds\", \"state\": \"closed\", \"opened_on\": \"2026-03-20\", \"closed_on\": \"2026-04-08\", \"labels\": [\"C-bug\", \"A-tokio\", \"M-fs\", \"T-io-uring\"], \"text\": \"We received the below report from Mufeed VH of Winfunc Research. Thank you @mufeedvh for reporting this! I've determined that this bug does not need to be handled under embargo, so I am posting it publicly on our bug tracker.\\n\\n---\\n\\n## Summary\\nAn attacker who can trigger and cancel Tokio `io-uring` file opens in a Linux deployment can leak process file descriptors, leading to file-descriptor exhaustion and denial of service.\\n\\n## Severity\\nLOW\\n\\nCVSS v3.1: `AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L` (3.7)\\n\\n## Root Cause\\nTokio's Linux `io-uring` filesystem path creates an `OpenAt` operation that only adopts the returned file descriptor if `Open::complete` runs. When the future is dropped after first poll, Tokio switches the operation lifecycle to `Cancelled`, but later completion handling discards the CQE result instead of adopting or closing a successful fd.\\n\\nRelevant code:\\n\\n- [`tokio/src/fs/open_options.rs#L520-L541`](https://github.com/tokio-rs/tokio/blob/ee04abe7970b769439e2fecd4b1dd8790e4234e1/tokio/src/fs/open_options.rs#L520-L541)\\n- [`tokio/src/io/uring/open.rs#L20-L25`](https://github.com/tokio-rs/tokio/blob/ee04abe7970b769439e2fecd4b1dd8790e4234e1/tokio/src/io/uring/open.rs#L20-L25)\\n- [`tokio/src/runtime/driver/op.rs#L77-L91`](https://github.com/tokio-rs/tokio/blob/ee04abe"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "EMFILE too many open files worker import leak",
+    "repository": "denoland/deno"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Deno worker close leaks file descriptors, Too many open files after many dynamic imports and fetches",
+    "libraries": [
+     "denoland/deno"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"psf/requests\", \"report\": \"ISSUE-239\", \"title\": \"Too many open files\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2011-11-05\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"too\", \"many\", \"open\", \"files\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7367\", \"title\": \"FD used by `tokio::signal` is not closed when dropping runtime\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-05-27\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7979\", \"title\": \"Cancelled io-uring open futures leak fds\", \"state\": \"fixed\", \"reported_on\": \"2026-03-20\", \"closed_by\": [\"PR-7983\"], \"first_release_after_the_fix\": \"tokio-1.51.1\", \"words_shared_with_your_description\": [\"open\"]}, {\"library\": \"celery/celery\", \"report\": \"ISSUE-10340\", \"title\": \"Worker dies after multiple revokes with `Too many open files. Aborting...`\", \"state\": \"fixed\", \"reported_on\": \"2026-06-04\", \"closed_by\": [\"PR-10363\"], \"first_release_after_the_fix\": \"v5.7.0\", \"words_shared_with_your_description\": [\"worker\", \"too\", \"many\", \"open\", \"files\"]}, {\"library\": \"grafana/k6\", \"report\": \"ISSUE-6616\", \"title\": \"Memory leak in v2.2.0/v2.3.0: Sobek WeakMap regression (grafana/sobek#152) not yet picked up\", \"state\": \"fixed\", \"reported_on\": \"2026-10-26\", \"closed_by\": [\"PR-6629\"], \"first_release_after_the_fix\": \"v2.4.0\", \"words_shared_with_your_descr"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "leaks file descriptors unix socket pipe eventfd runtime dropped",
+    "repository": "tokio-rs/tokio"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no upstream bug report that explains this failure. The candidates were tokio #7367 (the signal fd is process-global and shared, so it isn't leaked per worker) and tokio #7979 (io-uring open leak, which Deno doesn't use). Neither matches a per-worker fd leak during imports and fetches. I did not check whether the Deno issue has a root cause in a dependency."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "case": "open24",
+ "arm": "c",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "medium",
+ "note": "The panic comes from zenoh-runtime's own code calling tokio's block_in_place, which tokio doesn't allow on a current-thread runtime. That is a regression in zenoh itself, not a bug in a dependency. None of the tokio reports I found match it.",
+ "tool_calls": 2,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 6,
+  "output": 618,
+  "cache_read": 1545,
+  "cache_write": 2738
+ },
+ "cost_usd": 0.0132,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "zenoh::open panics \"can call blocking only when running on the multi-threaded runtime\" in single threaded tokio test, block_in_place",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7873\", \"title\": \"`Mutex::blocking_lock_owned` panics when used inside `#[tokio::test]`.\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-01-30\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"panics\", \"test\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-5239\", \"title\": \"assert failed: cx_core.is_none()\", \"state\": \"fixed\", \"reported_on\": \"2022-11-29\", \"closed_by\": [\"PR-5837\"], \"first_release_after_the_fix\": \"tokio-1.29.1\", \"words_shared_with_your_description\": []}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-6416\", \"title\": \"Panic within multi-threaded scheduler\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-03-19\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"multi\", \"threaded\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-5989\", \"title\": \"Panic in `TimerHandle::mark_pending`\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2023-09-08\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7877\", \"title\": \"In `block_in_place`, deferred wakers are woken up after the blocking call and not before\", \"state\": \"fixed\", \"reported_on\": \"2026-02-02\", \"closed_by\": [\"PR-7879\"], \"first_release_after_the_fix\": \"tokio-1.50.0\", \"words_shared_with_your_description\": [\"call\", \"blocking\", \"block_in_plac"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "zenoh::open crashes in single threaded environment",
+    "repository": "eclipse-zenoh/zenoh"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "medium",
+    "note": "The panic comes from zenoh-runtime's own code calling tokio's block_in_place, which tokio doesn't allow on a current-thread runtime. That is a regression in zenoh itself, not a bug in a dependency. None of the tokio reports I found match it."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

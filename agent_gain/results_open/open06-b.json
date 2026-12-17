@@ -1,0 +1,112 @@
+{
+ "case": "open06",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no upstream report that matches this failure. The one near-match was cloudpickle #585, a Python 3.14 `_abc_data` pickling error. I have no evidence that vLLM CI runs Python 3.14 or that the `check_model` closure holds an ABC object, so I didn't name it. The report text was also cut off before it said why the closure can't be serialized.",
+ "tool_calls": 10,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 1534,
+  "cache_read": 18434,
+  "cache_write": 5287
+ },
+ "cost_usd": 0.0304,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "cloudpickle cannot serialize closure check_model in llm.apply_model (vLLM test_modelopt)",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12753\", \"title\": \"Regression serializing base models with generics and inheritance (ABC error from cloudpickle)\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-01-29\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"cloudpickle\"]}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12040\", \"title\": \"Pickle and unpickle a dynamic created model instance raise Error building `function-after` serializer: KeyError: 'type'\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-07-04\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12696\", \"title\": \"`cloudpickle` issue with models with definitions\", \"state\": \"fixed\", \"reported_on\": \"2026-01-12\", \"closed_by\": [\"PR-12712\"], \"first_release_after_the_fix\": \"v2.13.0\", \"words_shared_with_your_description\": [\"cloudpickle\"]}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-13870\", \"title\": \"Attribute-docstring inspection raises TypeError while cloudpickle reconstructs a local model in a fresh worker\", \"state\": \"fixed\", \"reported_on\": \"2026-09-25\", \"closed_by\": [\"PR-13874\"], \"first_release_after_the_fix\": \"v2.14.0\", \"words_shared_with_your_description\": [\"cloudpickle\"]}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-21401\", \"title\": \"'ProcessPoolTaskRunner' object has no attribute '_subprocess_message_process"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "cloudpickle cannot pickle closure apply_model",
+    "repository": "cloudpipe/cloudpickle"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "CI Failure Quantization Shard 4/4 test_modelopt nested_mixed mixed_dspark checkpoint",
+    "repository": "vllm-project/vllm"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "test_modelopt cloudpickle check_model",
+    "repository": "vllm-project/vllm"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "test_modelopt_nested_mixed_checkpoint",
+    "repository": "vllm-project/vllm"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "cloudpickle cannot pickle closure python 3.12 TypeError cannot pickle",
+    "repository": "cloudpipe/cloudpickle"
+   },
+   "result": "[{\"repository\": \"cloudpipe/cloudpickle\", \"number\": 585, \"title\": \"`TypeError: cannot pickle '_abc._abc_data' object` with python 3.14 and cloudpickle 3.1.2\", \"state\": \"open\", \"opened_on\": \"2025-12-16\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "cloudpipe/cloudpickle",
+    "number": 585
+   },
+   "result": "{\"title\": \"`TypeError: cannot pickle '_abc._abc_data' object` with python 3.14 and cloudpickle 3.1.2\", \"state\": \"open\", \"opened_on\": \"2025-12-16\", \"closed_on\": null, \"labels\": [], \"text\": \"Following https://github.com/cloudpipe/cloudpickle/issues/572.\\n\\nThis snippet raises `cloudpicke` exception:\\n\\n```python\\n# python==3.14\\n# skore==0.11.4\\n# scikit-learn==1.8.0\\n# cloudpickle==3.1.2\\n\\nfrom cloudpickle import dumps\\nfrom sklearn.datasets import make_regression\\nfrom sklearn.linear_model import LinearRegression\\nfrom sklearn.model_selection import train_test_split\\nfrom skore import EstimatorReport, set_config\\nfrom skore._utils._parallel import _FuncWrapper\\n\\nset_config(show_progress=False)\\n\\nX, y = make_regression(random_state=42)\\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=42)\\nreport = EstimatorReport(\\n    LinearRegression(),\\n    X_train=X_train,\\n    y_train=y_train,\\n    X_test=X_test,\\n    y_test=y_test,\\n)\\n\\ndumps(_FuncWrapper(report.metrics.summarize))\\n```\\n\\n```python-traceback\\nTypeError: cannot pickle '_abc._abc_data' object\\nwhen serializing dict item '_abc_impl'\\nwhen serializing tuple item 0\\nwhen serializing cell reconstructor arguments\\nwhen serializing cell object\\nwhen serializing tuple item 0\\nwhen serializing dict item '__closure__'\\nwhen serializing tuple item 1\\nwhen serializing function state\\nwhen serializing function object\\nwhen serializing dict item '__annotate__'\\nwhen serializing skore._utils._parallel._FuncWr"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "apply_model cloudpickle closure fails modelopt",
+    "repository": "vllm-project/vllm"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "CI Failure Quantization Shard 4/4 modelopt cloudpickle",
+    "repository": "vllm-project/vllm"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "cannot pickle closure check_model apply_model modelopt mixed",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no upstream report that matches this failure. The one near-match was cloudpickle #585, a Python 3.14 `_abc_data` pickling error. I have no evidence that vLLM CI runs Python 3.14 or that the `check_model` closure holds an ABC object, so I didn't name it. The report text was also cut off before it said why the closure can't be serialized."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

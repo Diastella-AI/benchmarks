@@ -1,0 +1,72 @@
+{
+ "case": "open27",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "traefik/traefik",
+ "answer_issue": 13845,
+ "confidence": "medium",
+ "note": "The Traefik plugin catalog serves a different archive from the one whose hash it validates against, so the integrity check fails for a newly published plugin version. This matches the reporter's symptoms: v1.3.1 fails, v1.3.0 works, and the error is \"plugin integrity check failed\". Issue 13845 was opened on 2026-09-06, before this failure on 2026-09-19. The similar issue 13771 (Aug 25) was closed as fixed, so it is the second choice. I found no issue in the Sablier plugin repository to confirm it.",
+ "tool_calls": 5,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 10,
+  "output": 1079,
+  "cache_read": 12331,
+  "cache_write": 7815
+ },
+ "cost_usd": 0.0316,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "unable to check archive integrity of the plugin: plugin integrity check failed (Traefik plugin new version)",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"traefik/traefik\", \"report\": \"ISSUE-11963\", \"title\": \"Cannot load specific wasm plugin with \\\"plugin integrity check failed\\\"\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-08-01\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"check\", \"integrity\", \"plugin\"]}, {\"library\": \"traefik/traefik\", \"report\": \"ISSUE-13771\", \"title\": \"Plugin Integrity Check Failed for all Pangolin Badger >= 1.6.0 (older versions work)\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-08-25\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"check\", \"integrity\", \"plugin\"]}, {\"library\": \"traefik/traefik\", \"report\": \"ISSUE-13845\", \"title\": \"Plugin catalog inconsistently serves invalid plugin archive\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-09-06\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"archive\", \"plugin\"]}, {\"library\": \"traefik/traefik\", \"report\": \"ISSUE-9616\", \"title\": \"Create new plugin issue\", \"state\": \"open\", \"reported_on\": \"2022-12-23\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"plugin\", \"new\"]}, {\"library\": \"traefik/traefik\", \"report\": \"ISSUE-9512\", \"title\": \"Plugin not working\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2022-11-16\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_descrip"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "plugin integrity check failed",
+    "repository": "traefik/traefik"
+   },
+   "result": "[{\"repository\": \"traefik/traefik\", \"number\": 13005, \"title\": \"Plugin install/validation on every startup couples runtime to plugins.traefik.io; transient failure disables all plugins (regression since v3.5.3)\", \"state\": \"open\", \"opened_on\": \"2026-04-19\"}, {\"repository\": \"traefik/traefik\", \"number\": 14122, \"title\": \"Plugin Integrity Check Failed for MatomoTracking v1.2.0 \\u2013 Similar to #13771\", \"state\": \"closed\", \"opened_on\": \"2026-10-22\"}, {\"repository\": \"traefik/traefik\", \"number\": 14115, \"title\": \"Plugin integrity check fails for github.com/fosrl/badger v1.8.0\", \"state\": \"closed\", \"opened_on\": \"2026-10-21\"}, {\"repository\": \"traefik/traefik\", \"number\": 13845, \"title\": \"Plugin catalog inconsistently serves invalid plugin archive\", \"state\": \"closed\", \"opened_on\": \"2026-09-06\"}, {\"repository\": \"traefik/traefik\", \"number\": 13771, \"title\": \"Plugin Integrity Check Failed for all Pangolin Badger >= 1.6.0 (older versions work)\", \"state\": \"closed\", \"opened_on\": \"2026-08-25\"}, {\"repository\": \"traefik/traefik\", \"number\": 12137, \"title\": \"unable to check archive integrity of the plugin after upgrade to v3.5.3\", \"state\": \"closed\", \"opened_on\": \"2025-10-09\"}, {\"repository\": \"traefik/traefik\", \"number\": 11963, \"title\": \"Cannot load specific wasm plugin with \\\"plugin integrity check failed\\\"\", \"state\": \"closed\", \"opened_on\": \"2025-08-01\"}, {\"repository\": \"traefik/traefik\", \"number\": 7704, \"title\": \"plugin integrity check failed\", \"state\": \"closed\", \"opened_on\": \"2020-12-22\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "traefik/traefik",
+    "number": 13771
+   },
+   "result": "{\"title\": \"Plugin Integrity Check Failed for all Pangolin Badger >= 1.6.0 (older versions work)\", \"state\": \"closed\", \"opened_on\": \"2026-08-25\", \"closed_on\": \"2026-08-27\", \"labels\": [\"kind/bug/confirmed\", \"status/5-frozen-due-to-age\", \"area/plugins\"], \"text\": \"### Welcome!\\n\\n- [x] Yes, I've searched similar issues on [GitHub](https://github.com/traefik/traefik/issues) and didn't find any.\\n- [x] Yes, I've searched similar issues on the [Traefik community forum](https://community.traefik.io) and didn't find any.\\n\\n### What did you do?\\n\\nI maintain the Pangolin Badger plugin: [github.com/fosrl/badger](https://github.com/fosrl/badger). Catalog page: [plugins.traefik.io/plugins/676da7c6eaa878daeef9c7e9/pangolin-badger](https://plugins.traefik.io/plugins/676da7c6eaa878daeef9c7e9/pangolin-badger).\\n\\nWith the same Traefik static config, `v1.5.0` installs and `/public/validate` returns 200. Every later release we have published (`v1.6.0`, `v1.6.1`, and `v1.7.0`) downloads successfully, then fails integrity check and Traefik disables all plugins.\\n\\n`v1.6.0`, `v1.6.1`, and `v1.7.0` are new tags and we did not retag.\\n\\n### What did you see instead?\\n\\n```\\nPlugins are disabled because an error has occurred. error=\\\"unable to set up plugins environment: unable to install plugin badger: unable to check archive integrity of the plugin github.com/fosrl/badger: plugin integrity check failed\\\" plugins=[\\\"badger\\\"]\\n```\\n\\nAfter that, every router using the plugin returns:\\n\\n```\\ninvalid"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "traefik/traefik",
+    "number": 13845
+   },
+   "result": "{\"title\": \"Plugin catalog inconsistently serves invalid plugin archive\", \"state\": \"closed\", \"opened_on\": \"2026-09-06\", \"closed_on\": \"2026-11-03\", \"labels\": [\"kind/bug/confirmed\", \"status/5-frozen-due-to-age\", \"area/plugins\"], \"text\": \"### Welcome!\\n\\n- [x] Yes, I've searched similar issues on [GitHub](https://github.com/traefik/traefik/issues) and didn't find any.\\n- [x] Yes, I've searched similar issues on the [Traefik community forum](https://community.traefik.io) and didn't find any.\\n\\n### What did you do?\\n\\nTwo weeks ago, I published a new version (v0.2.1) of my plugin [BasicAuth adapter for Subsonic](https://plugins.traefik.io/plugins/6521c6de39e2d7caa2181888/basic-auth-adapter-for-subsonic), and once available on the catalog updated my traefik config to use the new version.\\n\\nRecreating the traefik container resulted in errors leading to my plugin not being loaded on the configured routes:\\n\\n```\\nERR Plugins are disabled because an error has occurred. error=\\\"unable to set up plugins environment: unable to install plugin subsonic-basicauth: unable to check archive integrity of the plugin github.com/crazygolem/traefik-subsonic-basicauth: plugin integrity check failed\\\" plugins=[\\\"subsonic-basicauth\\\"]\\nERR error=\\\"invalid middleware \\\\\\\"subsonicauth-sub2basic@docker\\\\\\\" configuration: invalid middleware type or middleware does not exist\\\" entryPointName=https routerName=navidrome-subsonic@docker\\n```\\n\\nThis issue seems related to #13771, but although that issue has "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "v1.3.1 plugin integrity check failed",
+    "repository": "sablierapp/sablier-traefik-plugin"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "traefik/traefik",
+    "issue": 13845,
+    "confidence": "medium",
+    "note": "The Traefik plugin catalog serves a different archive from the one whose hash it validates against, so the integrity check fails for a newly published plugin version. This matches the reporter's symptoms: v1.3.1 fails, v1.3.0 works, and the error is \"plugin integrity check failed\". Issue 13845 was opened on 2026-09-06, before this failure on 2026-09-19. The similar issue 13771 (Aug 25) was closed as fixed, so it is the second choice. I found no issue in the Sablier plugin repository to confirm it."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

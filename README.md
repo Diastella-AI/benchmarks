@@ -213,10 +213,31 @@ gave it as its answer in five to eight of them. Four sessions in the first run t
 own issue and were refused. In the repeat, each of the two processes stopped once on a network timeout and was started
 again; only unfinished sessions were run.
 
+**Why the agent did not give the right report, and one sentence tried against it.** A reading of both runs
+(`results/agent-gain-turned-down-2026-12-17.json`; counts by a script, reasons from the sessions' own notes; not a
+test): in 41 sessions the lookup's answer held the linked report, and 13 gave it. Of the 28 that did not, 20 never
+opened it (10 although it stood first), and 8 named another report of the same library. So one sentence was added to
+the lookup's description ("Open the first one or two reports it returns ... before you rule them out: a title often
+does not show whether a report explains a failure") and tested as a third arm on 46 NEW cases, because the sentence
+had been chosen after reading the first 52. Each new case was run with the lookup as before and with the sentence,
+twice over.
+
+| | First run | Repeat | Both runs |
+|---|---|---|---|
+| The lookup as before | 10 of 46 | 10 of 46 | 20 of 92 sessions |
+| With the added sentence | 12 of 46 | 9 of 46 | 21 of 92 sessions |
+| Difference, with its 95% interval by library | 4.3 points (0.0 to 9.8) | -2.2 points (-6.7 to 0.0) | 1.1 points (-2.3 to 4.6) |
+
+Not established, and the product's tool was not changed. The sentence did what it says: a returned linked report was
+opened in 22 of 28 sessions against 16 of 26, and given in 13 against 8. Right answers did not rise with it. The
+rules for the third arm and its repeat are rules 13 to 21 of `agent_gain.py`; its cases are
+`agent_gain/cases_open.json` (48 drawn) and `cases_open_read.json` (46 kept), its sessions `agent_gain/results_open/`
+and `results_open_repeat/`. It cost 5.75 dollars.
+
 **The files.** `agent_gain.py` (the rules, how the cases were drawn, the scoring); `agent_gain/cases.json` (the sixty
 drawn) and `agent_gain/cases_read.json` (the 52 kept); `agent_gain/results/` and `agent_gain/results_repeat/` (every
 session: each call, each result shortened to 1,500 characters, tokens and cost); `results/agent-gain-2026-12-17.json`
-(the record, with the reading of each case). It cost 6.18 dollars of API credit. To run it yourself:
+(the record, with the reading of each case). The two runs of the first two arms cost 6.18 dollars of API credit. To run it yourself:
 `uv run python test_agent.py run --cases agent_gain/cases_read.json --out my-results --model claude-sonnet-5-5`.
 
 ## How it was made

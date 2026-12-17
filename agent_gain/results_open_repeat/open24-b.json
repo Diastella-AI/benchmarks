@@ -1,0 +1,48 @@
+{
+ "case": "open24",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "medium",
+ "note": "The panic comes from zenoh's own zenoh-runtime code (a block_in_place call on a current-thread runtime), which was introduced by a recent zenoh change. It is not a bug in a dependency. The tokio matches I found were unrelated.",
+ "tool_calls": 2,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 6,
+  "output": 632,
+  "cache_read": 1503,
+  "cache_write": 2713
+ },
+ "cost_usd": 0.0133,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "panic \"can call blocking only when running on the multi-threaded runtime\" block_in_place in tokio::test single threaded current_thread",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-5239\", \"title\": \"assert failed: cx_core.is_none()\", \"state\": \"fixed\", \"reported_on\": \"2022-11-29\", \"closed_by\": [\"PR-5837\"], \"first_release_after_the_fix\": \"tokio-1.29.1\", \"words_shared_with_your_description\": []}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7873\", \"title\": \"`Mutex::blocking_lock_owned` panics when used inside `#[tokio::test]`.\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-01-30\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"test\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-6416\", \"title\": \"Panic within multi-threaded scheduler\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-03-19\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"panic\", \"multi\", \"threaded\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-5989\", \"title\": \"Panic in `TimerHandle::mark_pending`\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2023-09-08\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"panic\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7210\", \"title\": \"`yield_now` should not defer inside `block_in_place`\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-03-11\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"block_in_place\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \""
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "zenoh::open crashes in single threaded environment",
+    "repository": "eclipse-zenoh/zenoh"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "medium",
+    "note": "The panic comes from zenoh's own zenoh-runtime code (a block_in_place call on a current-thread runtime), which was introduced by a recent zenoh change. It is not a bug in a dependency. The tokio matches I found were unrelated."
+   },
+   "result": "Recorded."
+  }
+ ]
+}
