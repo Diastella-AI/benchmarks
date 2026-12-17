@@ -1,0 +1,104 @@
+{
+ "case": "open25",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "sveltejs/svelte",
+ "answer_issue": 14532,
+ "confidence": "medium",
+ "note": "Svelte 5.5.2+ emitted spurious reactive_declaration_non_reactive_property runtime warnings for legacy-mode `$:` statements in node_modules libraries. Issue 14532 reports this and was fixed by PR 14663 in svelte 5.11.1. The user's svelte is 5.10.1, which predates the fix. I didn't read the PR itself, and I couldn't search the date-picker-svelte repo because GitHub returned 422.",
+ "tool_calls": 9,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 1402,
+  "cache_read": 17992,
+  "cache_write": 5245
+ },
+ "cost_usd": 0.029,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "reactive_declaration_non_reactive_property",
+    "repository": "sveltejs/svelte"
+   },
+   "result": "[{\"repository\": \"sveltejs/svelte\", \"number\": 14532, \"title\": \"From svelte@5.5.2 a lot of `reactive_declaration_non_reactive_property` warnings\", \"state\": \"closed\", \"opened_on\": \"2024-12-03\"}, {\"repository\": \"sveltejs/svelte\", \"number\": 13811, \"title\": \"Warning: Properties of objects and arrays are not reactive unless in runes mode\", \"state\": \"closed\", \"opened_on\": \"2024-10-23\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "reactive_declaration_non_reactive_property",
+    "repository": "probablykasper/date-picker-svelte"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "sveltejs/svelte",
+    "number": 14532
+   },
+   "result": "{\"title\": \"From svelte@5.5.2 a lot of `reactive_declaration_non_reactive_property` warnings\", \"state\": \"closed\", \"opened_on\": \"2024-12-03\", \"closed_on\": \"2024-12-11\", \"labels\": [], \"text\": \"### Describe the bug\\r\\n\\r\\nFrom svelte@5.5.2 I get a lot (I mean A LOT) of these warnings in browser console:\\r\\n\\r\\n```\\r\\nA `$:` statement (node_modules/\\u200b.pnpm/\\u200bsvelte-select@5.8.3/\\u200bnode_modules/\\u200bsvelte-select/\\u200bSelect.svelte:197:4) read reactive state that was not visible to the compiler. Updates to this state will not cause the statement to re-run. The behaviour of this code will change if you migrate it to runes mode\\r\\n```\\r\\n\\r\\nWe are all waiting for svelte-select to upgrade but in the mean time I would like to not have all these warning in the console which also hide the warnings or real errors.\\r\\n\\r\\n### Reproduction\\r\\n\\r\\nhttps://svelte.dev/playground/hello-world?version=5.5.2#H4sIAAAAAAAACm3LOwvCMBSG4b8SvqUK1e6xFNzcOxqHmp5CID0JyfFG6X-XesHF9eF9J3A3EjQO5H1Qt5B8r1bUO6F-jRKD85ShjxPkEZduAZTfax_jNl_Jy2LnLtM_t4GFWDI06myTi9IYNmLEjTEkUS15sqKGFEZVvK9NflmxM1xXv4frT1s1hlFC6C7Qki40n-Yna4ZePcsAAAA=\\r\\n\\r\\n### Severity\\r\\n\\r\\nblocking an upgrade\", \"first_comments\": [\"I believe this should work:\\r\\n\\r\\n```javascript\\r\\n// svelte.config.js\\r\\n\\r\\ncompileOptions: {\\r\\n    warningFilter: (warning) =>\\r\\n\\t!['reactive_declaration_non_reactive_property'].includes(warning.code)\\r\\n}\\r\\n```\\r\\n\\r\\nFound an example usage in one of the tests: https://github.com/sveltejs/svelt"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "$: statement read reactive state not visible to the compiler warning",
+    "repository": "sveltejs/svelte"
+   },
+   "result": "[{\"repository\": \"sveltejs/svelte\", \"number\": 14532, \"title\": \"From svelte@5.5.2 a lot of `reactive_declaration_non_reactive_property` warnings\", \"state\": \"closed\", \"opened_on\": \"2024-12-03\"}, {\"repository\": \"sveltejs/svelte\", \"number\": 6730, \"title\": \"$: reactive shortcut is not current with multiple sync updates to a writeable store\", \"state\": \"closed\", \"opened_on\": \"2021-09-15\"}, {\"repository\": \"sveltejs/svelte\", \"number\": 9241, \"title\": \"Add a (singular) `$prop` rune\", \"state\": \"closed\", \"opened_on\": \"2023-09-21\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "reactive_declaration_non_reactive_property",
+    "repository": "probablykasper/date-picker-svelte"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "date-picker-svelte svelte 5 warning $: statement",
+    "repository": "probablykasper/date-picker-svelte"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "reactive_declaration_non_reactive_property date-picker-svelte",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "reactive_declaration_non_reactive_property false positive",
+    "repository": "sveltejs/svelte"
+   },
+   "result": "[{\"repository\": \"sveltejs/svelte\", \"number\": 13811, \"title\": \"Warning: Properties of objects and arrays are not reactive unless in runes mode\", \"state\": \"closed\", \"opened_on\": \"2024-10-23\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "svelte reactive_declaration_non_reactive_property warning in date-picker-svelte DateInput.svelte $: statement read reactive state not visible to compiler",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-14532\", \"title\": \"From svelte@5.5.2 a lot of `reactive_declaration_non_reactive_property` warnings\", \"state\": \"fixed\", \"reported_on\": \"2024-12-03\", \"closed_by\": [\"PR-14663\"], \"first_release_after_the_fix\": \"svelte@5.11.1\", \"words_shared_with_your_description\": [\"reactive_declaration_non_reactive_property\"]}, {\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-8082\", \"title\": \"Svelte-ignore doesn't work with reactive-component\", \"state\": \"fixed\", \"reported_on\": \"2022-12-04\", \"closed_by\": [\"PR-8338\"], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"reactive\"]}, {\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-9578\", \"title\": \"Svelte 5: Date object bound to a component not fully reactive\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2023-11-21\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"date\", \"reactive\"]}, {\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-13664\", \"title\": \"migrate: reactive declaration with extra block scope\", \"state\": \"fixed\", \"reported_on\": \"2024-10-18\", \"closed_by\": [\"PR-13675\"], \"first_release_after_the_fix\": \"svelte@5.0.0\", \"words_shared_with_your_description\": [\"reactive\"]}, {\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-12717\", \"title\": \"`SvelteDate` behaving weirdly (reactivity issue)\", \"state\": \"fixed\", \"reported_on\": \"2024-08-03\", \"closed_by\": [\"PR-12738\"], \"first_release_after_the_fix\": \"svelte@4.2.19\", \""
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "sveltejs/svelte",
+    "issue": 14532,
+    "confidence": "medium",
+    "note": "Svelte 5.5.2+ emitted spurious reactive_declaration_non_reactive_property runtime warnings for legacy-mode `$:` statements in node_modules libraries. Issue 14532 reports this and was fixed by PR 14663 in svelte 5.11.1. The user's svelte is 5.10.1, which predates the fix. I didn't read the PR itself, and I couldn't search the date-picker-svelte repo because GitHub returned 422."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "case": "open26",
+ "arm": "c",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "pydantic/pydantic",
+ "answer_issue": 12675,
+ "confidence": "medium",
+ "note": "Uvicorn 0.39 runs each request in a fresh contextvars context. Issue 12675 reports that Pydantic generic models behave differently in an empty contextvars.Context. It says the fix is #12537, which is merged on main. The reporter's CStr code was cut off, so I couldn't confirm it is the same symptom.",
+ "tool_calls": 9,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 14,
+  "output": 1415,
+  "cache_read": 16385,
+  "cache_write": 5814
+ },
+ "cost_usd": 0.0304,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Uvicorn >=0.39 causes Pydantic generic models to fail validation; works when run directly in Python",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-13022\", \"title\": \"Segmentation fault off the main thread on musl Linux with uv-installed Python\", \"state\": \"fixed\", \"reported_on\": \"2026-04-03\", \"closed_by\": [\"PR-13064\"], \"first_release_after_the_fix\": \"v2.13.0\", \"words_shared_with_your_description\": [\"python\"]}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12915\", \"title\": \"Unexpected assertion error when a TypeAdapter is used with a TypedDict for python 3.14 on Macos\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-03-12\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"python\"]}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12245\", \"title\": \"Overloading `__init__` disables `strict=True` in model validate\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-09-12\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12337\", \"title\": \"false-positive warning \\\"Parameter unfilled\\\".\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-10-07\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-13158\", \"title\": \"Mypy pluging not checking arg-type error on BaseModel inherited class\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-05-06\", \"closed_by\": [], \"first_release_after_th"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Uvicorn 0.39 Pydantic generic models fail validation",
+    "repository": "encode/uvicorn"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Pydantic generic models validation fails under Uvicorn",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "[{\"repository\": \"pydantic/pydantic\", \"number\": 6768, \"title\": \"Very slow (FastAPI) application startup after using V2 due to `_core_utils.py:walk`\", \"state\": \"closed\", \"opened_on\": \"2023-07-20\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 1421, \"title\": \"Validation: preserve invalid data\", \"state\": \"closed\", \"opened_on\": \"2020-04-23\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Uvicorn Pydantic generic models fail validation",
+    "repository": "Kludex/uvicorn"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "uvicorn 0.39 generic model CStr",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "0.39 breaks import module sys.modules",
+    "repository": "Kludex/uvicorn"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "uvicorn generic model",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "[{\"repository\": \"pydantic/pydantic\", \"number\": 12863, \"title\": \"Releasing GIL during model_validate / model_dump\", \"state\": \"open\", \"opened_on\": \"2026-02-26\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 6994, \"title\": \"Unable to parameterize a partially parameterized type alias with a Pydantic model\", \"state\": \"open\", \"opened_on\": \"2023-08-02\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 9514, \"title\": \"Random fails in field serialization\", \"state\": \"open\", \"opened_on\": \"2024-05-28\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 12282, \"title\": \"[bug] TypeError: 'MockValSer' object cannot be converted to 'SchemaSerializer'\", \"state\": \"closed\", \"opened_on\": \"2025-09-26\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 12675, \"title\": \"`model_dump()` produces different results when run in empty `contextvars.Context()` - fields missing from generic union members\", \"state\": \"closed\", \"opened_on\": \"2026-01-07\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 12512, \"title\": \"Pydantic >= 2.11 inompability with fastapi\", \"state\": \"closed\", \"opened_on\": \"2025-11-10\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 6768, \"title\": \"Very slow (FastAPI) application startup after using V2 due to `_core_utils.py:walk`\", \"state\": \"closed\", \"opened_on\": \"2023-07-20\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 4489, \"title\": \"Optional HttpUrl with alias\", \"state\": \"closed\", \"opened_on\": \"2022-09-06\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "uvicorn 0.39 pydantic",
+    "repository": "fastapi/fastapi"
+   },
+   "result": "[{\"repository\": \"fastapi/fastapi\", \"number\": 4177, \"title\": \"TypeError: 'module' object is not callable when importing module through __init__.py\", \"state\": \"closed\", \"opened_on\": \"2021-11-16\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "pydantic/pydantic",
+    "number": 12675
+   },
+   "result": "{\"title\": \"`model_dump()` produces different results when run in empty `contextvars.Context()` - fields missing from generic union members\", \"state\": \"closed\", \"opened_on\": \"2026-01-07\", \"closed_on\": \"2026-01-07\", \"labels\": [\"bug V2\", \"topic-generics\", \"pending\"], \"text\": \"### Initial Checks\\n\\n- [x] I confirm that I'm using Pydantic V2\\n\\n### Description\\n\\nThe result of `model_dump()` depends on the `contextvars` context in which it's executed. When a model containing a union of a base class and a generic subclass is serialized in an empty `contextvars.Context()`, fields from the generic subclass are silently dropped.\\nThis appears to be caused by schema/validator caching in contextvars. When running in a fresh context, the cached schema is unavailable and the regenerated schema incorrectly resolves the union to the base class instead of the generic subclass.\\n\\nWe discovered this issue after uvicorn 0.39.0 changed to [set up fresh contextvars for each request](https://github.com/encode/uvicorn/commit/d94bf28743de545d2d4b150f022203a5178cb705). This causes FastAPI/Starlette applications to suddenly produce incomplete JSON responses after upgrading uvicorn, with fields silently missing from serialized models.\\n\\n### Example Code\\n\\n```Python\\nimport contextvars\\nfrom pydantic import BaseModel\\n\\n\\nclass Base(BaseModel):\\n    name: str\\n\\n\\nclass Generic[T](Base):\\n    items: list[T]\\n\\n\\nclass Parent(BaseModel):\\n    child: Base | Generic[int]\\n\\n\\ndef test():\\n    return Par"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "pydantic/pydantic",
+    "issue": 12675,
+    "confidence": "medium",
+    "note": "Uvicorn 0.39 runs each request in a fresh contextvars context. Issue 12675 reports that Pydantic generic models behave differently in an empty contextvars.Context. It says the fix is #12537, which is merged on main. The reporter's CStr code was cut off, so I couldn't confirm it is the same symptom."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

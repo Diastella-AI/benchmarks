@@ -1,0 +1,144 @@
+{
+ "case": "open43",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I couldn't find an upstream bug report that matches this failure. The known-bugs lookup returned an HTTP error. Searches of grpc-dotnet, grpc/grpc and dotnet/runtime found nothing close. The nearest hits were dotnet/runtime #1511 (HTTP2 bidirectional content support) and #96223 (HttpClient deadlock with AllowDuplex). I read neither, so I'm not naming either one.",
+ "tool_calls": 12,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 18,
+  "output": 1856,
+  "cache_read": 21367,
+  "cache_write": 5054
+ },
+ "cost_usd": 0.0334,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "deadlock bidirectional streaming large requests",
+    "repository": "grpc/grpc-dotnet"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Possible deadlock with bidirectional streaming in .NET grpc, writing several dozens of big requests (35kb) to request stream, producer faster than consumer",
+    "libraries": null
+   },
+   "result": "The lookup could not be asked: HTTPError"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "bidirectional streaming deadlock",
+    "repository": "grpc/grpc-dotnet"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Possible deadlock with bidirectional streaming",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"syncliteio/SyncLite\", \"number\": 107, \"title\": \"synclite-logger-rust: Bidirectional replication support\", \"state\": \"open\", \"opened_on\": \"2026-07-20\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 4674, \"title\": \"tokio::io::copy_bidirectional can return with Error on MacOS\", \"state\": \"open\", \"opened_on\": \"2022-05-10\"}, {\"repository\": \"dotnet/runtime\", \"number\": 1511, \"title\": \"HTTP2: Support bidirectional content\", \"state\": \"open\", \"opened_on\": \"2019-06-14\"}, {\"repository\": \"hyperium/h2\", \"number\": 975, \"title\": \"Connection deadlock under bidirectional bulk data: both peers stop reading while a PONG/PING/SETTINGS write is pending (poll_ready gates poll_next)\", \"state\": \"open\", \"opened_on\": \"2026-10-08\"}, {\"repository\": \"dk-code-factory/agent-workflow\", \"number\": 492, \"title\": \"Epic: Add a full Node.js workflow runtime and Claude-style JavaScript SDK\", \"state\": \"open\", \"opened_on\": \"2026-12-09\"}, {\"repository\": \"LMhdez/zapfast-legacy\", \"number\": 4, \"title\": \"AGY-FINAL-01 rev2 \\u2014 full offline implementation and hardening before physical acceptance\", \"state\": \"open\", \"opened_on\": \"2026-12-05\"}, {\"repository\": \"deepseek-ai/DeepSeek-V3\", \"number\": 1809, \"title\": \"[Amoeba Protocol Research Report] Clinical Pathology & Telemetry Registry (Jan\\u2013Dec 2026) \\u2014 Continuity from #1437, #1460, and #1494: Causal Separation Across Mod\", \"state\": \"open\", \"opened_on\": \"2026-12-06\"}, {\"repository\": \"fullstorydev/grpcurl\", \"number\": 189, \"title\": \"No EOS sent for ServerRe"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "HTTP/2 deadlock flow control stream large requests slow consumer",
+    "repository": "dotnet/runtime"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "deadlock bidirectional streaming client write",
+    "repository": "grpc/grpc"
+   },
+   "result": "[{\"repository\": \"grpc/grpc\", \"number\": 42125, \"title\": \"[Python] aio: channel.close() leaks C-core TCP subchannel connections when a reader task is cancelled concurrently (bidi streaming)\", \"state\": \"open\", \"opened_on\": \"2026-04-15\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "gRPC streaming hang deadlock Kestrel HTTP/2 flow control",
+    "repository": "dotnet/aspnetcore"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "grpc deadlock streaming",
+    "repository": "grpc/grpc-dotnet"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "deadlock",
+    "repository": "grpc/grpc-dotnet"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "HTTP2 stream deadlock",
+    "repository": "dotnet/runtime"
+   },
+   "result": "[{\"repository\": \"dotnet/runtime\", \"number\": 1511, \"title\": \"HTTP2: Support bidirectional content\", \"state\": \"open\", \"opened_on\": \"2019-06-14\"}, {\"repository\": \"dotnet/runtime\", \"number\": 115611, \"title\": \"HttpClient ObjectDisposed after SDK upgrade from 34.0.95 -> 34.0.113\", \"state\": \"closed\", \"opened_on\": \"2024-06-18\"}, {\"repository\": \"dotnet/runtime\", \"number\": 96223, \"title\": \"HttpClient: Deadlock in `SendAsync` when `AllowDuplex` is true under specific conditions\", \"state\": \"closed\", \"opened_on\": \"2023-12-20\"}, {\"repository\": \"dotnet/runtime\", \"number\": 73097, \"title\": \"Http2Connection over async NamedPipe transport hangs when writing preface when Server is waiting for the client to Synchronize.\", \"state\": \"closed\", \"opened_on\": \"2022-07-30\"}, {\"repository\": \"dotnet/runtime\", \"number\": 49346, \"title\": \"SslStream delayed client certificate negotiation\", \"state\": \"closed\", \"opened_on\": \"2021-03-09\"}, {\"repository\": \"dotnet/runtime\", \"number\": 39608, \"title\": \"HTTP2: Hang when concurrent calls with cancellation\", \"state\": \"closed\", \"opened_on\": \"2020-07-19\"}, {\"repository\": \"dotnet/runtime\", \"number\": 30134, \"title\": \"HTTP2: Does the user need to Flush on the request stream to guarantee that request data is sent?\", \"state\": \"closed\", \"opened_on\": \"2019-07-03\"}, {\"repository\": \"dotnet/runtime\", \"number\": 30742, \"title\": \"34 System.Net.Http.Functional tests are timing out on arm64\", \"state\": \"closed\", \"opened_on\": \"2019-09-02\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Possible deadlock with bidirectional streaming .NET",
+    "repository": "grpc/grpc"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "C# streaming WriteAsync hangs flow control",
+    "repository": "grpc/grpc"
+   },
+   "result": "[{\"repository\": \"grpc/grpc\", \"number\": 24427, \"title\": \"Unity crash-hangs on Play mode exit after gRPC client ends/interrupts/cancels streams.\", \"state\": \"closed\", \"opened_on\": \"2020-10-15\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "deadlock streaming C#",
+    "repository": "grpc/grpc"
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "bidirectional streaming hangs when client sends faster than server reads",
+    "repository": null
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I couldn't find an upstream bug report that matches this failure. The known-bugs lookup returned an HTTP error. Searches of grpc-dotnet, grpc/grpc and dotnet/runtime found nothing close. The nearest hits were dotnet/runtime #1511 (HTTP2 bidirectional content support) and #96223 (HttpClient deadlock with AllowDuplex). I read neither, so I'm not naming either one."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

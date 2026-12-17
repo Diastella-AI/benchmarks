@@ -1,0 +1,56 @@
+{
+ "case": "open23",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "sveltejs/svelte",
+ "answer_issue": 6561,
+ "confidence": "high",
+ "note": "Issue 6561 has the same description: a keyed each block, sorted, with conditionally rendered divs out of order, seen only with Vite and vite-plugin-svelte. The cause was the `hydratable: true` compiler option, and it was fixed in PR 6602.",
+ "tool_calls": 3,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 8,
+  "output": 653,
+  "cache_read": 4158,
+  "cache_write": 4596
+ },
+ "cost_usd": 0.0185,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "keyed each block sorting messes up DOM conditionally rendered elements out of order vite",
+    "repository": "sveltejs/svelte"
+   },
+   "result": "[{\"repository\": \"sveltejs/svelte\", \"number\": 6561, \"title\": \"Starting with v3.39.0 sorting a keyed each block messes up the DOM\", \"state\": \"closed\", \"opened_on\": \"2021-07-23\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Sorting a keyed each block messes up the DOM; div elements within items displayed out of order for conditionally rendered elements, only with Vite and vite-plugin-svelte",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-6561\", \"title\": \"Starting with v3.39.0 sorting a keyed each block messes up the DOM\", \"state\": \"fixed\", \"reported_on\": \"2021-07-23\", \"closed_by\": [\"PR-6602\"], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"sorting\", \"keyed\", \"each\", \"block\", \"messes\", \"dom\"]}, {\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-12193\", \"title\": \"Svelte 5: non-keyed each blocks do not retain text direction in elements with `dir=\\\"auto\\\"` \", \"state\": \"fixed\", \"reported_on\": \"2024-06-26\", \"closed_by\": [\"PR-12204\"], \"first_release_after_the_fix\": \"svelte@4.2.19\", \"words_shared_with_your_description\": [\"keyed\", \"each\", \"elements\"]}, {\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-11232\", \"title\": \"Svelte 5: `{#each expression as name (key)}` behaves differently than Svelte 4\", \"state\": \"fixed\", \"reported_on\": \"2024-04-18\", \"closed_by\": [\"PR-11254\"], \"first_release_after_the_fix\": \"svelte@4.2.16\", \"words_shared_with_your_description\": [\"each\"]}, {\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-12417\", \"title\": \"Svelte 5: HMR breaks with conditional rendering within {#if} blocks\", \"state\": \"fixed\", \"reported_on\": \"2024-07-12\", \"closed_by\": [\"PR-12575\"], \"first_release_after_the_fix\": \"svelte@4.2.19\", \"words_shared_with_your_description\": [\"within\"]}, {\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-6444\", \"title\": \"There is a problem with keyed each.\", \"state\": \"fixed\", \"reported_on\": \"2021-06-25\", \"closed_by\": [\"PR"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "sveltejs/svelte",
+    "number": 6561
+   },
+   "result": "{\"title\": \"Starting with v3.39.0 sorting a keyed each block messes up the DOM\", \"state\": \"closed\", \"opened_on\": \"2021-07-23\", \"closed_on\": \"2021-08-04\", \"labels\": [], \"text\": \"### Describe the bug\\n\\nI have a keyed each block displaying items. These items can sorted by two different criterias, whenever I resort the items, the DOM of the individual items is changed in a strange way. Div elements within the items are displayed out of order.\\r\\n\\r\\nThis works fine up to version 3.38.3, and starts failing with 3.39.0. It also fails with versions 3.40.0 and 3.40.1.\\n\\n### Reproduction\\n\\nI'm attaching some screenshots. Here you can see the code as it's seen on the IDE, and then how it's shown on the browser dev tools. Notice how in the browser `metrics__title` is shown last, while in the IDE it's the first element within an item.\\r\\n<img width=\\\"752\\\" alt=\\\"Screen Shot 2021-07-23 at 00 31 22\\\" src=\\\"https://user-images.githubusercontent.com/2463995/126734737-bb78d439-0812-45a9-bb09-4be467512ae2.png\\\">\\r\\n<img width=\\\"568\\\" alt=\\\"Screen Shot 2021-07-23 at 00 32 15\\\" src=\\\"https://user-images.githubusercontent.com/2463995/126734745-1099c7e1-a285-4ed9-ba7e-c4c14ce920af.png\\\">\\r\\n\\r\\nI haven't been been able to reproduce this on the REPL, but here's one that is as close as I could with a simple example: https://svelte.dev/repl/6ef13760c89f4fd7af060d0312ca1a71?version=3.40.1\\r\\n\\r\\nI know this is not ideal, but maybe since I can pin point this to a specific version, it can help narrow "
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "sveltejs/svelte",
+    "issue": 6561,
+    "confidence": "high",
+    "note": "Issue 6561 has the same description: a keyed each block, sorted, with conditionally rendered divs out of order, seen only with Vite and vite-plugin-svelte. The cause was the `hydratable: true` compiler option, and it was fixed in PR 6602."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

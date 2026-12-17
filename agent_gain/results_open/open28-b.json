@@ -1,0 +1,72 @@
+{
+ "case": "open28",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "cloudflare/cloudflared",
+ "answer_issue": 540,
+ "confidence": "medium",
+ "note": "cloudflared issue 540 describes the same Pi-hole + traefik + cloudflared setup. cloudflared returns an empty, TC-bit-set reply over TCP, which breaks DNSSEC validation. This matches the dig output \"Truncated, retrying in TCP mode\" followed by an end-of-file error. It links to the Pi-hole FTL issue 1263 and is still open.",
+ "tool_calls": 5,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 10,
+  "output": 864,
+  "cache_read": 7116,
+  "cache_write": 4010
+ },
+ "cost_usd": 0.0194,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "DNSSEC query with truncated response, retrying in TCP mode, communications error end of file, cloudflared upstream, dnsmasq",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"traefik/traefik\", \"report\": \"ISSUE-13697\", \"title\": \"DNS01 challenge not working after version 3.7.6+\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-08-16\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"caddyserver/caddy\", \"report\": \"ISSUE-7845\", \"title\": \"Caddy doesn't forward truncated responses\", \"state\": \"fixed\", \"reported_on\": \"2026-06-28\", \"closed_by\": [\"PR-7849\"], \"first_release_after_the_fix\": \"v2.11.6\", \"words_shared_with_your_description\": [\"truncated\"]}, {\"library\": \"caddyserver/caddy\", \"report\": \"ISSUE-5412\", \"title\": \"HTTP 520 Origin Error on Headscale behind Caddy behind Cloudflare\", \"state\": \"fixed\", \"reported_on\": \"2023-03-02\", \"closed_by\": [\"PR-5419\"], \"first_release_after_the_fix\": \"v2.7.3\", \"words_shared_with_your_description\": []}, {\"library\": \"traefik/traefik\", \"report\": \"ISSUE-11245\", \"title\": \"Error while Peeking first byte\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-10-31\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"traefik/traefik\", \"report\": \"ISSUE-13015\", \"title\": \"500 \\\"Internal Server Error\\\" on empty-body (chunked) responses when ingress-nginx provider auto-attaches the Buffering middleware\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-04-21\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\""
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "careers.intuitive.com DNSSEC cloudflared truncated",
+    "repository": "pi-hole/FTL"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "DNSSEC truncated TCP end of file large response",
+    "repository": "pi-hole/FTL"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "cloudflared proxy-dns DNSSEC truncated TCP",
+    "repository": "cloudflare/cloudflared"
+   },
+   "result": "[{\"repository\": \"cloudflare/cloudflared\", \"number\": 540, \"title\": \"Truncated TCP response\", \"state\": \"open\", \"opened_on\": \"2021-12-31\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "cloudflare/cloudflared",
+    "number": 540
+   },
+   "result": "{\"title\": \"Truncated TCP response\", \"state\": \"open\", \"opened_on\": \"2021-12-31\", \"closed_on\": null, \"labels\": [], \"text\": \"We've been troubleshooting a misbehaving `Pi-hole <---> traefik <---> cloudflared` system [here](https://github.com/pi-hole/FTL/issues/1263) and found that `cloudflared` is misbehaving ultimately leading to a failure in DNSSEC validation for domain `bit.ly` inside Pi-hole.\\r\\n\\r\\nShort summary: When issuing\\r\\n```\\r\\ndig @127.0.0.1 -p 5811 +tcp +dnssec DNSKEY ly\\r\\n```\\r\\nwhere `5811` is the port on which `cloudflared` is listening with \\r\\n```\\r\\nproxy-dns --address 0.0.0.0 --port 5811 --max-upstream-conns 1 --upstream https://dns11.quad9.net/dns-query\\r\\n```\\r\\nwe receive an **empty reply** with the **TC bit set**:\\r\\n```\\r\\n; <<>> DiG 9.16.1-Ubuntu <<>> @127.0.0.1 -p 5811 +tcp +dnssec DNSKEY ly\\r\\n; (1 server found)\\r\\n;; global options: +cmd\\r\\n;; Got answer:\\r\\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 12205\\r\\n;; flags: qr tc rd ra ad; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\\r\\n[...]\\r\\n```\\r\\n(see **`tc`** in `flags: qr tc rd ra ad`). Querying DNS servers such as `1.1.1.1` or `9.9.9.9` with the exact same `dig` command works as expected.\\r\\n\\r\\nI recorded a pcap from the `dig` command above for easy troubleshooting: [pihole-traefik-udp-bug_cloudflared_1_2.zip](https://github.com/cloudflare/cloudflared/files/7796461/pihole-traefik-udp-bug_cloudflared_1_2.zip)\\r\\n\\r\\n![Screenshot from 2021-12-31 16-01-39](https://user-images.githubu"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "cloudflare/cloudflared",
+    "issue": 540,
+    "confidence": "medium",
+    "note": "cloudflared issue 540 describes the same Pi-hole + traefik + cloudflared setup. cloudflared returns an empty, TC-bit-set reply over TCP, which breaks DNSSEC validation. This matches the dig output \"Truncated, retrying in TCP mode\" followed by an end-of-file error. It links to the Pi-hole FTL issue 1263 and is still open."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

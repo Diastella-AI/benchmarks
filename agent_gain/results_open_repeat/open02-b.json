@@ -1,0 +1,139 @@
+{
+ "case": "open02",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I couldn't find a matching report. The searches returned nothing relevant in encode/httpcore or encode/httpx. The closest candidate was httpx 2047, which I read, and it is a different problem: a ValueError when the client is closed during concurrent requests. I did not read any of the other candidates, so I'm answering none.",
+ "tool_calls": 12,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 20,
+  "output": 1807,
+  "cache_read": 31466,
+  "cache_write": 8253
+ },
+ "cost_usd": 0.0419,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Request errors on overloaded systems may poison the connection pool",
+    "repository": "encode/httpcore"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "poison connection pool overloaded",
+    "repository": "encode/httpx"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "connection pool unable to serve requests race condition",
+    "repository": "encode/httpcore"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Request errors on overloaded systems may poison the connection pool; httpcore 0.14.7 race condition pool unable to serve requests",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"encode/httpx\", \"report\": \"ISSUE-2047\", \"title\": \"Potential ValueError when used with high number of concurrent coros\", \"state\": \"fixed\", \"reported_on\": \"2022-01-26\", \"closed_by\": [\"PR-491\"], \"first_release_after_the_fix\": \"0.23.0\", \"words_shared_with_your_description\": []}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-2073\", \"title\": \"Specified timeout not enforced (using a proxy)\", \"state\": \"fixed\", \"reported_on\": \"2022-02-09\", \"closed_by\": [\"PR-506\"], \"first_release_after_the_fix\": \"0.23.0\", \"words_shared_with_your_description\": []}, {\"library\": \"sqlalchemy/sqlalchemy\", \"report\": \"ISSUE-13241\", \"title\": \"Asyncpg: InternalClientError from mid-transaction session termination returns corrupted connections to the pool\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-04-17\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"pool\"]}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-229\", \"title\": \"ConnectionPool not releasing semaphore\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2019-08-17\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-1461\", \"title\": \"Pool connection may not be closed correctly in AsyncClient when cancelling the request\", \"state\": \"fixed\", \"reported_on\": \"2021-02-08\", \"closed_by\": [\"PR-305\"], \"first_release_after_the_fix\": \"0.18.0\", \"words_shared_with_your_description\": [\"re"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "poison connection pool",
+    "repository": "encode/httpcore"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "encode/httpx",
+    "number": 2047
+   },
+   "result": "{\"title\": \"Potential ValueError when used with high number of concurrent coros\", \"state\": \"closed\", \"opened_on\": \"2022-01-26\", \"closed_on\": \"2022-01-31\", \"labels\": [\"bug\"], \"text\": \"Escalating discussion #2043 into an issue. Doesn't currently have a reproducible example, but we've got a confirmation on it, so.\\r\\n\\r\\n### Discussed in https://github.com/encode/httpx/discussions/2043\\r\\n\\r\\n<div type='discussions-op-text'>\\r\\n\\r\\n<sup>Originally posted by **pssolanki111** January 22, 2022</sup>\\r\\nI came across this exception when I make the request to an API and after a bit of digging on my end, this *might* be a potential issue in the lib.\\r\\n\\r\\nto start, here is the exception traceback as recorded\\r\\n```py\\r\\nTraceback (most recent call last):\\r\\n  File \\\"/home/pssolanki/projects/tests/lib_test/test.py\\\", line 86, in get_market_cap\\r\\n    response = await self.ref_client.get_ticker_details_v3(stock, date)\\r\\n  File \\\"/home/pssolanki/projects/openSource/polygon/polygon/reference_apis/reference_api.py\\\", line 875, in get_ticker_details_v3\\r\\n    _res = await self._get_response(_path, params=_data)\\r\\n  File \\\"/home/pssolanki/projects/openSource/polygon/polygon/base_client.py\\\", line 240, in _get_response\\r\\n    _res = await self.session.request('GET', self.BASE + path, params=params)\\r\\n  File \\\"/home/pssolanki/projects/tests/lib_test/venv/lib/python3.8/site-packages/httpx/_client.py\\\", line 1513, in request\\r\\n    return await self.send(request, auth=auth, follow_redirects=f"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "pool unable to serve requests 0.14.7 race condition connection",
+    "repository": "encode/httpcore"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "overloaded systems connection pool",
+    "repository": "encode/httpcore"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "connection pool",
+    "repository": "encode/httpcore"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "poison",
+    "repository": "encode/httpcore"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Request errors on overloaded systems may poison the connection pool",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"openai/codex\", \"number\": 64618, \"title\": \"[Windows][Codex Desktop] Repeated capacity errors and server-directed 329\\u2013359s retry delays despite available Plus quota, reproduced over native HTTP/SSE\", \"state\": \"open\", \"opened_on\": \"2026-11-29\"}, {\"repository\": \"CGProductionHouse/CG-Dynamics\", \"number\": 381, \"title\": \"CG Systems Supervisor live report\", \"state\": \"open\", \"opened_on\": \"2026-09-16\"}, {\"repository\": \"KEYFLOWOS/KEYFLOWOS\", \"number\": 153, \"title\": \"KF-RD-GENAI-STACK-2026-001 \\u2014 Converged AI systems R&D\", \"state\": \"open\", \"opened_on\": \"2026-10-05\"}, {\"repository\": \"markgoodbody-bit/COM\", \"number\": 74, \"title\": \"OPEN HORIZON \\u2014 underexplored territory for a better future \\u2014 2026-08-31\", \"state\": \"open\", \"opened_on\": \"2026-08-31\"}, {\"repository\": \"SymoHTL/Kurz\", \"number\": 39, \"title\": \"Review findings left open by the three-round cap\", \"state\": \"open\", \"opened_on\": \"2026-10-21\"}, {\"repository\": \"kvnloo/fleet-runner\", \"number\": 2, \"title\": \"Red/green requests\", \"state\": \"open\", \"opened_on\": \"2026-11-11\"}, {\"repository\": \"SymoHTL/Kurz\", \"number\": 19, \"title\": \"Low findings of the automated review\", \"state\": \"open\", \"opened_on\": \"2026-10-03\"}, {\"repository\": \"Benjamin-Kirby-Tennyson/polarimeter\", \"number\": 1, \"title\": \"ChatGPT-Codex handoff: hardware context received and integration audit\", \"state\": \"open\", \"opened_on\": \"2026-11-27\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "connection pool stuck forever after exception in sync client, connection stays in pool as unavailable, requests hang PoolTimeout, httpcore 0.14.7",
+    "libraries": [
+     "encode/httpcore",
+     "encode/httpx"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"encode/httpx\", \"report\": \"ISSUE-2073\", \"title\": \"Specified timeout not enforced (using a proxy)\", \"state\": \"fixed\", \"reported_on\": \"2022-02-09\", \"closed_by\": [\"PR-506\"], \"first_release_after_the_fix\": \"0.23.0\", \"words_shared_with_your_description\": []}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-1461\", \"title\": \"Pool connection may not be closed correctly in AsyncClient when cancelling the request\", \"state\": \"fixed\", \"reported_on\": \"2021-02-08\", \"closed_by\": [\"PR-305\"], \"first_release_after_the_fix\": \"0.18.0\", \"words_shared_with_your_description\": [\"connection\", \"pool\"]}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-2047\", \"title\": \"Potential ValueError when used with high number of concurrent coros\", \"state\": \"fixed\", \"reported_on\": \"2022-01-26\", \"closed_by\": [\"PR-491\"], \"first_release_after_the_fix\": \"0.23.0\", \"words_shared_with_your_description\": []}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-1315\", \"title\": \"Async client does not close underlying stream thus leaving connection active which leads to hitting pool limit\", \"state\": \"fixed\", \"reported_on\": \"2020-09-23\", \"closed_by\": [\"PR-1316\"], \"first_release_after_the_fix\": \"0.15.3\", \"words_shared_with_your_description\": [\"connection\", \"pool\", \"client\"]}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-1171\", \"title\": \"PoolTimeout when num tasks in asyncio.gather() exceeds client max_connections\", \"state\": \"fixed\", \"reported_on\": \"2020-08-11\", \"closed_by\": [\"PR-880\"], \"first_release_after_the_fix\""
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "PoolTimeout after exception",
+    "repository": "encode/httpcore"
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I couldn't find a matching report. The searches returned nothing relevant in encode/httpcore or encode/httpx. The closest candidate was httpx 2047, which I read, and it is a different problem: a ValueError when the client is closed during concurrent requests. I did not read any of the other candidates, so I'm answering none."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "case": "open26",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no existing upstream report that matches. The closest search hits were pydantic #12942, which is about bounded TypeVars, and #13520, which is about generic parametrization after `__annotations__` is read. I read #12942 and it doesn't match. I couldn't read #13520, so I'm not naming it.",
+ "tool_calls": 12,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 1862,
+  "cache_read": 25072,
+  "cache_write": 7835
+ },
+ "cost_usd": 0.0407,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Uvicorn 0.39 Pydantic generic models fail validation",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"engraamirkhan/goldbot\", \"number\": 34, \"title\": \"Progress 2026-10-01: data pull fixed, typed pydantic stack, CI split into gated jobs\", \"state\": \"open\", \"opened_on\": \"2026-10-01\"}, {\"repository\": \"noonghunna/club-3090\", \"number\": 1526, \"title\": \"[bench] 2x 5090 + DDR4 3200 / 3975x TR / sglang thinkingcap38-27b dual-fast (MTP)\", \"state\": \"open\", \"opened_on\": \"2026-10-02\"}, {\"repository\": \"marin-community/marin\", \"number\": 13183, \"title\": \"Trace audit of the mini eval suite: where limits, the harness or the grader decide the score\", \"state\": \"open\", \"opened_on\": \"2026-12-11\"}, {\"repository\": \"A-iCan/AiCan_2.0\", \"number\": 2398, \"title\": \"TEAM BUS v2 - Single Source of Truth\", \"state\": \"open\", \"opened_on\": \"2025-11-20\"}, {\"repository\": \"yalexie1/leto\", \"number\": 1, \"title\": \"Message Board\", \"state\": \"open\", \"opened_on\": \"2026-11-13\"}, {\"repository\": \"bingxche/sglang-ci-bot\", \"number\": 249, \"title\": \"[CI Monitor] Daily Report - 2026-10-27\", \"state\": \"open\", \"opened_on\": \"2026-10-27\"}, {\"repository\": \"jjgao/aibi\", \"number\": 19, \"title\": \"M4: Oncology pack\", \"state\": \"open\", \"opened_on\": \"2026-09-24\"}, {\"repository\": \"bingxche/sglang-ci-bot\", \"number\": 252, \"title\": \"[CI Monitor] Daily Report - 2026-10-28\", \"state\": \"open\", \"opened_on\": \"2026-10-28\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Uvicorn >=0.39 causes Pydantic generic models to fail validation, works in direct Python",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12915\", \"title\": \"Unexpected assertion error when a TypeAdapter is used with a TypedDict for python 3.14 on Macos\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-03-12\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"python\"]}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12245\", \"title\": \"Overloading `__init__` disables `strict=True` in model validate\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-09-12\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12562\", \"title\": \"Protobuf structs cannot be passed to model_validate in 2.12.4\", \"state\": \"open\", \"reported_on\": \"2025-11-21\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-13022\", \"title\": \"Segmentation fault off the main thread on musl Linux with uv-installed Python\", \"state\": \"fixed\", \"reported_on\": \"2026-04-03\", \"closed_by\": [\"PR-13064\"], \"first_release_after_the_fix\": \"v2.13.0\", \"words_shared_with_your_description\": [\"python\"]}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12101\", \"title\": \"`RootModel[BaseModel].model_validate(arbitrary_dict)` should (probably) not succeed but it does\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-07-29\", \"closed_by\": [], \"firs"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Uvicorn generic model validation fails under uvicorn works directly",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "[{\"repository\": \"pydantic/pydantic\", \"number\": 6768, \"title\": \"Very slow (FastAPI) application startup after using V2 due to `_core_utils.py:walk`\", \"state\": \"closed\", \"opened_on\": \"2023-07-20\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "pydantic generic model validation 0.39",
+    "repository": "Kludex/uvicorn"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Uvicorn causes Pydantic generic models to fail validation",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "[{\"repository\": \"pydantic/pydantic\", \"number\": 6994, \"title\": \"Unable to parameterize a partially parameterized type alias with a Pydantic model\", \"state\": \"open\", \"opened_on\": \"2023-08-02\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 6768, \"title\": \"Very slow (FastAPI) application startup after using V2 due to `_core_utils.py:walk`\", \"state\": \"closed\", \"opened_on\": \"2023-07-20\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "uvicorn 0.39 pydantic",
+    "repository": "Kludex/uvicorn"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "uvicorn 0.39 pydantic generic",
+    "repository": "encode/uvicorn"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "pydantic generic validation fails uvicorn",
+    "repository": "Kludex/uvicorn"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "generic model uvicorn 0.39 validation error instance of",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "generic model parametrized TypeVar validation fails when run under uvicorn, works in plain python",
+    "libraries": [
+     "pydantic/pydantic",
+     "kludex/uvicorn",
+     "fastapi/fastapi"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12942\", \"title\": \"Generic model with bounded type fails validation\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-03-20\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"generic\", \"model\", \"validation\"]}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-13520\", \"title\": \"Generic model parametrization drops field defaults and typevar substitution after `__annotations__` is read on a metaclass (Python <= 3.13)\", \"state\": \"fixed\", \"reported_on\": \"2026-07-27\", \"closed_by\": [\"PR-13521\"], \"first_release_after_the_fix\": \"v2.13.5\", \"words_shared_with_your_description\": [\"generic\", \"model\", \"typevar\", \"python\"]}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-14064\", \"title\": \"`typing.Self` in a parametrized generic dataclass now fails schema generation\", \"state\": \"fixed\", \"reported_on\": \"2026-10-23\", \"closed_by\": [\"PR-14065\"], \"first_release_after_the_fix\": \"v2.14.2\", \"words_shared_with_your_description\": [\"generic\", \"parametrized\"]}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12562\", \"title\": \"Protobuf structs cannot be passed to model_validate in 2.12.4\", \"state\": \"open\", \"reported_on\": \"2025-11-21\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-13991\", \"title\": \"Parametrized generic models no longer resolvable by `__module__`/`__qualname__` (pickle"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "uvicorn generic models validation",
+    "repository": "fastapi/fastapi"
+   },
+   "result": "[{\"repository\": \"fastapi/fastapi\", \"number\": 754, \"title\": \"First-class session support in FastAPI\", \"state\": \"closed\", \"opened_on\": \"2019-11-29\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 383, \"title\": \"openapi.json fails to be generated for nested models\", \"state\": \"closed\", \"opened_on\": \"2019-07-12\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 361, \"title\": \"When i try to response a sqlalchemy model then i get ValidationError\", \"state\": \"closed\", \"opened_on\": \"2019-07-02\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 1369, \"title\": \"FastAPI doesn't return router result list when using asyncpg\", \"state\": \"closed\", \"opened_on\": \"2020-05-04\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 2387, \"title\": \"multipart/form-data: Unable to parse complex types in a request form\", \"state\": \"closed\", \"opened_on\": \"2020-11-20\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 270, \"title\": \"Are there plans to make class-based-views a first-class feature?\", \"state\": \"closed\", \"opened_on\": \"2019-05-29\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 521, \"title\": \"msgpack response if client asks for application/x-msgpack\", \"state\": \"closed\", \"opened_on\": \"2019-09-11\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "pydantic/pydantic",
+    "number": 12942
+   },
+   "result": "{\"title\": \"Generic model with bounded type fails validation\", \"state\": \"closed\", \"opened_on\": \"2026-03-20\", \"closed_on\": \"2026-03-20\", \"labels\": [\"bug V2\", \"topic-generics\", \"pending\"], \"text\": \"### Initial Checks\\n\\n- [x] I confirm that I'm using Pydantic V2\\n\\n### Description\\n\\nAlready reported in #7308 with a slightly different use case. Feel free to close this one, i just didn't want to necro an old issue\\n\\nWhen a model uses a bounded generic type, arguments in the model are allowed to use any of the types from the bound, unless explicitly overridden in the call.\\n\\nOnly a single type, among the ones defined in the bounds, should be allowed in the model\\n\\n### Example Code\\n\\n```Python\\nfrom pydantic import BaseModel\\n\\n\\nclass A[T: (int, str)](BaseModel):\\n    a: list[T]\\n\\n\\nA(a=[1, \\\"a\\\"])  # passes though it should fail\\nA[int](a=[1, \\\"a\\\"])  # workaround, validation fails\\n```\\n\\n### Python, Pydantic & OS Version\\n\\n```Text\\npydantic version: 2.12.5\\n        pydantic-core version: 2.41.5\\n          pydantic-core build: profile=release pgo=false\\n               python version: 3.14.1 (main, Dec  2 2025, 19:43:38) [MSC v.1944 64 bit (AMD64)]\\n                     platform: Windows-11-10.0.22631-SP0\\n             related packages: typing_extensions-4.15.0\\n                       commit: unknown\\n```\", \"first_comments\": []}"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "pydantic/pydantic",
+    "number": 13520
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no existing upstream report that matches. The closest search hits were pydantic #12942, which is about bounded TypeVars, and #13520, which is about generic parametrization after `__annotations__` is read. I read #12942 and it doesn't match. I couldn't read #13520, so I'm not naming it."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "case": "open04",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I did not find a reported upstream bug that explains why only the app name \"objstor\" fails. The one close candidate was react/metro #686, which has a similar MIME-Type error but a different title. I ran out of tool calls before I could read it, so I'm answering none.",
+ "tool_calls": 12,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 18,
+  "output": 1866,
+  "cache_read": 31287,
+  "cache_write": 7756
+ },
+ "cost_usd": 0.0412,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "iOS app fails to load: Expected MIME-Type to be 'application/javascript' or 'text/javascript', but got '(null)'. Only app name \"objstor\" fails, other names work",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"streamlit/streamlit\", \"report\": \"ISSUE-12387\", \"title\": \"Incorrect MIME types for `st.pdf` script on Windows\", \"state\": \"fixed\", \"reported_on\": \"2025-09-01\", \"closed_by\": [\"PR-12399\"], \"first_release_after_the_fix\": \"1.50.0\", \"words_shared_with_your_description\": [\"mime\"]}, {\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-10438\", \"title\": \"Svelte 5: Doesn't work on iOS 15.0\", \"state\": \"fixed\", \"reported_on\": \"2024-02-09\", \"closed_by\": [\"PR-10619\", \"PR-12314\"], \"first_release_after_the_fix\": \"svelte@4.2.13\", \"words_shared_with_your_description\": [\"ios\", \"work\"]}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-12002\", \"title\": \"Vite Web Worker plugin fails in resctricted environments (iframe)\", \"state\": \"fixed\", \"reported_on\": \"2023-02-09\", \"closed_by\": [\"PR-12014\"], \"first_release_after_the_fix\": \"v4.2.1\", \"words_shared_with_your_description\": []}, {\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-12737\", \"title\": \"Svelte 5: Dynamically rendered string renders incorrectly on iOS WebKit if it contains a link\", \"state\": \"fixed\", \"reported_on\": \"2024-08-05\", \"closed_by\": [\"PR-12755\"], \"first_release_after_the_fix\": \"svelte@4.2.19\", \"words_shared_with_your_description\": [\"ios\"]}, {\"library\": \"streamlit/streamlit\", \"report\": \"ISSUE-11943\", \"title\": \"st.chat_input box not visible on iOS devices (Streamlit v1.46)\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-07-15\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_desc"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Expected MIME-Type to be 'application/javascript' but got '(null)' app name",
+    "repository": "facebook/react-native"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Expected MIME-Type application/javascript got (null) app name",
+    "repository": "facebook/react-native"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "objstor",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"privateerproj/privateer-sdk\", \"number\": 431, \"title\": \"feat(pluginkit): add plugintest to run a plugin's steps against its catalog in go test\", \"state\": \"open\", \"opened_on\": \"2026-12-09\"}, {\"repository\": \"bcgov/upptime\", \"number\": 122, \"title\": \"CronJob objstor-pvc-data-sync is stuck\", \"state\": \"open\", \"opened_on\": \"2023-02-27\"}, {\"repository\": \"mattermost/mattermost-helm\", \"number\": 362, \"title\": \"No filestore found in values.yaml, can it be added?\", \"state\": \"open\", \"opened_on\": \"2022-08-10\"}, {\"repository\": \"privateerproj/privateer-sdk\", \"number\": 505, \"title\": \"bug(pluginkit): published evaluates entries use the raw catalog id, not the grc.store slug\", \"state\": \"closed\", \"opened_on\": \"2026-12-14\"}, {\"repository\": \"finos/calm-schema\", \"number\": 26, \"title\": \"Schema: attach external Gemara governance catalogs to nodes and documents (`governance` property)\", \"state\": \"open\", \"opened_on\": \"2026-07-02\"}, {\"repository\": \"fog/fog-softlayer\", \"number\": 5, \"title\": \"Fail for authenticating to the Object Storage.\", \"state\": \"open\", \"opened_on\": \"2017-09-20\"}, {\"repository\": \"JaneliaSciComp/mia-snippets\", \"number\": 414, \"title\": \"New snippet for jpeg/zip: zenodo-16693636-hupatho2-brain-tumor-histology\", \"state\": \"open\", \"opened_on\": \"2026-12-13\"}, {\"repository\": \"JaneliaSciComp/mia-snippets\", \"number\": 442, \"title\": \"New snippet for ome-zarr/http: s-biad1939-ebb-human-brain-hipct\", \"state\": \"open\", \"opened_on\": \"2026-12-14\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Expected MIME-Type to be application/javascript but got (null)",
+    "repository": "facebook/react-native"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "react-native init app name fails to load ios MIME-Type null",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"margelo/react-native-worklets-core\", \"number\": 173, \"title\": \"SIGSEGV Error on production/compiled app when using `Worklets.createContext`\", \"state\": \"open\", \"opened_on\": \"2024-04-23\"}, {\"repository\": \"dentalaidestek/dental-ai-v02\", \"number\": 258, \"title\": \"Mobil uygulama \\u2014 Web ekranlar\\u0131yla birebir i\\u015flev e\\u015fde\\u011ferli\\u011fi: mod\\u00fcl bazl\\u0131 \\u00e7al\\u0131\\u015fma program\\u0131\", \"state\": \"open\", \"opened_on\": \"2026-11-10\"}, {\"repository\": \"vonghiazzz/sports-session-platform\", \"number\": 105, \"title\": \"TEAM C \\u2014 SPORTS-NOTIFY-04 Call-to-Court Acknowledgement Gate [REVISION 2]\", \"state\": \"open\", \"opened_on\": \"2026-12-03\"}, {\"repository\": \"milanradics89-beep/USEIT\", \"number\": 74, \"title\": \"USEIT \\u2013 kanonikus fejleszt\\u00e9si \\u00e9s min\\u0151s\\u00e9gbiztos\\u00edt\\u00e1si checklist\", \"state\": \"open\", \"opened_on\": \"2026-11-13\"}, {\"repository\": \"Expensify/App\", \"number\": 101194, \"title\": \"[Due for payment 2026-12-14] [Android] Sharing a file to the app on a cold start does not reliably open the Submit expense flow\", \"state\": \"closed\", \"opened_on\": \"2026-09-15\"}, {\"repository\": \"loftwah/app-composer\", \"number\": 11, \"title\": \"[P0] Verify the supported public release: real journeys, presentation, safety and operations\", \"state\": \"open\", \"opened_on\": \"2026-10-11\"}, {\"repository\": \"o11y-dev/opentelemetry-skill\", \"number\": 119, \"title\": \"Upstream skill maintenance queue\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"kudzi"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "app name causes bundle fail to load ios simulator MIME-Type",
+    "repository": "react-native-community/cli"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "objstor app fails to load",
+    "repository": "facebook/react-native"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "objstor",
+    "repository": "facebook/metro"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Expected MIME-Type to be 'application/javascript' or 'text/javascript', but got '(null)' RCTFatal app name fails to load",
+    "libraries": [
+     "facebook/react-native",
+     "facebook/metro",
+     "react-native-community/cli",
+     "expo/expo"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"streamlit/streamlit\", \"report\": \"ISSUE-12387\", \"title\": \"Incorrect MIME types for `st.pdf` script on Windows\", \"state\": \"fixed\", \"reported_on\": \"2025-09-01\", \"closed_by\": [\"PR-12399\"], \"first_release_after_the_fix\": \"1.50.0\", \"words_shared_with_your_description\": [\"mime\"]}, {\"library\": \"pallets/flask\", \"report\": \"ISSUE-1330\", \"title\": \"Method is_json does not support capital letters in mimetype\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2015-01-28\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-13527\", \"title\": \"Cannot load HTML when filename contains non-ASCII characters and with module `<script>`\", \"state\": \"fixed\", \"reported_on\": \"2023-06-15\", \"closed_by\": [\"PR-13581\"], \"first_release_after_the_fix\": \"v4.4.0\", \"words_shared_with_your_description\": [\"load\"]}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-12002\", \"title\": \"Vite Web Worker plugin fails in resctricted environments (iframe)\", \"state\": \"fixed\", \"reported_on\": \"2023-02-09\", \"closed_by\": [\"PR-12014\"], \"first_release_after_the_fix\": \"v4.2.1\", \"words_shared_with_your_description\": []}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-9148\", \"title\": \"Unable to load font files referenced in a node_modules CSS file\", \"state\": \"fixed\", \"reported_on\": \"2022-07-15\", \"closed_by\": [\"PR-9173\"], \"first_release_after_the_fix\": \"v3.0.3\", \"words_shared_with_your_description\": [\"load\"]}, {\"library\": \"g"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Expected MIME-Type to be 'application/javascript' or 'text/javascript', but got '(null)'",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"humanitylabs-org/wizard-ux\", \"number\": 3044, \"title\": \"Looks: whole-window looks in a sandboxed frame (Look API v1) and a Settings \\u203a Look picker\", \"state\": \"open\", \"opened_on\": \"2026-12-16\"}, {\"repository\": \"oddbird/css-anchor-positioning\", \"number\": 303, \"title\": \"[BUG] Polyfill doesn't handle Vite loading CSS files as JS\", \"state\": \"open\", \"opened_on\": \"2025-03-29\"}, {\"repository\": \"quarto-dev/quarto-cli\", \"number\": 7967, \"title\": \"A single bokeh plot is wrongly identified as several subfigures\", \"state\": \"open\", \"opened_on\": \"2023-12-19\"}, {\"repository\": \"modxbot/migrate\", \"number\": 7345, \"title\": \"Database row ID assumption\", \"state\": \"open\", \"opened_on\": \"2012-03-12\"}, {\"repository\": \"WICG/webcomponents\", \"number\": 807, \"title\": \"Make JavaScript Files a Valid Entry Point to a Web Page\", \"state\": \"open\", \"opened_on\": \"2019-04-24\"}, {\"repository\": \"moby/moby\", \"number\": 52945, \"title\": \"The IP address is not exposed through the Docker Bridge network.\", \"state\": \"open\", \"opened_on\": \"2026-06-24\"}, {\"repository\": \"react/metro\", \"number\": 686, \"title\": \"Help debugging: Expected MIME-Type to be 'application/javascript'... but got '(null)'\", \"state\": \"closed\", \"opened_on\": \"2021-07-12\"}, {\"repository\": \"nwjs/nw.js\", \"number\": 6303, \"title\": \"Cannot compile es6 module source\", \"state\": \"open\", \"opened_on\": \"2017-11-23\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "react native app name \"obj\" bundle not found metro 404",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"facebookarchive/react-360\", \"number\": 732, \"title\": \"error blacklist is not defined. Run CLI with --verbose flag for more details.\", \"state\": \"open\", \"opened_on\": \"2019-08-24\"}, {\"repository\": \"danvk/dygraphs\", \"number\": 404, \"title\": \"Add a @license tag to all toplevel source files\", \"state\": \"closed\", \"opened_on\": \"2014-10-20\"}, {\"repository\": \"calzoneman/sync\", \"number\": 404, \"title\": \"Add user option to disable emote rendering\", \"state\": \"closed\", \"opened_on\": \"2014-10-23\"}, {\"repository\": \"openfl/openfl\", \"number\": 404, \"title\": \"Can't change Vector's length on neko target\", \"state\": \"closed\", \"opened_on\": \"2014-11-26\"}, {\"repository\": \"dustinrue/ControlPlane\", \"number\": 404, \"title\": \"Ampersand being incorrectly escaped\", \"state\": \"closed\", \"opened_on\": \"2015-04-13\"}, {\"repository\": \"chw1989/reaver-wps\", \"number\": 404, \"title\": \"1.3 perfect for Virginmedia Superhubs...dont upgrade\", \"state\": \"open\", \"opened_on\": \"2015-04-06\"}, {\"repository\": \"xuelangcxy/robotium\", \"number\": 404, \"title\": \"APK test stuck after app is automatically opened\", \"state\": \"closed\", \"opened_on\": \"2015-04-02\"}, {\"repository\": \"swig/swig\", \"number\": 404, \"title\": \"bug in python swig wrapper generation\", \"state\": \"closed\", \"opened_on\": \"2015-05-03\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "react/metro",
+    "number": 686
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I did not find a reported upstream bug that explains why only the app name \"objstor\" fails. The one close candidate was react/metro #686, which has a similar MIME-Type error but a different title. I ran out of tool calls before I could read it, so I'm answering none."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

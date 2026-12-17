@@ -1,0 +1,128 @@
+{
+ "case": "open19",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "tokio-rs/tokio",
+ "answer_issue": 6424,
+ "confidence": "medium",
+ "note": "tokio #6424 is the tracking issue for scheduler ref_count panics in tokio 1.36. A Neon maintainer commented there with this same call site, throttle.rs:146. I did not find a confirmed root cause, and I found no matching leaky-bucket issue.",
+ "tool_calls": 12,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": true,
+ "stopped": "answered",
+ "tokens": {
+  "input": 18,
+  "output": 1897,
+  "cache_read": 23390,
+  "cache_write": 5406
+ },
+ "cost_usd": 0.0349,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "leaky_bucket panic assertion failed ref_count",
+    "repository": "udoprog/leaky-bucket"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "tokio panic assertion failed: self.ref_count() > 0 state.rs, leaky_bucket acquire poll",
+    "libraries": null
+   },
+   "result": "The lookup could not be asked: HTTPError"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "leaky-bucket",
+    "repository": "udoprog/leaky-bucket"
+   },
+   "result": "[{\"repository\": \"udoprog/leaky-bucket\", \"number\": 39, \"title\": \"Bug: fair(false) permanently wedging try_acquire (never refills again) and losing tokens under contention\", \"state\": \"open\", \"opened_on\": \"2026-09-21\"}, {\"repository\": \"udoprog/leaky-bucket\", \"number\": 35, \"title\": \"Freeze when using `Arc<RateLimiter>` from multiple await points on same task\", \"state\": \"open\", \"opened_on\": \"2024-09-26\"}, {\"repository\": \"udoprog/leaky-bucket\", \"number\": 34, \"title\": \"Allow for bounding of pending acquisitions?\", \"state\": \"open\", \"opened_on\": \"2024-08-27\"}, {\"repository\": \"udoprog/leaky-bucket\", \"number\": 13, \"title\": \"Wrong example in readme\", \"state\": \"closed\", \"opened_on\": \"2021-09-22\"}, {\"repository\": \"udoprog/leaky-bucket\", \"number\": 9, \"title\": \"Rate limiter doesn't hit its target\", \"state\": \"closed\", \"opened_on\": \"2020-10-05\"}, {\"repository\": \"udoprog/leaky-bucket\", \"number\": 5, \"title\": \"Cannot create two rate limiters in the same app\", \"state\": \"closed\", \"opened_on\": \"2020-09-26\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "assertion failed: self.ref_count() > 0",
+    "repository": "tokio-rs/tokio"
+   },
+   "result": "[{\"repository\": \"tokio-rs/tokio\", \"number\": 5295, \"title\": \"panic: assertion failed: self.ref_count() > 0\", \"state\": \"closed\", \"opened_on\": \"2022-12-13\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "waker use after free drop refcount panic",
+    "repository": "udoprog/leaky-bucket"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "tokio-rs/tokio",
+    "number": 5295
+   },
+   "result": "{\"title\": \"panic: assertion failed: self.ref_count() > 0\", \"state\": \"closed\", \"opened_on\": \"2022-12-13\", \"closed_on\": \"2024-03-31\", \"labels\": [\"C-bug\", \"A-tokio\"], \"text\": \"**Version**\\r\\nTokio 1.21.2\\r\\n\\r\\n**Platform**\\r\\nLinux (kernel 5.15)\\r\\n\\r\\n**Description**\\r\\nI am seeing panics here: https://github.com/tokio-rs/tokio/blob/master/tokio/src/runtime/task/state.rs#L226\\r\\n\\r\\nI'm not sure what the sequence of events could be which may lead to this. I've only seen this occur a couple of times, so it seems to be pretty rare (lots of instances of this service are running).\\r\\n\\r\\nI might be able to spend some time looking at this later if need be.\\r\\n\\r\\nUpdates:\\r\\n- This seems to have happened during a shutdown when the tx half of a mpsc was dropped and wake_rx got called\\r\\n\", \"first_comments\": [\"Closing as stale. Similar to #6422.\"]}"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "tokio-rs/tokio",
+    "number": 6422
+   },
+   "result": "{\"title\": \"assertion failed: prev.ref_count() >= 1\", \"state\": \"closed\", \"opened_on\": \"2024-03-22\", \"closed_on\": \"2024-03-22\", \"labels\": [\"C-bug\", \"A-tokio\", \"M-runtime\"], \"text\": \"**Version**\\r\\ntokio 1.36.0\\r\\n\\r\\n**Platform**\\r\\nWindows 11\\r\\n\\r\\n**Description**\\r\\nerror msg:\\r\\n<img width=\\\"854\\\" alt=\\\"d29d166e93046a23131b3dadc6bd0e5\\\" src=\\\"https://github.com/tokio-rs/tokio/assets/24620124/0c28c64a-cf37-45eb-a0dd-cd29e5f98136\\\">\\r\\n\\r\\n\\r\\nI don't know which part of the code is problematic, but my program is experiencing panic!\\r\\nthis issue like #6402 \\r\\n\\r\\nIs it also because `tokio::select!` was used in the loop\", \"first_comments\": [\"That assertion isn't supposed to fail. Can you share some code that triggers it?\", \"We have a similar issue, haven't narrowed it down to a reproducer yet, but our service is open source & I've added links to the call site into our tracking ticket here: https://github.com/neondatabase/neon/issues/7162  .  I don't know that it's all that instructive, but we hadn't seen this exception before adding that particular piece of code.  \", \"@jcsp @lifeRobot what rust versions were you on when you saw this?\", \"Please move discussion to #6424.\"]}"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Investigate tokio panic ref_count leaky_bucket",
+    "repository": "neondatabase/neon"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "tokio-rs/tokio",
+    "number": 6424
+   },
+   "result": "{\"title\": \"Many people report scheduler panics recently\", \"state\": \"closed\", \"opened_on\": \"2024-03-22\", \"closed_on\": \"2024-12-29\", \"labels\": [\"C-bug\", \"A-tokio\", \"M-runtime\"], \"text\": \"Over the past few days, we've received an abnormal number of issues reporting a panic in the scheduler that really shouldn't happen. I'm wondering whether a recent change in a dependency or Rust itself is causing memory corruption.\\r\\n\\r\\nIf this is also happening to you, please add a comment to this issue. Please make sure to include your Tokio version and Rust version, and the versions of other relevant dependencies (e.g. include your lock file).\\r\\n\\r\\nI will be closing the other issues as duplicates of this one, so see the references below for the list.\", \"first_comments\": [\"Getting the rustc versions and lockfiles from reporters would be a good start\", \"Sadly I cannot ping people from the other threads in here.\", \"Summary of our instance of this issue (https://github.com/neondatabase/neon/issues/7162):\\r\\n- Tokio version 1.36\\r\\n- So far we've only hit the assertion from a single place in our code: https://github.com/neondatabase/neon/blob/77f3a30440aba4845da3a5203a2764fed4d96648/pageserver/src/tenant/throttle.rs#L146\\r\\n- We've hit it twice over the course of a few weeks (since we added that piece of code) across a fleet of a few dozen instances of  this service: so not super frequent, but not super rare eithe\", \"@jcsp what rustc version was this?\"]}"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "unsound waker memory safety Acquire drop",
+    "repository": "udoprog/leaky-bucket"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "scheduler panic ref_count memory corruption fix",
+    "repository": "tokio-rs/tokio"
+   },
+   "result": "[{\"repository\": \"tokio-rs/tokio\", \"number\": 6424, \"title\": \"Many people report scheduler panics recently\", \"state\": \"closed\", \"opened_on\": \"2024-03-22\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "neondatabase/neon",
+    "number": 7162
+   },
+   "result": "That repository is the project that reported this failure. Its issues cannot be opened in this test."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "tokio-rs/tokio",
+    "issue": 6424,
+    "confidence": "medium",
+    "note": "tokio #6424 is the tracking issue for scheduler ref_count panics in tokio 1.36. A Neon maintainer commented there with this same call site, throttle.rs:146. I did not find a confirmed root cause, and I found no matching leaky-bucket issue."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

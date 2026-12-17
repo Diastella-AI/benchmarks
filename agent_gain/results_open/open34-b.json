@@ -1,0 +1,80 @@
+{
+ "case": "open34",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "The report gives no error message or stack trace, only that /docs fails on a Lambda deployment. The closest candidates were the Mangum stage-URL issue (#142) and the FastAPI root_path issue (#829). I couldn't tie either one to this failure, so I'm answering none.",
+ "tool_calls": 6,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 12,
+  "output": 1213,
+  "cache_read": 14105,
+  "cache_write": 5866
+ },
+ "cost_usd": 0.0282,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "FastAPI deployed on AWS Lambda API Gateway, unable to access /docs page, error; openapi.json not found due to stage path",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-14271\", \"title\": \"\\ud83d\\udc1b 0.120.3 breaks `SecurityBase` based dependencies in OpenAPI\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-10-31\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"openapi\"]}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-428\", \"title\": \"OpenAPI: response keys are limited to be status codes\", \"state\": \"fixed\", \"reported_on\": \"2019-08-12\", \"closed_by\": [\"PR-435\"], \"first_release_after_the_fix\": \"0.37.0\", \"words_shared_with_your_description\": [\"openapi\"]}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-829\", \"title\": \"OpenAPI routes do not acknowledge root_path\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2020-01-06\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"openapi\"]}, {\"library\": \"gradio-app/gradio\", \"report\": \"ISSUE-12576\", \"title\": \"How to disable OpenAPI/API endpoints when using `demo.launch()` with custom CSS in Gradio 6?\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-12-17\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"api\", \"openapi\"]}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-20442\", \"title\": \"aws credentials block created via API cannot be used in ecs:push work pool\", \"state\": \"open\", \"reported_on\": \"2026-01-28\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shar"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "unable to access /docs lambda",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"lobehub/lobehub\", \"number\": 15055, \"title\": \"unable to install skill\", \"state\": \"open\", \"opened_on\": \"2026-05-21\"}, {\"repository\": \"RhinoSecurityLabs/cloudgoat\", \"number\": 464, \"title\": \"ecs_privesc_evade_protection: Unable to understand Official solution\", \"state\": \"open\", \"opened_on\": \"2026-10-14\"}, {\"repository\": \"Miserlou/Zappa\", \"number\": 1458, \"title\": \"Unable to access json event data\", \"state\": \"open\", \"opened_on\": \"2018-03-24\"}, {\"repository\": \"aws-amplify/amplify-cli\", \"number\": 8898, \"title\": \"Unable to update Lambda Layer permissions\", \"state\": \"open\", \"opened_on\": \"2021-11-16\"}, {\"repository\": \"aws/aws-cdk\", \"number\": 14885, \"title\": \"(aws-efs): Support for attaching multile file systems to lambda function\", \"state\": \"open\", \"opened_on\": \"2021-05-27\"}, {\"repository\": \"Miserlou/Zappa\", \"number\": 1463, \"title\": \"Unable to access request.form\", \"state\": \"open\", \"opened_on\": \"2018-03-29\"}, {\"repository\": \"snowfallorg/lib\", \"number\": 121, \"title\": \"unable to access `namespace` in overlays\", \"state\": \"open\", \"opened_on\": \"2024-07-20\"}, {\"repository\": \"pulumi/pulumi-azure-native\", \"number\": 1557, \"title\": \"MachineLearningDatastore: Unable to parse request body One or more validation errors occured\", \"state\": \"open\", \"opened_on\": \"2022-03-09\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "FastAPI lambda /docs error \"Internal Server Error\" swagger",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"abhimishra91/insight\", \"number\": 6, \"title\": \"Internal server error invoking NER predict end point\", \"state\": \"open\", \"opened_on\": \"2020-08-26\"}, {\"repository\": \"vrjbvishnu/wanted\", \"number\": 1, \"title\": \"project development \", \"state\": \"open\", \"opened_on\": \"2020-03-01\"}, {\"repository\": \"WangShuXian6/blog\", \"number\": 260, \"title\": \"FastAPI\\u53ca\\u540e\\u7aef\\u5f00\\u53d1\\u7684\\u7ec8\\u6781\\u6307\\u5357\", \"state\": \"open\", \"opened_on\": \"2025-10-28\"}, {\"repository\": \"ai-course-avito/ITMOv2\", \"number\": 1, \"title\": \"Practice_01\", \"state\": \"open\", \"opened_on\": \"2026-02-13\"}, {\"repository\": \"SethCram/linguists-client\", \"number\": 12, \"title\": \"[ENHANCEMENT] Deploy the project onto the cloud \", \"state\": \"open\", \"opened_on\": \"2023-03-07\"}, {\"repository\": \"ai-course-avito/ITMOv2\", \"number\": 4, \"title\": \"Practice_02\", \"state\": \"open\", \"opened_on\": \"2026-02-20\"}, {\"repository\": \"hyz0906/paper\", \"number\": 20, \"title\": \"\\u5168\\u6808\\u5f00\\u53d1\\u5b66\\u4e60\\u624b\\u518c\", \"state\": \"open\", \"opened_on\": \"2025-09-12\"}, {\"repository\": \"dgd-dprj/maria-langgraph-pp\", \"number\": 208, \"title\": \"[TECH] Migrar o reposit\\u00f3rio de TypeScript para Python (FastAPI + LangGraph Python)\", \"state\": \"closed\", \"opened_on\": \"2026-10-07\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "unable to access to /docs",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"raetha/ha-dockhand\", \"number\": 114, \"title\": \"unable to access dockhand app\", \"state\": \"open\", \"opened_on\": \"2026-11-27\"}, {\"repository\": \"JigSawFr/dockhand-ha-addon\", \"number\": 45, \"title\": \"[Ingress]: Unable to access from home assistant integration\", \"state\": \"open\", \"opened_on\": \"2026-11-28\"}, {\"repository\": \"bbhtborah-create/daily-free-content\", \"number\": 1, \"title\": \"Expand Free Access to Daily Content\", \"state\": \"open\", \"opened_on\": \"2026-12-06\"}, {\"repository\": \"WhitewaterFoundry/Fedora-Remix-for-WSL\", \"number\": 250, \"title\": \"systemd unable to connect to d-bus\", \"state\": \"open\", \"opened_on\": \"2026-12-10\"}, {\"repository\": \"FlowCrypt/flowcrypt-android\", \"number\": 3385, \"title\": \"Unable to send password-protected messages\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"storybookjs/storybook\", \"number\": 20634, \"title\": \"[Bug]: Unable to access context in docs.container\", \"state\": \"open\", \"opened_on\": \"2023-01-16\"}, {\"repository\": \"KittyCAD/modeling-app\", \"number\": 15487, \"title\": \"Generate KCL documentation per version to be accessed on our website\", \"state\": \"open\", \"opened_on\": \"2026-12-02\"}, {\"repository\": \"docker/docs\", \"number\": 26731, \"title\": \"[404]: Unable to find Postgresql related doc\", \"state\": \"open\", \"opened_on\": \"2026-11-23\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "/docs not working API Gateway stage openapi.json",
+    "repository": "Kludex/mangum"
+   },
+   "result": "[{\"repository\": \"Kludex/mangum\", \"number\": 142, \"title\": \"How to configure it to work with API Gateway's stage URLs? (Can't get FastAPI Auto docs to work)\", \"state\": \"closed\", \"opened_on\": \"2020-10-12\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "unable to access /docs page FastAPI deployed lambda error RAM",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"open-contracting/aviary\", \"number\": 38, \"title\": \"Catalogue the environments where AI agents run code, on a schedule\", \"state\": \"open\", \"opened_on\": \"2026-12-01\"}, {\"repository\": \"o11y-dev/opentelemetry-skill\", \"number\": 119, \"title\": \"Upstream skill maintenance queue\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"manhtoangreensky-wq/toan-aas-standalone\", \"number\": 689, \"title\": \"Locale/UI 2026-11-08: audio chrome, first-paint metadata and mobile readability\", \"state\": \"open\", \"opened_on\": \"2026-11-08\"}, {\"repository\": \"surendra2304/FRIDAY-Universe\", \"number\": 35, \"title\": \"[AI COLLABORATION HUB] Shared task claims, ownership and handoffs\", \"state\": \"open\", \"opened_on\": \"2026-11-09\"}, {\"repository\": \"surendra2304/FRIDAY-Universe\", \"number\": 1483, \"title\": \"FRIDAY Universe coordination hub \\u2014 continued from #35 (#35 hit GitHub's 2500-comment limit)\", \"state\": \"open\", \"opened_on\": \"2026-11-23\"}, {\"repository\": \"MsElysia/Elysia\", \"number\": 212, \"title\": \"ELYSIA FIVE-CHAT RELAY | Read issue body first \\u2022 skip full comment history\", \"state\": \"open\", \"opened_on\": \"2026-11-07\"}, {\"repository\": \"dl1683/Latent-Space-Reasoning\", \"number\": 6, \"title\": \"Owner direction (2026-12-01 reset): Rethinking a free-flowing Latent Atlas\", \"state\": \"open\", \"opened_on\": \"2026-11-26\"}, {\"repository\": \"TriAiiag/vertical-apps\", \"number\": 103, \"title\": \"[AI-Debate] Frontend Fabrication Purge & Rural UX Roadmap\", \"state\": \"open\", \"opened_on\": \"2026-10-10\"}]"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "The report gives no error message or stack trace, only that /docs fails on a Lambda deployment. The closest candidates were the Mangum stage-URL issue (#142) and the FastAPI root_path issue (#829). I couldn't tie either one to this failure, so I'm answering none."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

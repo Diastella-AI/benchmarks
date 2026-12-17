@@ -1,0 +1,92 @@
+{
+ "case": "open05",
+ "arm": "c",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "encode/httpx",
+ "answer_issue": 859,
+ "confidence": "low",
+ "note": "I matched the exact error text \"returning true from eof_received() has no effect when using ssl\" to httpx issue 859. It was fixed in httpcore and released in httpx 0.17.0. I couldn't confirm that the reporting project depends on httpx, and the \"latest version\" claim doesn't fit a bug fixed in 0.17.0. The issue is also about a proxy setup, not about start_tls(). My searches of CPython and aiohttp found nothing better.",
+ "tool_calls": 7,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 1852,
+  "cache_read": 25874,
+  "cache_write": 8748
+ },
+ "cost_usd": 0.043,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "returning true from eof_received() has no effect when using ssl (TLS client connection)",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"encode/httpx\", \"report\": \"ISSUE-859\", \"title\": \"Suppress error \\\"returning true from eof_received() has no effect when using ssl\\\"\", \"state\": \"fixed\", \"reported_on\": \"2020-03-11\", \"closed_by\": [\"PR-249\"], \"first_release_after_the_fix\": \"0.17.0\", \"words_shared_with_your_description\": [\"returning\", \"true\", \"eof_received\", \"effect\", \"ssl\"]}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-825\", \"title\": \"ResourceWarning: unclosed transport <_SelectorSocketTransport fd=6> (asyncio only)\", \"state\": \"fixed\", \"reported_on\": \"2020-02-26\", \"closed_by\": [\"PR-167\"], \"first_release_after_the_fix\": \"0.17.0\", \"words_shared_with_your_description\": []}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-164\", \"title\": \"non-ASCII characters filename in multipart/form-data\", \"state\": \"fixed\", \"reported_on\": \"2019-07-28\", \"closed_by\": [\"PR-167\"], \"first_release_after_the_fix\": \"0.7.2\", \"words_shared_with_your_description\": []}, {\"library\": \"traefik/traefik\", \"report\": \"ISSUE-7776\", \"title\": \"TCP Router with TLS sends incorrect ALPN\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2021-01-19\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"tls\"]}, {\"library\": \"caddyserver/caddy\", \"report\": \"ISSUE-4320\", \"title\": \"ERR_SSL_PROTOCOL_ERROR after few days of running smoothly\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2021-08-31\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_descrip"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "encode/httpx",
+    "number": 859
+   },
+   "result": "{\"title\": \"Suppress error \\\"returning true from eof_received() has no effect when using ssl\\\"\", \"state\": \"closed\", \"opened_on\": \"2020-03-11\", \"closed_on\": \"2020-12-07\", \"labels\": [\"bug\", \"concurrency/asyncio\", \"httpcore\"], \"text\": \"I'm using httpx 0.12 w/ python 3.6 behind an SSL-intercepting proxy. verify=False\\r\\n\\r\\nI'm constantly getting error \\\"returning true from eof_received() has no effect when using ssl\\\" while my async function is running.\\r\\n\\r\\nIs there any way to suppress this error?\", \"first_comments\": [\"Could you include a traceback.\\r\\nIt'd be great to have enough information to be able to replicate this - what proxy are you using and what would we need to do to reproduce the issue?\", \"Unfortunately this error is not being caught as an exception. It just prints to the console as I'm running my async function. Sorry for being ignorant, but where should I look to print more information on the error?\\r\\n\\r\\nI think I've nailed this error down to a specific set of hosts I'm making requests against. I'll try to find any common attributes among those hosts.\\r\\n\\r\\nThe proxy being used is bluecoat proxySG, which afaik uses squid.\\r\\n\\r\\nI have confirmed that the error also does print when using \", \"Ok, I was able to duplicate this off-network with the following setup:\\r\\n\\r\\nsquid configured with a basic config:\\r\\nhttp_port 127.0.0.1:3128\\r\\nhttp_access allow all\\r\\n\\r\\ncode:\\r\\n```python\\r\\nimport asyncio\\r\\nimport httpx\\r\\nimport random\\r\\n\\r\\ntimeout = 10\\r\\nuser"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "returning true from eof_received() has no effect when using ssl",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"MagicStack/asyncpg\", \"number\": 1069, \"title\": \"InternalClientError: cannot switch to state 12\", \"state\": \"open\", \"opened_on\": \"2023-08-21\"}, {\"repository\": \"the-cloud-clockwork/agentihooks\", \"number\": 6573, \"title\": \"Revoke retired NATS service users in the swarm account trust\", \"state\": \"closed\", \"opened_on\": \"2026-10-24\"}, {\"repository\": \"cubrid-lab/pycubrid\", \"number\": 514, \"title\": \"fix(aio): spurious asyncio eof_received warning whenever a TLS peer closes\", \"state\": \"closed\", \"opened_on\": \"2026-09-29\"}, {\"repository\": \"the-cloud-clockwork/agentihooks\", \"number\": 7962, \"title\": \"Verify live scoped work queue streams and hive consumption\", \"state\": \"closed\", \"opened_on\": \"2026-10-27\"}, {\"repository\": \"pydantic/httpx2\", \"number\": 324, \"title\": \"Suppress error \\\"returning true from eof_received() has no effect when using ssl\\\"\", \"state\": \"closed\", \"opened_on\": \"2026-05-11\"}, {\"repository\": \"therealaleph/MasterHttpRelayVPN-RUST\", \"number\": 304, \"title\": \"\\u062e\\u0637\\u0627\\u06cc ssl\", \"state\": \"closed\", \"opened_on\": \"2026-04-27\"}, {\"repository\": \"denuitt1/mhr-cfw\", \"number\": 9, \"title\": \"Youtube only loads main page, telegram doesnt open at all.\", \"state\": \"closed\", \"opened_on\": \"2026-04-28\"}, {\"repository\": \"therealaleph/MasterHttpRelayVPN-RUST\", \"number\": 311, \"title\": \"\\u0645\\u0634\\u06a9\\u0644 \\u062f\\u0631 \\u0627\\u062a\\u0635\\u0627\\u0644\", \"state\": \"closed\", \"opened_on\": \"2026-04-27\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "eof_received has no effect when using ssl start_tls",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"pydantic/httpx2\", \"number\": 324, \"title\": \"Suppress error \\\"returning true from eof_received() has no effect when using ssl\\\"\", \"state\": \"closed\", \"opened_on\": \"2026-05-11\"}, {\"repository\": \"encode/httpx\", \"number\": 859, \"title\": \"Suppress error \\\"returning true from eof_received() has no effect when using ssl\\\"\", \"state\": \"closed\", \"opened_on\": \"2020-03-11\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "asyncio client TLS start_tls eof_received returning true has no effect when using ssl",
+    "libraries": [
+     "python/cpython",
+     "MagicStack/uvloop",
+     "aio-libs/aiohttp"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"encode/httpx\", \"report\": \"ISSUE-859\", \"title\": \"Suppress error \\\"returning true from eof_received() has no effect when using ssl\\\"\", \"state\": \"fixed\", \"reported_on\": \"2020-03-11\", \"closed_by\": [\"PR-249\"], \"first_release_after_the_fix\": \"0.17.0\", \"words_shared_with_your_description\": [\"eof_received\", \"returning\", \"true\", \"effect\", \"ssl\"]}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-825\", \"title\": \"ResourceWarning: unclosed transport <_SelectorSocketTransport fd=6> (asyncio only)\", \"state\": \"fixed\", \"reported_on\": \"2020-02-26\", \"closed_by\": [\"PR-167\"], \"first_release_after_the_fix\": \"0.17.0\", \"words_shared_with_your_description\": [\"asyncio\"]}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-164\", \"title\": \"non-ASCII characters filename in multipart/form-data\", \"state\": \"fixed\", \"reported_on\": \"2019-07-28\", \"closed_by\": [\"PR-167\"], \"first_release_after_the_fix\": \"0.7.2\", \"words_shared_with_your_description\": []}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-376\", \"title\": \"SSL handshake failed on verifying the certificate\", \"state\": \"fixed\", \"reported_on\": \"2019-09-23\", \"closed_by\": [\"PR-377\"], \"first_release_after_the_fix\": \"0.7.3\", \"words_shared_with_your_description\": [\"ssl\"]}, {\"library\": \"traefik/traefik\", \"report\": \"ISSUE-12100\", \"title\": \"ProxyProtocol (to the backend) incompatible with Consul Connect with Traefik > 3.5.1\", \"state\": \"open\", \"reported_on\": \"2025-09-26\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_d"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "aio-libs/aiohttp",
+    "number": 10676
+   },
+   "result": "{\"title\": \"Proxy server over https doesn't work properly\", \"state\": \"closed\", \"opened_on\": \"2025-04-01\", \"closed_on\": \"2025-05-09\", \"labels\": [\"bug\", \"needs-info\", \"Stale\"], \"text\": \"### Describe the bug\\n\\nI'm using Fiddler as local Proxy Server\\n\\nThis code is in some 3rd-party library:\\n\\n```python\\n\\nTAVILY_API_URL = \\\"https://api.tavily.com\\\"\\n\\nasync with aiohttp.ClientSession() as session:\\n    async with session.post(f\\\"{TAVILY_API_URL}/search\\\", json=params) as res:\\n        if res.status == 200:\\n            data = await res.text()\\n            return data\\n        else:\\n            raise Exception(f\\\"Error {res.status}: {res.reason}\\\")\\n\\n\\n```\\n\\n.env\\n\\n```text\\nhttp_proxy=http://172.30.176.1:8888\\nhttps_proxy=http://172.30.176.1:8888\\nall_proxy=http://172.30.176.1:8888\\nSSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt\\nCURL_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt\\n```\\n\\nI'm using FastAPI on Python 3.11 that by default installs uvloop (not asyncio's event-loop). uvloop's underlying_transport doesn't have`_start_tls_compatible` attribute, but it does have `start_tls`.\\n\\nIn order to make this code work with proxy I have to do monkey-patch:\\n\\n```python\\n\\nimport aiohttp\\n\\n# monkey-patch\\n# Save the original ClientSession class\\nOriginalClientSession = aiohttp.ClientSession\\n\\n\\n# Define a patched ClientSession that forces the proxy\\nclass PatchedClientSession(OriginalClientSession):\\n    def __init__(self, *args, **kwargs):\\n        # Always set trust_env="
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "eof_received ssl returning true has no effect warning",
+    "repository": "python/cpython"
+   },
+   "result": "[{\"repository\": \"python/cpython\", \"number\": 108129, \"title\": \"asyncio.StreamReaderProtocol doesn't appear to call connection_lost\", \"state\": \"closed\", \"opened_on\": \"2023-08-19\"}, {\"repository\": \"python/cpython\", \"number\": 82918, \"title\": \"StreamReaderProtocol.eof_received() should return True only for _SSLProtocolTransport\", \"state\": \"closed\", \"opened_on\": \"2019-11-07\"}, {\"repository\": \"python/cpython\", \"number\": 69934, \"title\": \"Resource warnings when run test_asyncio in leaks searching mode\", \"state\": \"closed\", \"opened_on\": \"2015-11-27\"}, {\"repository\": \"python/cpython\", \"number\": 68727, \"title\": \"StreamReaderProtocol.eof_received() should return True to keep the transport open\", \"state\": \"closed\", \"opened_on\": \"2015-06-30\"}, {\"repository\": \"python/cpython\", \"number\": 69459, \"title\": \"asyncio tests are getting noisy\", \"state\": \"closed\", \"opened_on\": \"2015-09-29\"}]"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "encode/httpx",
+    "issue": 859,
+    "confidence": "low",
+    "note": "I matched the exact error text \"returning true from eof_received() has no effect when using ssl\" to httpx issue 859. It was fixed in httpcore and released in httpx 0.17.0. I couldn't confirm that the reporting project depends on httpx, and the \"latest version\" claim doesn't fit a bug fixed in 0.17.0. The issue is also about a proxy setup, not about start_tls(). My searches of CPython and aiohttp found nothing better."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "case": "open08",
+ "arm": "c",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "tokio-rs/tracing",
+ "answer_issue": 2578,
+ "confidence": "high",
+ "note": "Issue 2578 reports that tracing 0.1.38 had an accidental breaking change from an added Drop impl. The maintainer yanked 0.1.38 in response, which is why cargo-binstall 0.23.0 (requires tracing ^0.1.38) fails to resolve.",
+ "tool_calls": 3,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 8,
+  "output": 587,
+  "cache_read": 4474,
+  "cache_write": 5373
+ },
+ "cost_usd": 0.0198,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "tracing 0.1.38 yanked, breaks build",
+    "libraries": [
+     "tokio-rs/tracing"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-16805\", \"title\": \"Reactivity regression since 5.39.0\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-09-21\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"cli/cli\", \"report\": \"ISSUE-11280\", \"title\": \"Incorrect check summary with v2.45 and v2.75\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-07-11\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-8423\", \"title\": \"Tests in tokio/tests/tracing_task.rs are flaky on master (~10% of runs)\", \"state\": \"fixed\", \"reported_on\": \"2026-09-07\", \"closed_by\": [\"PR-8428\"], \"first_release_after_the_fix\": \"tokio-1.51.5\", \"words_shared_with_your_description\": []}, {\"library\": \"vitejs/vite\", \"report\": \"ISSUE-12794\", \"title\": \"Build optimization breaks code (Removes necessary `break` from `switch`)\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2023-04-08\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"breaks\", \"build\"]}, {\"library\": \"scrapy/scrapy\", \"report\": \"ISSUE-6008\", \"title\": \"The \\\"item-pipeline\\\" section example of the docs was not updated.\", \"state\": \"fixed\", \"reported_on\": \"2023-08-10\", \"closed_by\": [\"PR-6009\"], \"first_release_after_the_fix\": \"2.10.1\", \"words_shared_with_your_description\": []}, {\"library\": \"vitejs/vite\", \"report\": "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "tracing 0.1.38 yanked",
+    "repository": "tokio-rs/tracing"
+   },
+   "result": "[{\"repository\": \"tokio-rs/tracing\", \"number\": 2578, \"title\": \"tracing 0.1.38 included accidentally-breaking change from added Drop impl\", \"state\": \"open\", \"opened_on\": \"2023-04-28\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "tokio-rs/tracing",
+    "number": 2578
+   },
+   "result": "{\"title\": \"tracing 0.1.38 included accidentally-breaking change from added Drop impl\", \"state\": \"open\", \"opened_on\": \"2023-04-28\", \"closed_on\": null, \"labels\": [], \"text\": \"## Bug Report\\r\\n\\r\\n### Version\\r\\n\\r\\nBuilds fine:\\r\\n\\r\\n```\\r\\ntracing-regression v0.1.0 (/local/home/jongje/dev/tmp/tracing-regression)\\r\\n\\u2514\\u2500\\u2500 tracing v0.1.37\\r\\n    \\u251c\\u2500\\u2500 tracing-attributes v0.1.24 (proc-macro)\\r\\n    \\u2514\\u2500\\u2500 tracing-core v0.1.30\\r\\n```\\r\\n\\r\\nIs broken:\\r\\n\\r\\n```\\r\\ntracing-regression v0.1.0 (/local/home/jongje/dev/tmp/tracing-regression)\\r\\n\\u2514\\u2500\\u2500 tracing v0.1.38\\r\\n    \\u251c\\u2500\\u2500 tracing-attributes v0.1.24 (proc-macro)\\r\\n    \\u2514\\u2500\\u2500 tracing-core v0.1.30\\r\\n```\\r\\n\\r\\n### Platform\\r\\n\\r\\n```\\r\\nLinux host 5.4.235-151.344.amzn2int.aarch64 #1 SMP Sat Mar 11 23:52:03 UTC 2023 aarch64 aarch64 aarch64 GNU/Linux\\r\\n```\\r\\n\\r\\n### Crates\\r\\n\\r\\n`tracing` and `tracing-attributes` (I believe a `Drop` impl was added in the latter as well)\\r\\n\\r\\n### Description\\r\\n\\r\\nThe change in https://github.com/tokio-rs/tracing/pull/2562 that was intended to fix https://github.com/tokio-rs/tracing/issues/2541 is a breaking change (and indeed broke my code). In particular, we now have\\r\\nhttps://github.com/ilslv/tracing/blob/73e73a9d7677a848c614c976ac176d56c889bb9b/tracing/src/instrument.rs#L307\\r\\n\\r\\nwhereas we didn't before. If you have `impl Drop` for type with a generic type parameter `T`, Rust assumes that the type `T` may be "
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "tokio-rs/tracing",
+    "issue": 2578,
+    "confidence": "high",
+    "note": "Issue 2578 reports that tracing 0.1.38 had an accidental breaking change from an added Drop impl. The maintainer yanked 0.1.38 in response, which is why cargo-binstall 0.23.0 (requires tracing ^0.1.38) fails to resolve."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

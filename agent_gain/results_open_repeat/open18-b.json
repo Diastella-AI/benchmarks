@@ -1,0 +1,82 @@
+{
+ "case": "open18",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "pydantic/pydantic",
+ "answer_issue": 12363,
+ "confidence": "medium",
+ "note": "bugwarrior imports pydantic.v1 (config/schema.py), which doesn't work on Python 3.14. The warning matches, and the cut-off traceback is probably the ConfigError \"unable to infer type for attribute\" reported in #12363. I couldn't see the end of the traceback or find the bugwarrior issue itself, so this is not certain.",
+ "tool_calls": 6,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 12,
+  "output": 1040,
+  "cache_read": 11413,
+  "cache_write": 5139
+ },
+ "cost_usd": 0.0244,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "pydantic.v1 Python 3.14 isn't compatible",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Core Pydantic V1 functionality isn't compatible with Python 3.14 import pydantic.v1 traceback",
+    "libraries": [
+     "pydantic/pydantic"
+    ]
+   },
+   "result": "The lookup could not be asked: HTTPError"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Python 3.14 pydantic.v1",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "[{\"repository\": \"pydantic/pydantic\", \"number\": 12618, \"title\": \"Premature warning about Python 3.14 in pydantic.v1\", \"state\": \"closed\", \"opened_on\": \"2025-12-10\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 11613, \"title\": \"Add initial support for Python 3.14\", \"state\": \"closed\", \"opened_on\": \"2025-03-24\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 12363, \"title\": \"2.12.0: pydantic.v1.errors.ConfigError: unable to infer type for attribute for pydantic.v1 in Python 3.14\", \"state\": \"closed\", \"opened_on\": \"2025-10-09\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 6944, \"title\": \"`BaseModel.model_validate` does not behave as former `BaseModel.parse_obj`\", \"state\": \"closed\", \"opened_on\": \"2023-07-29\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "pydantic v1 python 3.14 ConfigError unable to infer type",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"vikadata/vika.py\", \"number\": 62, \"title\": \"pydantic.errors.ConfigError: unable to infer type for attribute \\\"property\\\"\", \"state\": \"open\", \"opened_on\": \"2026-07-05\"}, {\"repository\": \"amazon-braket/amazon-braket-schemas-python\", \"number\": 234, \"title\": \"Python 3.14: the `pydantic.v1` models need pydantic >= 2.13\", \"state\": \"open\", \"opened_on\": \"2026-10-06\"}, {\"repository\": \"prowler-cloud/prowler\", \"number\": 12649, \"title\": \"Immediate crash in Python 3.14\", \"state\": \"open\", \"opened_on\": \"2026-08-28\"}, {\"repository\": \"langgenius/dify\", \"number\": 43768, \"title\": \"bump to python 3.14\", \"state\": \"open\", \"opened_on\": \"2026-10-09\"}, {\"repository\": \"clearbluejar/pyghidra-mcp\", \"number\": 57, \"title\": \"support python 3.14?\", \"state\": \"open\", \"opened_on\": \"2026-03-09\"}, {\"repository\": \"cproctor/qualitative-coding\", \"number\": 102, \"title\": \"Python 3.14: `pydantic.v1.errors.ConfigError: unable to infer type for attribute \\\"REGEX\\\"`\", \"state\": \"open\", \"opened_on\": \"2026-02-11\"}, {\"repository\": \"MolSSI/QCEngine\", \"number\": 481, \"title\": \"pydantic v2 / Python 3.14 incompatibility\", \"state\": \"open\", \"opened_on\": \"2025-08-26\"}, {\"repository\": \"peopledatalabs/peopledatalabs-python\", \"number\": 255, \"title\": \"Lacks python 3.14+ support (pydantic failure)\", \"state\": \"open\", \"opened_on\": \"2026-01-13\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "pydantic/pydantic",
+    "number": 12363
+   },
+   "result": "{\"title\": \"2.12.0: pydantic.v1.errors.ConfigError: unable to infer type for attribute for pydantic.v1 in Python 3.14\", \"state\": \"closed\", \"opened_on\": \"2025-10-09\", \"closed_on\": \"2025-10-13\", \"labels\": [\"bug V2\"], \"text\": \"### Initial Checks\\n\\n- [x] I confirm that I'm using Pydantic V2\\n\\n### Description\\n\\nI am using the Pydantic V1 compatibility module in Pydantic 2.12.0 (i.e., `from pydantic.v1 import BaseModel`).\\n\\nWhen trying to instantiate a simple model:\\n\\n```\\nclass QuestGiver(BaseModel):\\n\\n    name: str\\n    faction: Optional[str] = None\\n    location: str = \\\"Adventurer's Guild\\\"\\n```\\n\\nI get an error:\\n\\n`pydantic.v1.errors.ConfigError: unable to infer type for attribute \\\"faction\\\"`\\n\\n<details>\\n<summary>Full traceback</summary>\\n<pre>\\nTraceback (most recent call last):\\n  File \\\"<stdin>\\\", line 1, in <module>\\n    from erdantic.examples.pydantic_v1 import Party\\n  File \\\"/Users/jay/repos/erdantic/erdantic/examples/__init__.py\\\", line 3, in <module>\\n    from erdantic.examples import dataclasses, pydantic, pydantic_v1\\n  File \\\"/Users/jay/repos/erdantic/erdantic/examples/pydantic_v1.py\\\", line 39, in <module>\\n    class QuestGiver(BaseModel):\\n    ...<10 lines>...\\n        location: str = \\\"Adventurer's Guild\\\"\\n  File \\\"/Users/jay/repos/erdantic/.pixi/envs/test-py314/lib/python3.14/site-packages/pydantic/v1/main.py\\\", line 221, in __new__\\n    inferred = ModelField.infer(\\n        name=var_name,\\n    ...<3 lines>...\\n        config=config,\\n    )\\n  File \\"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "bugwarrior fails on python 3.14 due to pydantic",
+    "repository": "GothenburgBitFactory/bugwarrior"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "pydantic/pydantic",
+    "issue": 12363,
+    "confidence": "medium",
+    "note": "bugwarrior imports pydantic.v1 (config/schema.py), which doesn't work on Python 3.14. The warning matches, and the cut-off traceback is probably the ConfigError \"unable to infer type for attribute\" reported in #12363. I couldn't see the end of the traceback or find the bugwarrior issue itself, so this is not certain."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

@@ -1,0 +1,464 @@
+[
+ {
+  "id": "open01",
+  "report": "Write Error on reusing potentially closed connection With a service deployed with httpx version with httpcore interface, I started receiving the following error: class 'httpcore._exceptions.WriteError' : Errno 104 Connection reset by peer The only problem is that this is when connecting to a service that others applications have no problems. The connection is (should be) HTTP/1.1 in this case.",
+  "title": "Write Error on reusing potentially closed connection",
+  "upstream": "encode/httpx",
+  "answers": [
+   "ISSUE-841"
+  ],
+  "downstream": "encode/httpcore#44"
+ },
+ {
+  "id": "open02",
+  "report": "Request errors on overloaded systems may poison the connection pool It is somewhat related to as we started first observing the below issue in httpcore 0.14.5. Upgrading to 0.14.7 seemingly fixed the issue but we found out that there is still some underlying race condition that can poison the pool, making it unable to serve requests ever again. The issue came up using httpx==0.22.0 httpcore==0.14.7, it is not present using httpx==0.16.1 httpcore==0.12.3 Here is a script brute forcing the client and reliably triggering the issue on my machine. (The script is written for the sync version, but we",
+  "title": "Request errors on overloaded systems may poison the connection pool",
+  "upstream": "encode/httpx",
+  "answers": [
+   "ISSUE-1171"
+  ],
+  "downstream": "encode/httpcore#550"
+ },
+ {
+  "id": "open03",
+  "report": "PytestWarning: Directory not empty: 'function0' On inmanta-core and the extensions we regularly get the following warnings when running the test suite: /home/jenkins/workspace/prove-performance-partial-export/project/inmanta-core/.tox/py39/lib/python3.9/site-packages/_pytest/pathlib.py:79: PytestWarning: (rm_rf) error removing /tmp/pytest-of-jenkins/garbage-17328e4c-5f98-41bf-bd67-79439b7b9a6d/function0 class 'OSError' : Errno 39 Directory not empty: 'function0' The solutions team has also been observing these issues. Tasks: Investigate what causes this warning and implement a fix. Timebox ini",
+  "title": "PytestWarning: Directory not empty: 'function0'",
+  "upstream": "pytest-dev/pytest",
+  "answers": [
+   "ISSUE-7821"
+  ],
+  "downstream": "inmanta/inmanta-core#5675"
+ },
+ {
+  "id": "open04",
+  "report": "Not able to start an app on ios As soon as I can create an app called \"objstor\" it fails to load but all other app name work. Screenshot app log from simulator Expected MIME-Type to be 'application/javascript' or 'text/javascript', but got '(null)'. RCTFatal __28- RCTCxxBridge handleError: _block_invoke _dispatch_call_block_and_release _dispatch_client_callout _dispatch_main_queue_drain _dispatch_main_queue_callback_4CF __CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ __CFRunLoopRun CFRunLoopRunSpecific GSEventRunModal - UIApplication _run UIApplicationMain __debug_main_executable_dylib_entr",
+  "title": "Not able to start an app on ios",
+  "upstream": "vitejs/vite",
+  "answers": [
+   "ISSUE-9917"
+  ],
+  "downstream": "onejs/one#195"
+ },
+ {
+  "id": "open05",
+  "report": "Does the client need to call start_tls()? Does the client need to call start_tls()? Observed behavior I'm seeing this tls error when connecting a client via tls: returning true from eof_received() has no effect when using ssl Expected behavior no TLS errors. Server and client version latest. ;) Host environment No response Steps to reproduce No response",
+  "title": "Does the client need to call start_tls()?",
+  "upstream": "encode/httpx",
+  "answers": [
+   "ISSUE-859"
+  ],
+  "downstream": "nats-io/nats.py#727"
+ },
+ {
+  "id": "open06",
+  "report": "CI Failure : Quantization Shard 4/4 - quantization/test_modelopt.py::test_modelopt_(nested_mixed mixed_dspark)_checkpoint Name of failing test tests/quantization/test_modelopt.py::test_modelopt_nested_mixed_checkpoint, tests/quantization/test_modelopt.py::test_modelopt_mixed_dspark_checkpoint (Buildkite step :nvidia: (H200 MIG 35GB) Quantization Shard 4/4) Basic information Flaky test Can reproduce locally Caused by external libraries (e.g. bug in transformers) \ud83e\uddea Describe the failing test Both tests fail in llm.apply_model(check_model): cloudpickle cannot serialize the check_model closure, whi",
+  "title": "[CI Failure]: Quantization Shard 4/4 - quantization/test_modelopt.py::test_modelopt_(nested_mixed|mixed_dspark)_checkpoint",
+  "upstream": "pytest-dev/pytest",
+  "answers": [
+   "ISSUE-10644"
+  ],
+  "downstream": "vllm-project/vllm#67664"
+ },
+ {
+  "id": "open07",
+  "report": "Basic sveltekit app with workers fails to finish build (hangs right after success message) Describe the bug Sveltekit app with workers fails to build. npm run dev works. // $lib/worker/foo.ts self.addEventListener('message', (message) = console.log(message.data)); // $lib/worker/foo-instance.ts export const fooInstance = new Worker(new URL('./foo', import.meta.url)); // +page.svelte button on:click= async () = const fooInstance = (await import(\"$lib/worker/foo-instance\")); fooInstance.postMessage(Math.random()); test worker /button The build starts running and shows the The emitted file \"vite-",
+  "title": "Basic sveltekit app with workers fails to finish build (hangs right after success message)",
+  "upstream": "vitejs/vite",
+  "answers": [
+   "ISSUE-10190"
+  ],
+  "downstream": "sveltejs/kit#9528"
+ },
+ {
+  "id": "open08",
+  "report": "Can't build 0.23.0 tracing 0.1.38 was yanked, so the latest version doesn't build error: failed to compile cargo-binstall v0.23.0 Caused by: failed to select a version for the requirement tracing = \"^0.1.38\" candidate versions found which didn't match: 0.1.37, 0.1.36, 0.1.35, ... location searched: crates.io index required by package cargo-binstall v0.23.0",
+  "title": "Can't build 0.23.0",
+  "upstream": "tokio-rs/tokio",
+  "answers": [
+   "ISSUE-5655"
+  ],
+  "downstream": "cargo-bins/cargo-binstall#1019"
+ },
+ {
+  "id": "open09",
+  "report": "__init__.py file truncated by ~1400 LoC in both local venv and Docker environments when installing via pip or uv Bug Description The libraries __init__.py generated in .venv Lib site-packages typing_extensions __init__.py is being truncated from 4,314 lines to ~2,908 lines in both local virtual environments and Docker environments, which results in critical attributes like Sentinel and __version__ missing. This results in ImportError: cannot import name 'Sentinel' from 'typing_extensions' though what is trying to be imported that causes the error varies based where and how typing extensions is",
+  "title": "__init__.py file truncated by ~1400 LoC in both local venv and Docker environments when installing via pip or uv",
+  "upstream": "pydantic/pydantic",
+  "answers": [
+   "ISSUE-12407"
+  ],
+  "downstream": "python/typing_extensions#688"
+ },
+ {
+  "id": "open10",
+  "report": "Theme loading and CSS referencing in multiple clients css files in v4 is not working Theme loading and CSS referencing in multiple clients css files in v4 is not working What version of Tailwind CSS are you using? v4.0.14 What build tool (or framework if it abstracts the build tool) are you using? Vite 6.2.2 What version of Node.js are you using? v22.13.0 What browser are you using? Zen Browser, Chrome, Firefox What operating system are you using? macOS Reproduction URL Describe your issue We have updated our app from v3 to v4. Our app has multiple clients configurations, meaning: each client ",
+  "title": "Theme loading and CSS referencing in multiple clients css files in v4 is not working",
+  "upstream": "vitejs/vite",
+  "answers": [
+   "ISSUE-15864"
+  ],
+  "downstream": "tailwindlabs/tailwindcss#17208"
+ },
+ {
+  "id": "open11",
+  "report": "spinal-http-server Cannot open viewer/models/Resource/3D View/ 3D 341878/ Describe the bug To Reproduce Steps to reproduce the behavior: Go to '...' Click on '....' Scroll down to '....' See error Expected behavior A clear and concise description of what you expected to happen. Screenshots If applicable, add screenshots to help explain your problem. Desktop (please complete the following information): OS: e.g. iOS Browser e.g. chrome, safari Version e.g. 22 Smartphone (please complete the following information): Device: e.g. iPhone6 OS: e.g. iOS8.1 Browser e.g. stock browser, safari Version e.",
+  "title": "[spinal-http-server] Cannot open `viewer/models/Resource/3D View/{3D} 341878/`",
+  "upstream": "caddyserver/caddy",
+  "answers": [
+   "ISSUE-4027"
+  ],
+  "downstream": "fjudith/spinalker#17"
+ },
+ {
+  "id": "open12",
+  "report": "Font 404 error when loading css using vite Environment Operating System: Linux Node Version: v16.15.0 Nuxt Version: 3.0.0-rc.5 Package Manager: yarn@1.22.19 Builder: vite User Config: modules, css Runtime Modules: bootstrap-vue-3/nuxt Build Modules: - Reproduction stackblitz monorepo package environment +--package.json +--packages +--app +--nuxt.config.ts +--package.json +--plugins +--bootstrap-vue-3.client.ts +--tsconfig.json Describe the bug In a monorepo environment, loading bootstrap-icons.woff2 in bootstrap-icons.css of Bootstrap-Icons gives a 404 error. This is a Vite v2.9.13 or higher e",
+  "title": "Font 404 error when loading css using vite",
+  "upstream": "vitejs/vite",
+  "answers": [
+   "ISSUE-9148"
+  ],
+  "downstream": "nuxt/nuxt#14327"
+ },
+ {
+  "id": "open13",
+  "report": "RuntimeError: Event loop is closed Describe your environment Operating system: Windows 10 Home Python Version: Python 3.10.2 CCXT version: 1.72.36 Freqtrade Version: 2022.1 Describe the problem: The bot is running fine, but occasionally and specially when reloading the config , it logs ... Python310 lib asyncio base_events.py\", line 510, in _check_closed raise RuntimeError('Event loop is closed') RuntimeError: Event loop is closed Its not just the base_events.py but all files in the asyncio folder is getting this RuntimeError: Event loop is closed Observed Results: What happened? It happens fr",
+  "title": "RuntimeError: Event loop is closed",
+  "upstream": "encode/httpx",
+  "answers": [
+   "ISSUE-914"
+  ],
+  "downstream": "freqtrade/freqtrade#6399"
+ },
+ {
+  "id": "open14",
+  "report": "line numbers inaccurate Describe the bug We have a fairly large production Svelte app and was trying to migrate off rollup to esbuild. Thanks for your plugin. We are running into an issue I was hoping you can give some hints too. We are running esbuild with watch and I am creating fake errors to test the error output so we can hook up an overlay screen. The issue I am running into, is the line numbers for svelte errors are off or strange. error in js \"errors\": \"location\": \"column\":17,\"file\":\"src/components/AppRoot.svelte\",\"length\":15,\"line\":79,\"lineText\":\"import Left from \"./Left.svelte \";\",\"n",
+  "title": "line numbers inaccurate",
+  "upstream": "sveltejs/svelte",
+  "answers": [
+   "ISSUE-6440"
+  ],
+  "downstream": "EMH333/esbuild-svelte#83"
+ },
+ {
+  "id": "open15",
+  "report": "Incompatibility with pytest-flakes? After updating pytest-socket to the 0.5.0 version, I cannot use pytest-socket (0.5.0) and pytest-flakes (4.0.5) together. I see the following error: item = FlakesItem flake-8 def pytest_runtest_setup(item) - None: \"\"\"During each test item's setup phase, choose the behavior based on the configurations supplied. This is the bulk of the logic for the plugin. As the logic can be extensive, this method is allowed complexity. It may be refactored in the future to be more readable. \"\"\" # If test has the enable_socket marker, we accept this as most explicit. if \"soc",
+  "title": "Incompatibility with pytest-flakes?",
+  "upstream": "pytest-dev/pytest",
+  "answers": [
+   "ISSUE-5070"
+  ],
+  "downstream": "miketheman/pytest-socket#105"
+ },
+ {
+  "id": "open16",
+  "report": "Bug : Test collection fails for three tests with pytest 8.2.0 What happened? Fedora is preparing to upgrade pytest to 8.x (currently 8.2.0). When running tests with that version of pytest, three test cannot be collected and fail with TypeError. I used the approach below (using an empty directory) since I encountered issues with test collection previously. In this case, however, it didn't make a difference. Step 1 to 3 can be omitted, yielding the same result. Steps to Reproduce mkdir empty cd empty ln -s ../tests ../pyproject.toml . pytest -vv Traceback ========================================",
+  "title": "[Bug]: Test collection fails for three tests with pytest 8.2.0",
+  "upstream": "pytest-dev/pytest",
+  "answers": [
+   "ISSUE-12275"
+  ],
+  "downstream": "hdmf-dev/hdmf#1114"
+ },
+ {
+  "id": "open17",
+  "report": "Often getting failed to update reverse proxy to serve new deployment. At least every couple of days I am getting this: Sending HTTP traffic to next-574-web Failed to update reverse proxy to serve deployment 574 Deployment failed Restoring previous deployment Waiting for port 3000 on next-573-web Failed to update reverse proxy to serve deployment 573 Stopping service next-574-web The solution is just to reboot caddy server, and then it works fine after I redeploy, but it just means that I'm not able to just commit and walk away from my computer. I have to babysit the deployment every time.",
+  "title": "Often getting failed to update reverse proxy to serve new deployment.",
+  "upstream": "caddyserver/caddy",
+  "answers": [
+   "ISSUE-4942"
+  ],
+  "downstream": "letsdiscodev/disco-daemon#97"
+ },
+ {
+  "id": "open18",
+  "report": "bugwarrior fails on python 3.14 due to pydantic When running bugwarrior on python 3.14 (default on latest Fedora), I'm getting the following error: \u276f uv run bugwarrior pull /home/martin/dev/private/bugwarrior/bugwarrior/config/schema.py:8: UserWarning: Core Pydantic V1 functionality isn't compatible with Python 3.14 or greater. import pydantic.v1 Traceback (most recent call last): File \"/home/martin/dev/private/bugwarrior/.venv/bin/bugwarrior\", line 4, in module from bugwarrior import cli File \"/home/martin/dev/private/bugwarrior/bugwarrior/__init__.py\", line 2, in module from bugwarrior.comma",
+  "title": "bugwarrior fails on python 3.14 due to pydantic",
+  "upstream": "pydantic/pydantic",
+  "answers": [
+   "ISSUE-12363"
+  ],
+  "downstream": "GothenburgBitFactory/bugwarrior#1146"
+ },
+ {
+  "id": "open19",
+  "report": "Investigate tokio panic ( assertion failed: self.ref_count() 0 ) Sentry link: Slack thread: Current theories are: tokio bug leaky_bucket bug Call site: neon/pageserver/src/tenant/throttle.rs Line 146 in 77f3a30 let poll = acquire.as_mut().poll(cx); std::future::poll_fn( cx use std::future::Future; let poll = acquire.as_mut().poll(cx); did_throttle = did_throttle poll.is_pending(); poll ) .await; Backtrace: panic thread=compute request worker location=/home/nonroot/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tokio-1.36.0/src/runtime/task/state.rs:592:9 : assertion failed: self.ref_coun",
+  "title": "Investigate tokio panic (`assertion failed: self.ref_count() > 0`)",
+  "upstream": "tokio-rs/tokio",
+  "answers": [
+   "ISSUE-5295"
+  ],
+  "downstream": "neondatabase/neon#7162"
+ },
+ {
+  "id": "open20",
+  "report": "SvelthreeGLTF.ts + x : manually created components have to be destroyed by hand! e.g. in the Mesh component: svelthree/src/components/Mesh.svelte Line 785 in d986052 $: currentSceneActive = $svelthreeStores sti .scenes scene.userData.index_in_scenes ?.isActive I've stumbled upon this when changing test-scenes (pages) in the SvelteKit test-app. The error was thrown only when switching from the gltf-to-comp-1 test-scene to any other. gltf-to-comp-1 test-scene generates svelthree-components from a loaded GLTF file. If we e.g. change the line above to $: currentSceneActive = $svelthreeStores sti ?",
+  "title": "`SvelthreeGLTF.ts` + x : manually created components have to be destroyed by hand!",
+  "upstream": "sveltejs/svelte",
+  "answers": [
+   "ISSUE-7488"
+  ],
+  "downstream": "vatro/svelthree#100"
+ },
+ {
+  "id": "open21",
+  "report": "Breeze on Ubuntu 24.04 do not work Describe the bug docker compose up and deploy-ui service got error To Reproduce Steps to reproduce the behavior: download docker-compose.yml docker compose up -d see the output log or docker compose ps See error Expected behavior Work fine in Ubuntu LTS System Screenshots Desktop (please complete the following information): root@ampson:/opt/harbor# cat /etc/os-release PRETTY_NAME=\"Ubuntu 24.04.3 LTS\" NAME=\"Ubuntu\" VERSION_ID=\"24.04\" VERSION=\"24.04.3 LTS (Noble Numbat)\" VERSION_CODENAME=noble ID=ubuntu ID_LIKE=debian HOME_URL=\" SUPPORT_URL=\" BUG_REPORT_URL=\" P",
+  "title": "Breeze on Ubuntu 24.04 do not work",
+  "upstream": "caddyserver/caddy",
+  "answers": [
+   "ISSUE-4061"
+  ],
+  "downstream": "wise2c-devops/breeze#130"
+ },
+ {
+  "id": "open22",
+  "report": "Error: 8: Undefined index: SERVER_PORT (line 123 and line 126) Ranksystem Version - 1.3.16 Nutzt du TeamSpeak oder TeaSpeak? - TeamSpeak Pastebin Link zu deiner Ranksystem Log - System Infos: Debian 10 (Buster) Php Version 7.4.14 MariaDB 10.3 Caddy (Webserver) 1) Was hast du getan? Wollte ein anderen Webserber testen und habe nun Caddy. Alles andere l\u00e4uft auf der Seite, nur das gespamme von dem Error der oben angehangen ist geht auf die nerven und konnte den Fehler nicht finden. 2) Was war deine Erwartung? Das alles laufen tut ohne Probleme :P 3) Was ist stattdessen passiert? Beim Starten oder",
+  "title": "Error: 8: Undefined index: SERVER_PORT (line 123 and line 126)",
+  "upstream": "caddyserver/caddy",
+  "answers": [
+   "ISSUE-2952"
+  ],
+  "downstream": "Newcomer1989/TSN-Ranksystem#822"
+ },
+ {
+  "id": "open23",
+  "report": "Sorting a keyed each block messes up the DOM Describe the bug I have a keyed each block displaying items. These items can be sorted by two different criterias, whenever I resort the items, the DOM of the individual items is changed in a strange way. Div elements within the items are displayed out of order (this seems to happen for conditionally renderer elements). This only seems to happen using Vite and the vite-plugin-svelte plugin. Reproduction Here's a link reproducing the issue: You can't see the error itself on the REPL. But the same code on a Vite project has the issue, here's how it lo",
+  "title": "Sorting a keyed each block messes up the DOM",
+  "upstream": "sveltejs/svelte",
+  "answers": [
+   "ISSUE-6561"
+  ],
+  "downstream": "sveltejs/vite-plugin-svelte#117"
+ },
+ {
+  "id": "open24",
+  "report": "zenoh::open crashes in single threaded environment Describe the bug With current main branch (#c401e3a( zenoh seem not to work anymore in a single threaded tokio environment. It worked with #ba50eec To reproduce can be produced with # tokio::test async fn zenoh_create_default() let _zenoh = zenoh::open(config::default()).res_sync(); will panic with something like ---- com::communicator::tests::zenoh_create_default stdout ---- thread '...::tests::zenoh_create_default' panicked at ~/.cargo/git/checkouts/zenoh-cc237f2570fab813/c401e3a/commons/zenoh-runtime/src/lib.rs:113:9: can call blocking only",
+  "title": "zenoh::open crashes in single threaded environment",
+  "upstream": "tokio-rs/tokio",
+  "answers": [
+   "ISSUE-5843"
+  ],
+  "downstream": "eclipse-zenoh/zenoh#835"
+ },
+ {
+  "id": "open25",
+  "report": "Error: svelte reactive_declaration_non_reactive_property Hello, I'm using date-picker-svelte@2.15.1. Everything used to work fine. Today I update the package.json of my project, and now wherever the page contains date-picker-svelte, the following error will show on Chrome Dev Console. AppDatePicker.svelte:24 svelte reactive_declaration_non_reactive_property A $: statement (node_modules/.pnpm/date-picker-svelte@2.15.1_svelte@5.10.1/node_modules/date-picker-svelte/dist/DateInput.svelte:61:0) read reactive state that was not visible to the compiler. Updates to this state will not cause the statem",
+  "title": "Error: [svelte] reactive_declaration_non_reactive_property",
+  "upstream": "sveltejs/svelte",
+  "answers": [
+   "ISSUE-14532"
+  ],
+  "downstream": "kasper9n/date-picker-svelte#109"
+ },
+ {
+  "id": "open26",
+  "report": "Uvicorn =0.39 causes Pydantic generic models to fail validation Initial Checks I confirm this was discussed, and the maintainers suggest I open an issue. I'm aware that if I created this issue without a discussion, it may be closed without a response. Discussion Link - Description Pydantic generic models behave differently under Uvicorn compared to direct Python execution. When running a FastAPI app with Uvicorn ( =0.39), validation of Pydantic generic models fails, while the exact same code works as expected when executed directly in Python. In the example below, instantiating CStr inside the",
+  "title": "Uvicorn >=0.39 causes Pydantic generic models to fail validation",
+  "upstream": "pydantic/pydantic",
+  "answers": [
+   "ISSUE-12675"
+  ],
+  "downstream": "Kludex/uvicorn#2895"
+ },
+ {
+  "id": "open27",
+  "report": "v1.3.1 causes errors When I want to use the latest version of the plugin, my Traefik won't start and work: \"level\":\"error\",\"plugins\": \"sablier\",\"cloudflarewarp\",\"crowdsec-bouncer-traefik-plugin\" ,\"error\":\"unable to set up plugins environment: unable to install plugin sablier: unable to check archive integrity of the plugin github.com/sablierapp/sablier-traefik-plugin: plugin integrity check failed\",\"time\":\"2026-09-19T14:35:06+02:00\",\"message\":\"Plugins are disabled because an error has occurred.\" I switched back to v1.3.0, and it works fine. My Traefik version is \"level\":\"info\",\"version\":\"3.7.1",
+  "title": "v1.3.1 causes errors",
+  "upstream": "traefik/traefik",
+  "answers": [
+   "ISSUE-12196"
+  ],
+  "downstream": "sablierapp/sablier-traefik-plugin#63"
+ },
+ {
+  "id": "open28",
+  "report": "issues resolving DNSSEC queries with cloudflared as upstream Versions Pi-hole: v5.7 AdminLTE: v5.9 FTL: v5.12.1 Platform OS and version: Debian 11.2 Platform: Raspbery Pi 4, Docker Swarm + traefik Expected behavior Can resolve careers.intuitive.com. Actual behavior / bug Browser loads forever. dig reports error: pi@rpi:~ $ dig @127.0.0.1 careers.intuitive.com ;; Truncated, retrying in TCP mode. ;; communications error to 127.0.0.1#53: end of file ;; communications error to 127.0.0.1#53: end of file Steps to reproduce Steps to reproduce the behavior: run dig careers.intuitive.com against your p",
+  "title": "issues resolving DNSSEC queries with cloudflared as upstream",
+  "upstream": "traefik/traefik",
+  "answers": [
+   "ISSUE-7430"
+  ],
+  "downstream": "pi-hole/FTL#1263"
+ },
+ {
+  "id": "open29",
+  "report": "Browser tests failing on AKS Brief summary When the total number of virtual users are more than 100 the runner image is not spawning new jobs. k6-operator version or image grafana/k6:0.50.0-with-browser Helm chart version (if applicable) No response TestRun / PrivateLoadZone YAML apiVersion: k6.io/v1alpha1 kind: TestRun metadata: name: run-k6-from-configmap-ui spec: parallelism: 4 separate: true runner: image: grafana/k6:master-with-browser script: configMap: name: scenarios-test file: LOAD-test.js arguments: --out cloud Other environment details (if applicable) AKS Steps to reproduce the prob",
+  "title": "Browser tests failing on AKS",
+  "upstream": "grafana/k6",
+  "answers": [
+   "ISSUE-4338",
+   "ISSUE-4243"
+  ],
+  "downstream": "grafana/k6-operator#403"
+ },
+ {
+  "id": "open30",
+  "report": "error getting user state I setup authelia today using docker. When i go to the auth page I get the error \"There was an issue fetching the current user state\". When looking at the network inspection in firefox I see that I get 404 for /api/state. I am currently using mySQL database for users but am also getting the same error when using a file storage.",
+  "title": "error getting user state",
+  "upstream": "traefik/traefik",
+  "answers": [
+   "ISSUE-7020"
+  ],
+  "downstream": "authelia/authelia#1191"
+ },
+ {
+  "id": "open31",
+  "report": "v0.2.1 plugin integrity check failed When I upgrade from v0.2.0 to v0.2.1, plugin integrity check fails. ERR Plugins are disabled because an error has occurred. error=\"unable to set up plugins environment: unable to check archive integrity of the plugin github.com/crazygolem/traefik-subsonic-basicauth: plugin integrity check failed\" plugins= \"subsonic-basicauth\" The issue goes away when I revert the update: diff --git a/k8s/traefik/traefik-config.yaml b/k8s/traefik/traefik-config.yaml index cc1e451c..1f3d1938 100644 --- a/k8s/traefik/traefik-config.yaml +++ b/k8s/traefik/traefik-config.yaml @@",
+  "title": "[v0.2.1] plugin integrity check failed",
+  "upstream": "traefik/traefik",
+  "answers": [
+   "ISSUE-13845"
+  ],
+  "downstream": "crazygolem/traefik-subsonic-basicauth#4"
+ },
+ {
+  "id": "open32",
+  "report": "\"Too many open files\" in a long-running Deno process that does a lot of imports Version: Deno 2.4.3 At Framer, we use Deno for SSR-ing websites built by our users. We've recently moved to a new architecture where we run a single, persistent Deno process on a Lambda which spawns workers to import and render individual pages. After rendering is done, we close the worker. The problem we're running into is we're seeing a good amount of \"Too many open files\" errors. We don't explicitly open any files, any FD usage is just fetches and dynamic & remote imports. We audited our code and believe we don'",
+  "title": "\"Too many open files\" in a long-running Deno process that does a lot of imports",
+  "upstream": "tokio-rs/tokio",
+  "answers": [
+   "ISSUE-7399",
+   "ISSUE-7367"
+  ],
+  "downstream": "denoland/deno#31080"
+ },
+ {
+  "id": "open33",
+  "report": "drill: the recreate fails when one Argo sync operation stays Running after every Application is Synced and Healthy What happens Two of the last eight drill bringups failed at \"not every Application reached Synced+Healthy within 60m\", while all 9 Applications were Synced and Healthy at the end: Run 39079922608 (2026-10-17 23:40Z, main 87f02b2): drill-root kept operation=Running. Its last wait, first seen 23:45:39Z, was \"waiting for healthy state of argoproj.io/Application/gibson-billing-webhook and 1 more resources\". Both child Applications were Synced and Healthy in the same dump. Run 38559335",
+  "title": "drill: the recreate fails when one Argo sync operation stays Running after every Application is Synced and Healthy",
+  "upstream": "argoproj/argo-cd",
+  "answers": [
+   "ISSUE-29253"
+  ],
+  "downstream": "zeroroot-ai/hosted#24"
+ },
+ {
+  "id": "open34",
+  "report": "unable to access to /docs Hi (again), I've managed to deploy properly your app (I was trying mine at first and I successfully deployed it, but I was unable to access the /docs page, so decided to go with yours). With your app, cloning your project, and building, packaging and deploying it, I have an error when access the /docs page, is that expected ? FYI that's the same error I also have when accessing my project, even if I put maximum RAM it doesn't change anything. Looking at the log doesn't give anything relevant (or maybe I didn't look at the proper place ?) START RequestId: 8681588b-b3c5",
+  "title": "unable to access to /docs",
+  "upstream": "fastapi/fastapi",
+  "answers": [
+   "ISSUE-829"
+  ],
+  "downstream": "iwpnd/fastapi-aws-lambda-example#2"
+ },
+ {
+  "id": "open35",
+  "report": "dim size mismatch error running demo.py I came across similar issue as I downloaded \"Version 1.0\" of SMPL-X a few days ago, and tried with both Python3.6 and 3.7 in virtualenv as indicated in issue . However, it still reports dimension mismatch errors. Traceback (most recent call last): File \"demo.py\", line 129, in module pred_output = smpl(betas=pred_betas, body_pose=pred_rotmat :,1: , global_orient=pred_rotmat :,0 .unsqueeze(1), pose2rot=False) File \"/home/co/work/SPIN/spin-venvpy36/lib/python3.6/site-packages/torch/nn/modules/module.py\", line 493, in __call__ result = self.forward(*input, *",
+  "title": "dim size mismatch error running demo.py",
+  "upstream": "kornia/kornia",
+  "answers": [
+   "ISSUE-317"
+  ],
+  "downstream": "nkolot/SPIN#44"
+ },
+ {
+  "id": "open37",
+  "report": "Incomplete data in Reviews.jl and occasional ding sound I'm getting multiple rows 10-50 of incomplete data at seemingly random places at multiple places in the jl file while checking up on it during reviewscraping, It seems to be consistent over a single period of rows and a single appid at that period. I also keep getting a Windows Message 'Ding' sound every 3-5 min but not sure if that's connected to the error. I don't get the problem while only reviewscraping a couple games but crawling many give me this so might be that im getting incomplete responses due to to much fetching. Really dont k",
+  "title": "Incomplete data in Reviews.jl and occasional ding sound",
+  "upstream": "scrapy/scrapy",
+  "answers": [
+   "ISSUE-845"
+  ],
+  "downstream": "prncc/steam-scraper#9"
+ },
+ {
+  "id": "open38",
+  "report": "scrapyd poll error 2013-02-26 16:02:56+0100 - Unhandled Error Traceback (most recent call last): File \"/home/innuendo/.virtualenvs/nazya/local/lib/python2.7/site-packages/twisted/internet/base.py\", line 805, in runUntilCurrent call.func(*call.args, **call.kw) File \"/home/innuendo/.virtualenvs/nazya/local/lib/python2.7/site-packages/twisted/internet/task.py\", line 218, in __call__ d = defer.maybeDeferred(self.f, *self.a, **self.kw) File \"/home/innuendo/.virtualenvs/nazya/local/lib/python2.7/site-packages/twisted/internet/defer.py\", line 138, in maybeDeferred result = f(*args, **kw) File \"/home/",
+  "title": "scrapyd poll error",
+  "upstream": "scrapy/scrapy",
+  "answers": [
+   "ISSUE-28"
+  ],
+  "downstream": "scrapy/scrapyd#6"
+ },
+ {
+  "id": "open39",
+  "report": "BUG ( DataLoader ) sanity check fails due to Input type (torch.FloatTensor) and weight type (torch.cuda.FloatTensor) Bug description Hi there! I have previously created my first LightningDataModule. More specifically, a NonGeoDataModule which inherits from there (see torchgeo-fork. Interestingly, when I try to run this module I get RuntimeError: Input type (torch.FloatTensor) and weight type (torch.cuda.FloatTensor) should be the same or input should be a MKLDNN tensor and weight is a dense tensor. Even more intersting is the fact, that if I override the transfer_batch_to_device like: def tran",
+  "title": "[BUG] (`DataLoader`) sanity check fails due to `Input type (torch.FloatTensor) and weight type (torch.cuda.FloatTensor)`",
+  "upstream": "kornia/kornia",
+  "answers": [
+   "ISSUE-3066"
+  ],
+  "downstream": "Lightning-AI/pytorch-lightning#20456"
+ },
+ {
+  "id": "open40",
+  "report": "Stack trace on one of my endpoints As soon as cats starts up against one of my endpoints, it blows up: ********* ***** \u25b6 start Start fuzzing path /v1/my/endpointl ********* ***** \u2716 error Something went wrong while running CATS! java.lang.StringIndexOutOfBoundsException: begin 0, end -1, length 14 at java.base/java.lang.String.checkBoundsBeginEnd(String.java:3319) at java.base/java.lang.String.substring(String.java:1874) at com.endava.cats.model.factory.FuzzingDataFactory.lambda$addNewCombination$9(FuzzingDataFactory.java:320) at java.base/java.util.HashMap.forEach(HashMap.java:1336) at com.end",
+  "title": "Stack trace on one of my endpoints",
+  "upstream": "fastapi/fastapi",
+  "answers": [
+   "ISSUE-240"
+  ],
+  "downstream": "Endava/cats#8"
+ },
+ {
+  "id": "open41",
+  "report": "Unexpected error on walkthrough I have begun to work on my lazy-beancount setup and am following the instruction found in the docs (e.g., this). I have progressed to the point of entering today's values. After a bit of explanation, the next step is to check for errors. Instead of the pad or balance errors mentioned in the docs, I see the following error: Error applying plugin \"beancount_lazy_plugins.valuation\": Traceback (most recent call last): File \"/opt/venv/lib/python3.12/site-packages/beancount/loader.py\", line 716, in run_transformations entries, plugin_errors = callback(entries, options",
+  "title": "Unexpected error on walkthrough",
+  "upstream": "streamlit/streamlit",
+  "answers": [
+   "ISSUE-13305"
+  ],
+  "downstream": "Evernight/lazy-beancount#15"
+ },
+ {
+  "id": "open42",
+  "report": "\"IndentationError: Unexpected Indent\" when running scrapy, blank csv file Hello, when running scrapy using default arguments, I am prompted with an Indentation Error, scrapy outputs the task is completed, and I'm left with a blank csv file. Does anyone know how I can troubleshoot this issue? _scrapy crawl fb -a email=\"@gmail.com\" -a password=\"pwd\" -a page=\"DonaldTrump\" -a lang=\"en\" -o Trump.csv_ 2020-06-12 10:49:57 scrapy.utils.log INFO: Scrapy 2.1.0 started (bot: fbcrawl) 2020-06-12 10:49:57 scrapy.utils.log INFO: Versions: lxml 4.5.1.0, libxml2 2.9.10, cssselect 1.1.0, parsel 1.6.0, w3lib 1.",
+  "title": "\"IndentationError: Unexpected Indent\" when running scrapy, blank csv file",
+  "upstream": "scrapy/scrapy",
+  "answers": [
+   "ISSUE-4477"
+  ],
+  "downstream": "rugantio/fbcrawl#62"
+ },
+ {
+  "id": "open43",
+  "report": "Possible deadlock with bidirectional streaming Hello. Got interesting problem with bidirectional streaming through grpc connection in .Net. I have three servers, like client - client-server - server. client write in request stream requests, client-server process it (sort of), and server makes another requests to third party services (which is kinda slow). Problem occures when i write to request stream on client several dozens big requests (about 35-37 kb), server (through client-server) receives it, and starts process it. I think i should say that producer (client) is much faster than consumer",
+  "title": "Possible deadlock with bidirectional streaming",
+  "upstream": "dapr/dapr",
+  "answers": [
+   "ISSUE-8244"
+  ],
+  "downstream": "grpc/grpc-dotnet#2576"
+ },
+ {
+  "id": "open44",
+  "report": "Panic: Unexpected end of JSON input Brief summary This problem was handled before in . But it seems the problem persists in some cases. Test run ID: 155041. xk6-browser version 0fcdd36 OS Linux Docker version and image (if applicable) No response Steps to reproduce the problem Run the same script in several times on a restricted platform. Expected behaviour Not panics. Actual behaviour Panics. panic: GoError: parsing remote object value: unexpected end of JSON input goroutine 214897 running : go.k6.io/k6/js/common.Throw(0x174df7b?, 0x19f6860?, 0xc0006b1740? ) go.k6.io/k6@v0.45.1-0.202307250902",
+  "title": "Panic: Unexpected end of JSON input",
+  "upstream": "grafana/k6",
+  "answers": [
+   "ISSUE-4403"
+  ],
+  "downstream": "grafana-cold-storage/xk6-browser#987"
+ },
+ {
+  "id": "open45",
+  "report": "LLMOrchestrator never stops: failed to invoke scheduled actor reminder named: run-activity due to: failed to invoke 'AddWorkflowEvent' method on workflow actor: error from worfklow actor: no such instance exists Maybe I am doing something wrong but here is my code which gives correct answer but never stops. LLM Orchestrator continously repeats following output: == APP == INFO:dapr_agents.workflow.task:Invoking Task with LLM... == APP == INFO:dapr_agents.llm.utils.request:Structured Mode Activated! Mode=json. == APP == INFO:dapr_agents.llm.openai.chat:Invoking ChatCompletion API. == APP == INFO",
+  "title": "LLMOrchestrator never stops: failed to invoke scheduled actor reminder named: run-activity due to: failed to invoke 'AddWorkflowEvent' method on workflow actor: error from worfklow actor: no such instance exists",
+  "upstream": "dapr/dapr",
+  "answers": [
+   "ISSUE-7824"
+  ],
+  "downstream": "dapr/dapr-agents#76"
+ },
+ {
+  "id": "open47",
+  "report": "airflow workers idle after redis connection errors we are using celery executors and had redis connection issues last night. after redis was online again the workers could reconnect but did not execute any task anymore. all the tasks which should be run timed out waiting in the queue. worker restart solves the problem immediately log before restart attached, thats the end of the log (copied at 9 am one today) ... 2025-05-25 18:05:00,485: INFO/ForkPoolWorker-15 Filling up the DagBag from /stackable/app/git/current/stages/int/apps/platform-core/dags/deadbeef.py 2025-05-25 18:05:00,648: INFO/Fork",
+  "title": "airflow workers idle after redis connection errors",
+  "upstream": "celery/celery",
+  "answers": [
+   "ISSUE-8030"
+  ],
+  "downstream": "stackabletech/airflow-operator#631"
+ },
+ {
+  "id": "open48",
+  "report": "Crash on Python 3.14, lastest pydantic: \"_eval_type() got an unexpected keyword argument\" Hi, On Python 3.14, a freshly installed bump-my-version crashed immediately. I am on Ubuntu 24.04. The crash only occurs on Python 3.14, and with the latest release of pydantic, being 2.12.4. This one was released on November 5. $ uvx --python 3.13 bump-my-version Usage: bump-my-version OPTIONS COMMAND ARGS ... (...) $ uvx --python 3.14 --with \"pydantic!=2.12.4\" bump-my-version Usage: bump-my-version OPTIONS COMMAND ARGS ... (...) uvx --python 3.13 --with \"pydantic==2.12.4\" bump-my-version Usage: bump-my-",
+  "title": "Crash on Python 3.14, lastest pydantic: \"_eval_type() got an unexpected keyword argument\"",
+  "upstream": "pydantic/pydantic",
+  "answers": [
+   "ISSUE-12501"
+  ],
+  "downstream": "callowayproject/bump-my-version#385"
+ }
+]

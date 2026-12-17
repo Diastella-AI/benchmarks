@@ -1,0 +1,128 @@
+{
+ "case": "open48",
+ "arm": "c",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "pydantic/pydantic",
+ "answer_issue": 12544,
+ "confidence": "low",
+ "note": "pydantic 2.12.4 passes prefer_fwd_module to typing._eval_type. That keyword doesn't exist in early Python 3.14 pre-releases (rc1 and rc2). Issue 12544 has the same error and the same version combination. Its reporter found it only happened on 3.14.0rc1 and worked on the final 3.14.0. Issues 12501, 12527 and 12597 show the same error, and 12501 was also traced to a Python version mismatch. So this may be an environment mismatch rather than a true library bug, and I'm not sure which report counts as the match.",
+ "tool_calls": 12,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 20,
+  "output": 2325,
+  "cache_read": 53761,
+  "cache_write": 12122
+ },
+ "cost_usd": 0.059,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Python 3.14 pydantic 2.12.4 _eval_type() got an unexpected keyword argument",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12544\", \"title\": \"Regression in v2.12.4 on Python 3.14: TypeError: _eval_type() got an unexpected keyword argument 'prefer_fwd_module'\", \"state\": \"fixed\", \"reported_on\": \"2025-11-19\", \"closed_by\": [\"PR-315\"], \"first_release_after_the_fix\": \"v2.13.5\", \"words_shared_with_your_description\": [\"python\", \"_eval_type\", \"unexpected\", \"keyword\", \"argument\"]}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12597\", \"title\": \"TypeError: _eval_type() got an unexpected keyword argument 'prefer_fwd_module'\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-12-01\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"_eval_type\", \"unexpected\", \"keyword\", \"argument\"]}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-13036\", \"title\": \"TypeError: 'function' object is not subscriptable when method named type on BaseMode on python 3.14+\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-04-06\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"python\"]}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12527\", \"title\": \"error on pydantic import in Python 3.14t\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-11-12\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"python\"]}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12915\", \"title\": \"Unexpected assertion e"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "pydantic/pydantic",
+    "number": 12544
+   },
+   "result": "{\"title\": \"Regression in v2.12.4 on Python 3.14: TypeError: _eval_type() got an unexpected keyword argument 'prefer_fwd_module'\", \"state\": \"closed\", \"opened_on\": \"2025-11-19\", \"closed_on\": \"2025-11-19\", \"labels\": [\"bug V2\", \"pending\"], \"text\": \"### Initial Checks\\n\\n- [x] I confirm that I'm using Pydantic V2\\n\\n### Description\\n\\nI am trying to run a FastAPI application using Python 3.14.\\nI encountered a `TypeError` related to `_eval_type` and `prefer_fwd_module` when using **Pydantic v2.12.4**.\\n\\nInterestingly, **this error does not occur with Pydantic v2.12.0**. It seems to be a regression or an incompatibility introduced in the newer version regarding Python 3.14's internal changes.\\n\\n| Package | Working Environment | Failing Environment |\\n| :--- | :--- | :--- |\\n| **Pydantic** | **2.12.0** | **2.12.4** |\\n| **FastAPI** | 0.118.2 | 0.121.2 |\\n| **Python** | 3.14 | 3.14 |\\n| **Result** | \\u2705 Success | \\u274c TypeError |\\n\\n### Traceback\\n\\n```text\\nTraceback (most recent call last):\\n  ...\\n  File \\\"/.../site-packages/pydantic/_internal/_typing_extra.py\\\", line 524, in _eval_type\\n    evaluated = typing._eval_type(  # type: ignore\\n        value,\\n    ...\\n        prefer_fwd_module=True,\\n    )\\nTypeError: _eval_type() got an unexpected keyword argument 'prefer_fwd_module'\\n```\\n\\n### Example Code\\n\\n```Python\\nfrom fastapi import FastAPI\\nimport uvicorn\\n\\napp = FastAPI()\\n\\n@app.get(\\\"/health\\\")\\nasync def health():\\n    return {\\\"message\\\": \\\"It worked!!\\\"}\\n\\nif "
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "pydantic/pydantic",
+    "number": 12597
+   },
+   "result": "{\"title\": \"TypeError: _eval_type() got an unexpected keyword argument 'prefer_fwd_module'\", \"state\": \"closed\", \"opened_on\": \"2025-12-01\", \"closed_on\": \"2025-12-02\", \"labels\": [\"bug V2\", \"pending\"], \"text\": \"### Initial Checks\\n\\n- [x] I confirm that I'm using Pydantic V2\\n\\n### Description\\n\\nWhile testing some projects of mine with the python version 3.14 and pydantic 2.12.5 i got the following exception:\\n\\n```\\nTraceback (most recent call last):\\n  File \\\"/home/hideyoshi/Programming/Personal/python-jit/.venv/lib/python3.14/site-packages/pydantic/_internal/_typing_extra.py\\\", line 455, in eval_type_backport\\n    return _eval_type_backport(value, globalns, localns, type_params)\\n  File \\\"/home/hideyoshi/Programming/Personal/python-jit/.venv/lib/python3.14/site-packages/pydantic/_internal/_typing_extra.py\\\", line 492, in _eval_type_backport\\n    return _eval_type(value, globalns, localns, type_params)\\n  File \\\"/home/hideyoshi/Programming/Personal/python-jit/.venv/lib/python3.14/site-packages/pydantic/_internal/_typing_extra.py\\\", line 524, in _eval_type\\n    evaluated = typing._eval_type(  # type: ignore\\n        value,\\n    ...<9 lines>...\\n        prefer_fwd_module=True,\\n    )\\nTypeError: _eval_type() got an unexpected keyword argument 'prefer_fwd_module'\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \\\"/home/hideyoshi/Programming/Personal/python-jit/main.py\\\", line 1, in <module>\\n    from fastapi impo"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "prefer_fwd_module _eval_type 2.12.4",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "[{\"repository\": \"pydantic/pydantic\", \"number\": 12544, \"title\": \"Regression in v2.12.4 on Python 3.14: TypeError: _eval_type() got an unexpected keyword argument 'prefer_fwd_module'\", \"state\": \"closed\", \"opened_on\": \"2025-11-19\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 12501, \"title\": \"2.12.4 errors with latest openai\", \"state\": \"closed\", \"opened_on\": \"2025-11-09\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 12527, \"title\": \"error on pydantic import in Python 3.14t\", \"state\": \"closed\", \"opened_on\": \"2025-11-12\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 12564, \"title\": \"AwareDatetime not working with python 3.14\", \"state\": \"closed\", \"opened_on\": \"2025-11-22\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "pydantic/pydantic",
+    "number": 12527
+   },
+   "result": "{\"title\": \"error on pydantic import in Python 3.14t\", \"state\": \"closed\", \"opened_on\": \"2025-11-12\", \"closed_on\": \"2025-11-13\", \"labels\": [\"bug V2\", \"pending\"], \"text\": \"### Initial Checks\\n\\n- [x] I confirm that I'm using Pydantic V2\\n\\n### Description\\n\\nthis happens when i import qdrant_client, which uses pydantic:\\n\\n```None2025-11-12 15:33:45 [..] Traceback (most recent call last):\\n2025-11-12 15:33:45 [..]   File \\\"C:\\\\Users\\\\anon\\\\repos\\\\AI_Grotto\\\\venv_314t\\\\Lib\\\\site-packages\\\\pydantic\\\\_internal\\\\_typing_extra.py\\\", line 455, in eval_type_backport\\n2025-11-12 15:33:45 [..]     return _eval_type_backport(value, globalns, localns, type_params)\\n2025-11-12 15:33:45 [..]   File \\\"C:\\\\Users\\\\anon\\\\repos\\\\AI_Grotto\\\\venv_314t\\\\Lib\\\\site-packages\\\\pydantic\\\\_internal\\\\_typing_extra.py\\\", line 492, in _eval_type_backport\\n2025-11-12 15:33:45 [..]     return _eval_type(value, globalns, localns, type_params)\\n2025-11-12 15:33:45 [..]   File \\\"C:\\\\Users\\\\anon\\\\repos\\\\AI_Grotto\\\\venv_314t\\\\Lib\\\\site-packages\\\\pydantic\\\\_internal\\\\_typing_extra.py\\\", line 524, in _eval_type\\n2025-11-12 15:33:45 [..]     evaluated = typing._eval_type(  # type: ignore\\n2025-11-12 15:33:45 [..]         value,\\n2025-11-12 15:33:45 [..]     ...<9 lines>...\\n2025-11-12 15:33:45 [..]         prefer_fwd_module=True,\\n2025-11-12 15:33:45 [..]     )\\n2025-11-12 15:33:45 [..] TypeError: _eval_type() got an unexpected keyword argument 'prefer_fwd_module'```\\n\\n\\n\\n### Python, Pydantic & OS Version\\n\\n```Text"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Crash on Python 3.14 pydantic 2.12.4 _eval_type unexpected keyword argument",
+    "repository": "callowayproject/bump-my-version"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "eval_type_backport Python 3.14 _eval_type prefer_fwd_module",
+    "repository": "alexmojaki/eval_type_backport"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Python 3.14 support",
+    "repository": "alexmojaki/eval_type_backport"
+   },
+   "result": "[{\"repository\": \"alexmojaki/eval_type_backport\", \"number\": 29, \"title\": \"Support for Python 3.14\", \"state\": \"closed\", \"opened_on\": \"2025-11-12\"}, {\"repository\": \"alexmojaki/eval_type_backport\", \"number\": 30, \"title\": \"Consider deprecating the package\", \"state\": \"closed\", \"opened_on\": \"2025-11-12\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "_eval_type() got an unexpected keyword argument 'prefer_fwd_module' pydantic 2.12.4 3.14",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"pydantic/pydantic\", \"number\": 12544, \"title\": \"Regression in v2.12.4 on Python 3.14: TypeError: _eval_type() got an unexpected keyword argument 'prefer_fwd_module'\", \"state\": \"closed\", \"opened_on\": \"2025-11-19\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 12564, \"title\": \"AwareDatetime not working with python 3.14\", \"state\": \"closed\", \"opened_on\": \"2025-11-22\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 12501, \"title\": \"2.12.4 errors with latest openai\", \"state\": \"closed\", \"opened_on\": \"2025-11-09\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 12527, \"title\": \"error on pydantic import in Python 3.14t\", \"state\": \"closed\", \"opened_on\": \"2025-11-12\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "alexmojaki/eval_type_backport",
+    "number": 29
+   },
+   "result": "{\"title\": \"Support for Python 3.14\", \"state\": \"closed\", \"opened_on\": \"2025-11-12\", \"closed_on\": \"2025-11-13\", \"labels\": [], \"text\": \"Can support for python 3.14 be added?\\n\\nThank you\", \"first_comments\": [\"Sure, PR welcome, but you shouldn't need to install it in Python 3.14\", \"@alexmojaki Thanks for the quick reply! \\ud83d\\ude4f\\n\\nThe issue happens because `eval_type_backport` tries to subclass `typing.ForwardRef`, which is no longer allowed in **Python 3.14**, resulting in:\\n\\n```\\nTypeError: Cannot subclass ForwardRef\\n```\\n\\nThis error appeared when using **Wireup**, which depends on `eval_type_backport`.\\nHere\\u2019s the related discussion on the Wireup repository:\\n[[TypeError: Cannot subclass ForwardRef on Python 3.14 due to eval_type_backport usage #87](https://github.com/maldoinc/wire\", \"Responded about what wireup should do. In this repo, I guess ideally it would defer constructing classes and stuff until `typing._eval_type` had failed.\\n\\n@johnslavik any interest in this?\", \"Sure! Please assign me, I'll look into it this evening\"]}"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "pydantic/pydantic",
+    "number": 12501
+   },
+   "result": "{\"title\": \"2.12.4 errors with latest openai\", \"state\": \"closed\", \"opened_on\": \"2025-11-09\", \"closed_on\": \"2025-11-10\", \"labels\": [\"bug V2\", \"pending\"], \"text\": \"### Initial Checks\\n\\n- [x] I confirm that I'm using Pydantic V2\\n\\n### Description\\n\\nRunning the below snippet results in an error\\n\\n```\\nTypeError: _eval_type() got an unexpected keyword argument 'prefer_fwd_module'\\nUnable to evaluate type annotation 'ClassVar[ConfigDict]'.\\n```\\n\\nit runs fine with `2.12.3`\\n\\n<details>\\n\\n<summary>Full traceback</summary>\\n\\n```\\nTraceback (most recent call last):\\n  File \\\"/Users/samuel/code/paig-console/oai_example.py\\\", line 8, in <module>\\n    from openai import OpenAI\\n  File \\\"/Users/samuel/Library/Caches/uv/environments-v2/oai-example-1d143803c2ae3639/lib/python3.14/site-packages/openai/__init__.py\\\", line 9, in <module>\\n    from . import types\\n  File \\\"/Users/samuel/Library/Caches/uv/environments-v2/oai-example-1d143803c2ae3639/lib/python3.14/site-packages/openai/types/__init__.py\\\", line 5, in <module>\\n    from .batch import Batch as Batch\\n  File \\\"/Users/samuel/Library/Caches/uv/environments-v2/oai-example-1d143803c2ae3639/lib/python3.14/site-packages/openai/types/batch.py\\\", line 6, in <module>\\n    from .._models import BaseModel\\n  File \\\"/Users/samuel/Library/Caches/uv/environments-v2/oai-example-1d143803c2ae3639/lib/python3.14/site-packages/openai/_models.py\\\", line 86, in <module>\\n    class BaseModel(pydantic.BaseModel):\\n    ...<303 lines>...\\n            "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "2.12.4 Python 3.14.0rc typing._eval_type prefer_fwd_module",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "pydantic/pydantic",
+    "issue": 12544,
+    "confidence": "low",
+    "note": "pydantic 2.12.4 passes prefer_fwd_module to typing._eval_type. That keyword doesn't exist in early Python 3.14 pre-releases (rc1 and rc2). Issue 12544 has the same error and the same version combination. Its reporter found it only happened on 3.14.0rc1 and worked on the final 3.14.0. Issues 12501, 12527 and 12597 show the same error, and 12501 was also traced to a Python version mismatch. So this may be an environment mismatch rather than a true library bug, and I'm not sure which report counts as the match."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

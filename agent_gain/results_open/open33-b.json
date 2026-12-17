@@ -1,0 +1,122 @@
+{
+ "case": "open33",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no Argo CD issue that clearly explains this failure. Two issues are close. #10561 has the same \"waiting for healthy state of argoproj.io/Application\" message, but it is triggered by deleting child Applications programmatically, which this report doesn't describe. #23765 is about Applications stuck in \"Syncing\" after a v2-to-v3 upgrade. It involves a stale operationState and not a parent waiting on child health. I'm answering none instead of guessing.",
+ "tool_calls": 11,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 1672,
+  "cache_read": 31931,
+  "cache_write": 9220
+ },
+ "cost_usd": 0.043,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Argo CD app-of-apps parent Application operation stays Running \"waiting for healthy state of argoproj.io/Application\" although child Applications are Synced and Healthy",
+    "libraries": [
+     "argoproj/argo-cd"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"dapr/dapr\", \"report\": \"ISSUE-10569\", \"title\": \"BulkPublishEventAsync hangs in DaprRuntimeCapabilities when daprd has no gRPC reflection service (regression in 1.18)\", \"state\": \"open\", \"reported_on\": \"2026-09-28\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8472\", \"title\": \"Probing Dapr's /healthz endpoint throws sidecar error\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-02-07\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8507\", \"title\": \"Sidecars crash during SQLite name resolution cleanup process\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-02-20\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-9258\", \"title\": \"Non-atomic workflow creation causes zombie workflows\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-01-05\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-8470\", \"title\": \"Runtime stall with large number of spawn_blocking tasks\", \"state\": \"open\", \"reported_on\": \"2026-09-14\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-10337\", "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "sync operation stuck Running waiting for healthy state of argoproj.io/Application child healthy",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "[{\"repository\": \"argoproj/argo-cd\", \"number\": 23765, \"title\": \"[v2 to v3] Successfully Synced and Healthy Applications (some) show up stuck at \\\"Syncing\\\" until Application is deleted/recreated\", \"state\": \"open\", \"opened_on\": \"2025-07-11\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 7437, \"title\": \"Application dependencies\", \"state\": \"open\", \"opened_on\": \"2021-10-14\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 2789, \"title\": \"Helm chart + values files from Git\", \"state\": \"closed\", \"opened_on\": \"2019-12-02\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "app of apps operation Running hang child Application healthy health not refreshed parent",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "argoproj/argo-cd",
+    "number": 23765
+   },
+   "result": "{\"title\": \"[v2 to v3] Successfully Synced and Healthy Applications (some) show up stuck at \\\"Syncing\\\" until Application is deleted/recreated\", \"state\": \"open\", \"opened_on\": \"2025-07-11\", \"closed_on\": null, \"labels\": [\"bug\"], \"text\": \"<!-- If you are trying to resolve an environment-specific issue or have a one-off question about the edge case that does not require a feature then please consider asking a question in argocd slack [channel](https://argoproj.github.io/community/join-slack). -->\\n\\nChecklist:\\n\\n* [x] I've searched in the docs and FAQ for my answer: https://bit.ly/argocd-faq.\\n* [x] I've included steps to reproduce the bug. <-- N/A\\n* [x] I've pasted the output of `argocd version`.\\n\\n**Describe the bug**\\n\\nAfter I upgraded to ArgoCD v3.x (initially v3.0.6, now v3.0.11) from v2.x, we see some apps showing as \\\"Syncing\\\" in the UI, despite being successfully synced and healthy:\\n\\n\\n<img width=\\\"70%\\\" height=\\\"211\\\" alt=\\\"Image\\\" src=\\\"https://github.com/user-attachments/assets/778ea227-a6d8-43c9-a585-347c05149402\\\" />\\n\\nBut the app is **Synced and Healthy** and no managed resources are actually syncing:\\n\\n```\\n$ kubectl get application <redacted>\\nNAME                       SYNC STATUS   HEALTH STATUS\\n<redacted>                 Synced        Healthy\\n```\\n\\n<img width=\\\"50%\\\" height=\\\"370\\\" alt=\\\"Image\\\" src=\\\"https://github.com/user-attachments/assets/48324f03-e648-438c-a38c-ad900ef5e2e1\\\" />\\n\\n\\n**To Reproduce**\\n\\nNot entirely sure, but seemed to happen a"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "waiting for healthy state of argoproj.io/Application sync stuck Running",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "[{\"repository\": \"argoproj/argo-cd\", \"number\": 10561, \"title\": \"ArgoCD sync stuck in \\\"waiting for healthy state of argoproj.io/Application/abc\\\" after programmatically deleting an application\", \"state\": \"open\", \"opened_on\": \"2022-09-09\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 23765, \"title\": \"[v2 to v3] Successfully Synced and Healthy Applications (some) show up stuck at \\\"Syncing\\\" until Application is deleted/recreated\", \"state\": \"open\", \"opened_on\": \"2025-07-11\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 21079, \"title\": \"ArgoCD Application Stuck in OutOfSync When Deploying Multiple CRDs\", \"state\": \"open\", \"opened_on\": \"2024-12-05\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 5620, \"title\": \"argocd progressing state \\\"forever\\\"\", \"state\": \"open\", \"opened_on\": \"2021-02-26\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 7437, \"title\": \"Application dependencies\", \"state\": \"open\", \"opened_on\": \"2021-10-14\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 6880, \"title\": \"waiting for completion of hook and hook never succeds\", \"state\": \"closed\", \"opened_on\": \"2021-08-02\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 15317, \"title\": \"App health stuck at \\\"Progressing\\\" forever when pod has `restartPolicy: Never`\", \"state\": \"closed\", \"opened_on\": \"2023-09-01\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 25523, \"title\": \"ArgoCD Applications stuck syncing forever (managed namespace presync stuck in running)\", \"state\": \"closed\", \"opened_on\": \"2025-12-04\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "root app sync operation never completes child application healthy waiting for healthy state",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "argoproj/argo-cd",
+    "number": 10561
+   },
+   "result": "{\"title\": \"ArgoCD sync stuck in \\\"waiting for healthy state of argoproj.io/Application/abc\\\" after programmatically deleting an application\", \"state\": \"open\", \"opened_on\": \"2022-09-09\", \"closed_on\": null, \"labels\": [\"bug\", \"feature:sync-waves\"], \"text\": \"Hi,\\r\\n\\r\\nwe are observing a problem with our ArgoCD-based deployment (originally we used 2.0.3, but updated to the latest 2.4.11, where we still observe the same behavior). What we do is probably a bit unorthodox, but let me first try to briefly explain what we do and how it fails - if you are interested in the \\\"Why\\\", I wrote a bit about that at the end of the description. Maybe there are much better ways to do what we want to do - I would also be happy to hear about such proposals.\\r\\n\\r\\nWe have an ArgoCD application that only consists of a single K8s manifest that creates a namespace (the \\\"namespace app\\\"). With another ArgoCD application we deploy our actual \\\"product\\\" (the \\\"product app\\\", which uses a Helm chart) into this namespace. Optionally, there are also some more helper apps for each product app. Together, the namespace app, product app, and the helper apps form what we call a \\\"slot\\\". \\r\\nThis approach works fine for the initial deployment. Note that we not only have _one_ such pair of namespace app and product app in our cluster, but _many_. All these apps are subresources of a single \\\"app of apps\\\"/\\\"master app\\\", which is set to autosync.\\r\\n\\r\\nWhat we now want to do is being able to \\\"reset\\\" the ap"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "sync stuck waiting for healthy state Application child already Healthy stale health controller cache",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "[{\"repository\": \"argoproj/argo-cd\", \"number\": 23765, \"title\": \"[v2 to v3] Successfully Synced and Healthy Applications (some) show up stuck at \\\"Syncing\\\" until Application is deleted/recreated\", \"state\": \"open\", \"opened_on\": \"2025-07-11\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "app-of-apps parent sync hangs Running child Application Healthy sync wave operation never finishes",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "app of apps sync stuck waiting for healthy state child application sync wave",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "[{\"repository\": \"argoproj/argo-cd\", \"number\": 23765, \"title\": \"[v2 to v3] Successfully Synced and Healthy Applications (some) show up stuck at \\\"Syncing\\\" until Application is deleted/recreated\", \"state\": \"open\", \"opened_on\": \"2025-07-11\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 7437, \"title\": \"Application dependencies\", \"state\": \"open\", \"opened_on\": \"2021-10-14\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 10561, \"title\": \"ArgoCD sync stuck in \\\"waiting for healthy state of argoproj.io/Application/abc\\\" after programmatically deleting an application\", \"state\": \"open\", \"opened_on\": \"2022-09-09\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 2789, \"title\": \"Helm chart + values files from Git\", \"state\": \"closed\", \"opened_on\": \"2019-12-02\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 4298, \"title\": \"Argocd out of memory after upgrade\", \"state\": \"closed\", \"opened_on\": \"2020-09-10\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "operation stuck in Running although all resources healthy, resources not re-evaluated until controller restart",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no Argo CD issue that clearly explains this failure. Two issues are close. #10561 has the same \"waiting for healthy state of argoproj.io/Application\" message, but it is triggered by deleting child Applications programmatically, which this report doesn't describe. #23765 is about Applications stuck in \"Syncing\" after a v2-to-v3 upgrade. It involves a stale operationState and not a parent waiting on child health. I'm answering none instead of guessing."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

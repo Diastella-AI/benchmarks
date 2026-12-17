@@ -1,0 +1,72 @@
+{
+ "case": "open42",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "scrapy/scrapy",
+ "answer_issue": 4477,
+ "confidence": "medium",
+ "note": "Scrapy 2.1.0's is_generator_with_return_value runs ast.parse(dedent(inspect.getsource(callback))). That raises IndentationError when a callback has a flush-left docstring or multiline string, which fbcrawl's spider likely has. The error is raised while the callback is checked, so no items are scraped and the CSV is empty. I did not see the reporter's full traceback or the fbcrawl source, so the match rests on the symptom and the Scrapy version. #4931 describes the same failure and points to #4477 as its cause.",
+ "tool_calls": 5,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 12,
+  "output": 1254,
+  "cache_read": 16218,
+  "cache_write": 7230
+ },
+ "cost_usd": 0.0323,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "IndentationError: unexpected indent when running scrapy crawl, blank csv file, Scrapy 2.1.0",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"scrapy/scrapy\", \"report\": \"ISSUE-769\", \"title\": \"CrawlerSettings is broken in scrapy 0.24\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2014-06-27\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"scrapy/scrapy\", \"report\": \"ISSUE-4671\", \"title\": \"Add docs for FEEDS.uri_params and FEED_URI_PARAMS\", \"state\": \"fixed\", \"reported_on\": \"2020-07-09\", \"closed_by\": [\"PR-4724\"], \"first_release_after_the_fix\": \"2.4.0\", \"words_shared_with_your_description\": []}, {\"library\": \"scrapy/scrapy\", \"report\": \"ISSUE-5323\", \"title\": \"Warning: Unable to determine whether or not callable is a generator with a return value [unable to parse decorated class methods]\", \"state\": \"fixed\", \"reported_on\": \"2021-11-17\", \"closed_by\": [\"PR-5691\"], \"first_release_after_the_fix\": \"2.7.1\", \"words_shared_with_your_description\": []}, {\"library\": \"scrapy/scrapy\", \"report\": \"ISSUE-7426\", \"title\": \"Regression in Scrapy 2.15.0: FEED_EXPORTERS keys with dots fail with NameError in getwithbase()\", \"state\": \"fixed\", \"reported_on\": \"2026-04-13\", \"closed_by\": [\"PR-7449\"], \"first_release_after_the_fix\": \"2.15.1\", \"words_shared_with_your_description\": []}, {\"library\": \"scrapy/scrapy\", \"report\": \"ISSUE-1280\", \"title\": \"CrawlerProcess settings have no effect on spider settings if Crawler is passed to crawl method\", \"state\": \"fixed\", \"reported_on\": \"2015-06-03\", \"closed_by\": [\"PR-7647\"], \"first_release_after_the_fix\": \"2.17.0\", \"w"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "IndentationError unexpected indent scrapy crawl",
+    "repository": "scrapy/scrapy"
+   },
+   "result": "[{\"repository\": \"scrapy/scrapy\", \"number\": 4931, \"title\": \"warn_on_generator_with_return_value IndentationError failure\", \"state\": \"closed\", \"opened_on\": \"2020-12-18\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "scrapy/scrapy",
+    "number": 4931
+   },
+   "result": "{\"title\": \"warn_on_generator_with_return_value IndentationError failure\", \"state\": \"closed\", \"opened_on\": \"2020-12-18\", \"closed_on\": \"2020-12-19\", \"labels\": [], \"text\": \"`<!--\\r\\n\\r\\nThanks for taking an interest in Scrapy! `yahnoproblem`\\r\\n`deletedeletedeletedeletedeletedelete`\\r\\nwith respect:`deletedeletedeletedeletedelete`\\r\\n\\r\\nThe following is a suggested template `oh ilove templates, fill me in`\\r\\n\\r\\n### Description\\r\\n\\r\\nThe `warn_on_generator_with_return_value` function fails to correctly dedent (supposedly) spider code and breaks with bogus `IndentationError`. If I remove a (correctly indented) comment block at some part of the code, or comment out a method, the error stops happening.\\r\\n\\r\\nThis happened after I upgraded scrapy in a project (obv. `warn_on_generator_with_return_value` is new).\\r\\nI've been too lazy to track this down and find an MWE for it, sorry. I can't really tell what triggers the issue. The spider code is split across various files and classes and has various comment blocks. Also, indents are tabs in those files, in case that matters (and no, no spaces mixing, I checked lots).\\r\\n\\r\\nI just removed the line in `scraper.py` and now it's fixed ^^\\r\\nhttps://github.com/scrapy/scrapy/blob/d0af0086085741cb2580b8231f31cbad44a73cf5/scrapy/core/scraper.py#L149\\r\\n\\r\\nSlightly anonymoused log (can you tell?):\\r\\n```py\\r\\n2020-20-20 20:20:20 [scrapy.core.engine] INFO: Spider opened\\r\\n2020-20-20 20:20:20 [scrapy.extensions.logstats] INFO: Crawled 0 "
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "scrapy/scrapy",
+    "number": 4477
+   },
+   "result": "{\"title\": \"is_generator_with_return_value raises IndentationError with a flush left doc string\", \"state\": \"closed\", \"opened_on\": \"2020-04-08\", \"closed_on\": \"2021-03-22\", \"labels\": [\"bug\"], \"text\": \"### Description\\r\\n\\r\\nCode that is accepted by the python interpreter raises when fed through `textwrap.dedent`\\r\\n\\r\\n### Steps to Reproduce\\r\\n\\r\\n1. Create `is_generator_bug.py` with the content below (which I simplified from [the `is_generator_with_return_value` method body](https://github.com/scrapy/scrapy/blob/2.0.1/scrapy/utils/misc.py#L186-L187)\\r\\n2. Run `python is_generator_bug.py`\\r\\n3. Observe the kaboom\\r\\n\\r\\n```python\\r\\nimport ast\\r\\nimport inspect\\r\\nfrom textwrap import dedent\\r\\nclass Bob:\\r\\n    def doit(self):\\r\\n        \\\"\\\"\\\"\\r\\nthis line is flush left\\r\\n        \\\"\\\"\\\"\\r\\n        if True:\\r\\n            yield 1234\\r\\n\\r\\nif __name__ == '__main__':\\r\\n    b = Bob()\\r\\n    c = b.doit\\r\\n    if inspect.isgeneratorfunction(c):\\r\\n        tree = ast.parse(dedent(inspect.getsource(c)))\\r\\n```\\r\\n\\r\\n**Expected behavior:** [What you expect to happen]\\r\\n\\r\\nNo Error\\r\\n\\r\\n**Actual behavior:** [What actually happens]\\r\\n\\r\\n```console\\r\\n$ python3.7 is_generator_bug.py\\r\\nTraceback (most recent call last):\\r\\n  File \\\"is_generator_bug.py\\\", line 16, in <module>\\r\\n    tree = ast.parse(dedent(inspect.getsource(c)))\\r\\n  File \\\"/usr/local/Cellar/python/3.7.7/Frameworks/Python.framework/Versions/3.7/lib/python3.7/ast.py\\\", line 35, in parse\\r\\n    return compile(sour"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "IndentationError Unexpected Indent blank csv file",
+    "repository": "rugantio/fbcrawl"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "scrapy/scrapy",
+    "issue": 4477,
+    "confidence": "medium",
+    "note": "Scrapy 2.1.0's is_generator_with_return_value runs ast.parse(dedent(inspect.getsource(callback))). That raises IndentationError when a callback has a flush-left docstring or multiline string, which fbcrawl's spider likely has. The error is raised while the callback is checked, so no items are scraped and the CSV is empty. I did not see the reporter's full traceback or the fbcrawl source, so the match rests on the symptom and the Scrapy version. #4931 describes the same failure and points to #4477 as its cause."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

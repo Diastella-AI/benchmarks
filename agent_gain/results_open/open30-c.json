@@ -1,0 +1,56 @@
+{
+ "case": "open30",
+ "arm": "c",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "medium",
+ "note": "No matching upstream bug found. The 404 on /api/state is most likely a proxy or routing configuration problem, not a known bug in a dependency. The lookup tool returned only unrelated Traefik and Prefect reports.",
+ "tool_calls": 3,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 8,
+  "output": 500,
+  "cache_read": 3820,
+  "cache_write": 3064
+ },
+ "cost_usd": 0.0131,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Authelia docker \"There was an issue fetching the current user state\" 404 for /api/state",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"traefik/traefik\", \"report\": \"ISSUE-7020\", \"title\": \"Intermittent 404 on v2.2.2\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2020-07-09\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"404\"]}, {\"library\": \"traefik/traefik\", \"report\": \"ISSUE-13881\", \"title\": \"errors middleware: status syntax error\", \"state\": \"open\", \"reported_on\": \"2026-09-09\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"traefik/traefik\", \"report\": \"ISSUE-11968\", \"title\": \"Small Documentation error on Expose/Docker/Add Middlewares\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-08-02\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"docker\"]}, {\"library\": \"traefik/traefik\", \"report\": \"ISSUE-12253\", \"title\": \"Error response from daemon: client version 1.24 is too old\", \"state\": \"fixed\", \"reported_on\": \"2025-11-10\", \"closed_by\": [\"PR-12256\", \"PR-120\"], \"first_release_after_the_fix\": \"v3.6.1\", \"words_shared_with_your_description\": []}, {\"library\": \"traefik/traefik\", \"report\": \"ISSUE-7679\", \"title\": \"Deploying with an empty Host rule breaks all routing in Docker / Docker Swarm\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2020-12-16\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"docker\"]}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-20879\","
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "There was an issue fetching the current user state 404 /api/state",
+    "repository": "authelia/authelia"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "authelia api/state 404",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"danvk/dygraphs\", \"number\": 404, \"title\": \"Add a @license tag to all toplevel source files\", \"state\": \"closed\", \"opened_on\": \"2014-10-20\"}, {\"repository\": \"calzoneman/sync\", \"number\": 404, \"title\": \"Add user option to disable emote rendering\", \"state\": \"closed\", \"opened_on\": \"2014-10-23\"}, {\"repository\": \"openfl/openfl\", \"number\": 404, \"title\": \"Can't change Vector's length on neko target\", \"state\": \"closed\", \"opened_on\": \"2014-11-26\"}, {\"repository\": \"dustinrue/ControlPlane\", \"number\": 404, \"title\": \"Ampersand being incorrectly escaped\", \"state\": \"closed\", \"opened_on\": \"2015-04-13\"}, {\"repository\": \"chw1989/reaver-wps\", \"number\": 404, \"title\": \"1.3 perfect for Virginmedia Superhubs...dont upgrade\", \"state\": \"open\", \"opened_on\": \"2015-04-06\"}, {\"repository\": \"xuelangcxy/robotium\", \"number\": 404, \"title\": \"APK test stuck after app is automatically opened\", \"state\": \"closed\", \"opened_on\": \"2015-04-02\"}, {\"repository\": \"swig/swig\", \"number\": 404, \"title\": \"bug in python swig wrapper generation\", \"state\": \"closed\", \"opened_on\": \"2015-05-03\"}, {\"repository\": \"netfengxia/js-test-driver\", \"number\": 404, \"title\": \"running tests with code coverage doesn't finish\", \"state\": \"closed\", \"opened_on\": \"2015-05-13\"}]"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "medium",
+    "note": "No matching upstream bug found. The 404 on /api/state is most likely a proxy or routing configuration problem, not a known bug in a dependency. The lookup tool returned only unrelated Traefik and Prefect reports."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

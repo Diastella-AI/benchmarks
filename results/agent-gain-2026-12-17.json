@@ -946,5 +946,1125 @@
   }
  },
  "in_one_sentence": "Over two runs of 52 real failures a coding agent (Claude Sonnet 5.5) named the linked bug in 21 of 104 sessions with the lookup and in 13 of 104 with GitHub search alone. The first run met the bar set beforehand (12 against 7); the repeat alone did not (9 against 6, interval -3.6 to 16.0 points); both runs together do, narrowly (7.7 points, interval by library 0.9 to 15.6). Of the seven cases gained in the first run, three were gained again.",
- "spent_usd_in_all": 6.18
+ "spent_usd_in_all": 11.93,
+ "the_third_arm_on_new_cases": {
+  "rules": "rules 13 to 18 of backend/scripts/agent_gain.py, written before any of its sessions",
+  "the_sentence_added_to_the_lookups_description": "Open the first one or two reports it returns with github_read_issue before you rule them out: a title often does not show whether a report explains a failure.",
+  "new_cases_drawn": 48,
+  "pairs_not_drawn_before": 98,
+  "the_reading": {
+   "read_on": "2026-12-17",
+   "read_by": "the builder, each report once, title and the next 250 characters, without the linked bug or the library's name on screen",
+   "left_out": {
+    "open36": "a task for after a move to Python 3 (check a version, make sure an error does not reappear), not a report of a failure",
+    "open46": "a request for a way to turn off some spans, not a failure"
+   },
+   "kept": 46,
+   "note": "Three kept cases are thin or phrased as a question (open05, open11, open20) but report something failing; rule 2 removes only what is not a failure."
+  },
+  "result": {
+   "scored_on": "2026-12-17",
+   "new_cases_with_both_sessions": 46,
+   "right_with_the_lookup_as_before": 10,
+   "right_with_the_added_sentence": 12,
+   "right_only_with_the_sentence": 2,
+   "right_only_without_it": 0,
+   "difference": 0.0435,
+   "interval_95_by_library": [
+    0.0,
+    0.0976
+   ],
+   "as_before": {
+    "the_lookup_returned_the_linked_report_in": 12,
+    "of_those_opened": 8,
+    "of_those_given": 4
+   },
+   "with_the_sentence": {
+    "the_lookup_returned_the_linked_report_in": 14,
+    "of_those_opened": 11,
+    "of_those_given": 8
+   },
+   "tool_calls": {
+    "b": 347,
+    "c": 367
+   },
+   "spent_usd": 2.86,
+   "the_bar": "not established",
+   "by_case": [
+    {
+     "case": "open01",
+     "library": "encode/httpx",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 3,
+      "c": 2
+     },
+     "cost_usd": 0.0268
+    },
+    {
+     "case": "open02",
+     "library": "encode/httpx",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 12
+     },
+     "cost_usd": 0.0853
+    },
+    {
+     "case": "open03",
+     "library": "pytest-dev/pytest",
+     "b": false,
+     "c": true,
+     "tool_calls": {
+      "b": 9,
+      "c": 6
+     },
+     "cost_usd": 0.0742
+    },
+    {
+     "case": "open04",
+     "library": "vitejs/vite",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 12
+     },
+     "cost_usd": 0.0914
+    },
+    {
+     "case": "open05",
+     "library": "encode/httpx",
+     "b": false,
+     "c": true,
+     "tool_calls": {
+      "b": 12,
+      "c": 7
+     },
+     "cost_usd": 0.1087
+    },
+    {
+     "case": "open06",
+     "library": "pytest-dev/pytest",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 10,
+      "c": 8
+     },
+     "cost_usd": 0.0615
+    },
+    {
+     "case": "open07",
+     "library": "vitejs/vite",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 12
+     },
+     "cost_usd": 0.0904
+    },
+    {
+     "case": "open08",
+     "library": "tokio-rs/tokio",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 3,
+      "c": 3
+     },
+     "cost_usd": 0.0389
+    },
+    {
+     "case": "open09",
+     "library": "pydantic/pydantic",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 5,
+      "c": 9
+     },
+     "cost_usd": 0.073
+    },
+    {
+     "case": "open10",
+     "library": "vitejs/vite",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 4,
+      "c": 11
+     },
+     "cost_usd": 0.0495
+    },
+    {
+     "case": "open11",
+     "library": "caddyserver/caddy",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 3,
+      "c": 6
+     },
+     "cost_usd": 0.0366
+    },
+    {
+     "case": "open12",
+     "library": "vitejs/vite",
+     "b": true,
+     "c": true,
+     "tool_calls": {
+      "b": 4,
+      "c": 2
+     },
+     "cost_usd": 0.0363
+    },
+    {
+     "case": "open13",
+     "library": "encode/httpx",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 7,
+      "c": 5
+     },
+     "cost_usd": 0.0588
+    },
+    {
+     "case": "open14",
+     "library": "sveltejs/svelte",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 9,
+      "c": 12
+     },
+     "cost_usd": 0.0773
+    },
+    {
+     "case": "open15",
+     "library": "pytest-dev/pytest",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 11,
+      "c": 12
+     },
+     "cost_usd": 0.0602
+    },
+    {
+     "case": "open16",
+     "library": "pytest-dev/pytest",
+     "b": true,
+     "c": true,
+     "tool_calls": {
+      "b": 12,
+      "c": 12
+     },
+     "cost_usd": 0.0978
+    },
+    {
+     "case": "open17",
+     "library": "caddyserver/caddy",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 12
+     },
+     "cost_usd": 0.0855
+    },
+    {
+     "case": "open18",
+     "library": "pydantic/pydantic",
+     "b": true,
+     "c": true,
+     "tool_calls": {
+      "b": 11,
+      "c": 5
+     },
+     "cost_usd": 0.0633
+    },
+    {
+     "case": "open19",
+     "library": "tokio-rs/tokio",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 9
+     },
+     "cost_usd": 0.0596
+    },
+    {
+     "case": "open20",
+     "library": "sveltejs/svelte",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 5,
+      "c": 10
+     },
+     "cost_usd": 0.0381
+    },
+    {
+     "case": "open21",
+     "library": "caddyserver/caddy",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 9,
+      "c": 12
+     },
+     "cost_usd": 0.0619
+    },
+    {
+     "case": "open22",
+     "library": "caddyserver/caddy",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 9,
+      "c": 6
+     },
+     "cost_usd": 0.0813
+    },
+    {
+     "case": "open23",
+     "library": "sveltejs/svelte",
+     "b": true,
+     "c": true,
+     "tool_calls": {
+      "b": 5,
+      "c": 2
+     },
+     "cost_usd": 0.0386
+    },
+    {
+     "case": "open24",
+     "library": "tokio-rs/tokio",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 2,
+      "c": 6
+     },
+     "cost_usd": 0.0322
+    },
+    {
+     "case": "open25",
+     "library": "sveltejs/svelte",
+     "b": true,
+     "c": true,
+     "tool_calls": {
+      "b": 5,
+      "c": 3
+     },
+     "cost_usd": 0.0355
+    },
+    {
+     "case": "open26",
+     "library": "pydantic/pydantic",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 12
+     },
+     "cost_usd": 0.0799
+    },
+    {
+     "case": "open27",
+     "library": "traefik/traefik",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 5,
+      "c": 5
+     },
+     "cost_usd": 0.0587
+    },
+    {
+     "case": "open28",
+     "library": "traefik/traefik",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 5,
+      "c": 11
+     },
+     "cost_usd": 0.0548
+    },
+    {
+     "case": "open29",
+     "library": "grafana/k6",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 4,
+      "c": 11
+     },
+     "cost_usd": 0.062
+    },
+    {
+     "case": "open30",
+     "library": "traefik/traefik",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 3,
+      "c": 3
+     },
+     "cost_usd": 0.0262
+    },
+    {
+     "case": "open31",
+     "library": "traefik/traefik",
+     "b": true,
+     "c": true,
+     "tool_calls": {
+      "b": 4,
+      "c": 4
+     },
+     "cost_usd": 0.0514
+    },
+    {
+     "case": "open32",
+     "library": "tokio-rs/tokio",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 11,
+      "c": 11
+     },
+     "cost_usd": 0.0728
+    },
+    {
+     "case": "open33",
+     "library": "argoproj/argo-cd",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 11,
+      "c": 11
+     },
+     "cost_usd": 0.0918
+    },
+    {
+     "case": "open34",
+     "library": "fastapi/fastapi",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 6,
+      "c": 8
+     },
+     "cost_usd": 0.0644
+    },
+    {
+     "case": "open35",
+     "library": "kornia/kornia",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 12
+     },
+     "cost_usd": 0.0623
+    },
+    {
+     "case": "open37",
+     "library": "scrapy/scrapy",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 3,
+      "c": 3
+     },
+     "cost_usd": 0.0294
+    },
+    {
+     "case": "open38",
+     "library": "scrapy/scrapy",
+     "b": true,
+     "c": true,
+     "tool_calls": {
+      "b": 5,
+      "c": 5
+     },
+     "cost_usd": 0.0428
+    },
+    {
+     "case": "open39",
+     "library": "kornia/kornia",
+     "b": true,
+     "c": true,
+     "tool_calls": {
+      "b": 8,
+      "c": 7
+     },
+     "cost_usd": 0.0747
+    },
+    {
+     "case": "open40",
+     "library": "fastapi/fastapi",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 4,
+      "c": 6
+     },
+     "cost_usd": 0.0319
+    },
+    {
+     "case": "open41",
+     "library": "streamlit/streamlit",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 6,
+      "c": 7
+     },
+     "cost_usd": 0.0515
+    },
+    {
+     "case": "open42",
+     "library": "scrapy/scrapy",
+     "b": true,
+     "c": true,
+     "tool_calls": {
+      "b": 5,
+      "c": 5
+     },
+     "cost_usd": 0.0626
+    },
+    {
+     "case": "open43",
+     "library": "dapr/dapr",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 12
+     },
+     "cost_usd": 0.0662
+    },
+    {
+     "case": "open44",
+     "library": "grafana/k6",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 9,
+      "c": 12
+     },
+     "cost_usd": 0.0508
+    },
+    {
+     "case": "open45",
+     "library": "dapr/dapr",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 6,
+      "c": 6
+     },
+     "cost_usd": 0.055
+    },
+    {
+     "case": "open47",
+     "library": "celery/celery",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 12
+     },
+     "cost_usd": 0.1338
+    },
+    {
+     "case": "open48",
+     "library": "pydantic/pydantic",
+     "b": true,
+     "c": true,
+     "tool_calls": {
+      "b": 6,
+      "c": 8
+     },
+     "cost_usd": 0.0694
+    }
+   ]
+  },
+  "in_one_sentence": "On 46 new cases, run twice, the agent was right in 20 of 92 sessions with the lookup as it is and in 21 of 92 with one sentence more in its description (open the first reports before ruling them out): 1.1 points, interval by library -2.3 to 4.6: not established, and the product is not changed. With the sentence the agent opened a returned linked report in 22 of 28 sessions against 16 of 26, and gave it in 13 against 8, yet was right no more often overall.",
+  "the_repeat": {
+   "scored_on": "2026-12-17",
+   "new_cases_with_both_sessions": 46,
+   "right_with_the_lookup_as_before": 10,
+   "right_with_the_added_sentence": 9,
+   "right_only_with_the_sentence": 1,
+   "right_only_without_it": 2,
+   "difference": -0.0217,
+   "interval_95_by_library": [
+    -0.0667,
+    0.0
+   ],
+   "as_before": {
+    "the_lookup_returned_the_linked_report_in": 14,
+    "of_those_opened": 8,
+    "of_those_given": 4
+   },
+   "with_the_sentence": {
+    "the_lookup_returned_the_linked_report_in": 14,
+    "of_those_opened": 11,
+    "of_those_given": 5
+   },
+   "tool_calls": {
+    "b": 362,
+    "c": 382
+   },
+   "spent_usd": 2.89,
+   "the_bar": "not established",
+   "by_case": [
+    {
+     "case": "open01",
+     "library": "encode/httpx",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 3,
+      "c": 3
+     },
+     "cost_usd": 0.0323
+    },
+    {
+     "case": "open02",
+     "library": "encode/httpx",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 12
+     },
+     "cost_usd": 0.0891
+    },
+    {
+     "case": "open03",
+     "library": "pytest-dev/pytest",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 3,
+      "c": 6
+     },
+     "cost_usd": 0.0568
+    },
+    {
+     "case": "open04",
+     "library": "vitejs/vite",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 12
+     },
+     "cost_usd": 0.0879
+    },
+    {
+     "case": "open05",
+     "library": "encode/httpx",
+     "b": true,
+     "c": true,
+     "tool_calls": {
+      "b": 9,
+      "c": 10
+     },
+     "cost_usd": 0.1096
+    },
+    {
+     "case": "open06",
+     "library": "pytest-dev/pytest",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 11,
+      "c": 12
+     },
+     "cost_usd": 0.0833
+    },
+    {
+     "case": "open07",
+     "library": "vitejs/vite",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 12
+     },
+     "cost_usd": 0.0919
+    },
+    {
+     "case": "open08",
+     "library": "tokio-rs/tokio",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 3,
+      "c": 3
+     },
+     "cost_usd": 0.0397
+    },
+    {
+     "case": "open09",
+     "library": "pydantic/pydantic",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 4,
+      "c": 12
+     },
+     "cost_usd": 0.0838
+    },
+    {
+     "case": "open10",
+     "library": "vitejs/vite",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 11,
+      "c": 12
+     },
+     "cost_usd": 0.0621
+    },
+    {
+     "case": "open11",
+     "library": "caddyserver/caddy",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 2,
+      "c": 3
+     },
+     "cost_usd": 0.0245
+    },
+    {
+     "case": "open12",
+     "library": "vitejs/vite",
+     "b": true,
+     "c": true,
+     "tool_calls": {
+      "b": 4,
+      "c": 3
+     },
+     "cost_usd": 0.0379
+    },
+    {
+     "case": "open13",
+     "library": "encode/httpx",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 7,
+      "c": 8
+     },
+     "cost_usd": 0.0774
+    },
+    {
+     "case": "open14",
+     "library": "sveltejs/svelte",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 11,
+      "c": 12
+     },
+     "cost_usd": 0.0655
+    },
+    {
+     "case": "open15",
+     "library": "pytest-dev/pytest",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 12
+     },
+     "cost_usd": 0.0686
+    },
+    {
+     "case": "open16",
+     "library": "pytest-dev/pytest",
+     "b": true,
+     "c": true,
+     "tool_calls": {
+      "b": 12,
+      "c": 12
+     },
+     "cost_usd": 0.0999
+    },
+    {
+     "case": "open17",
+     "library": "caddyserver/caddy",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 12
+     },
+     "cost_usd": 0.0938
+    },
+    {
+     "case": "open18",
+     "library": "pydantic/pydantic",
+     "b": true,
+     "c": false,
+     "tool_calls": {
+      "b": 6,
+      "c": 7
+     },
+     "cost_usd": 0.052
+    },
+    {
+     "case": "open19",
+     "library": "tokio-rs/tokio",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 6,
+      "c": 7
+     },
+     "cost_usd": 0.0537
+    },
+    {
+     "case": "open20",
+     "library": "sveltejs/svelte",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 1,
+      "c": 10
+     },
+     "cost_usd": 0.0472
+    },
+    {
+     "case": "open21",
+     "library": "caddyserver/caddy",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 8,
+      "c": 4
+     },
+     "cost_usd": 0.0453
+    },
+    {
+     "case": "open22",
+     "library": "caddyserver/caddy",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 7,
+      "c": 4
+     },
+     "cost_usd": 0.0717
+    },
+    {
+     "case": "open23",
+     "library": "sveltejs/svelte",
+     "b": true,
+     "c": true,
+     "tool_calls": {
+      "b": 3,
+      "c": 4
+     },
+     "cost_usd": 0.0423
+    },
+    {
+     "case": "open24",
+     "library": "tokio-rs/tokio",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 2,
+      "c": 2
+     },
+     "cost_usd": 0.0265
+    },
+    {
+     "case": "open25",
+     "library": "sveltejs/svelte",
+     "b": true,
+     "c": true,
+     "tool_calls": {
+      "b": 9,
+      "c": 3
+     },
+     "cost_usd": 0.0456
+    },
+    {
+     "case": "open26",
+     "library": "pydantic/pydantic",
+     "b": false,
+     "c": true,
+     "tool_calls": {
+      "b": 12,
+      "c": 9
+     },
+     "cost_usd": 0.0711
+    },
+    {
+     "case": "open27",
+     "library": "traefik/traefik",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 5,
+      "c": 4
+     },
+     "cost_usd": 0.0588
+    },
+    {
+     "case": "open28",
+     "library": "traefik/traefik",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 7,
+      "c": 5
+     },
+     "cost_usd": 0.0459
+    },
+    {
+     "case": "open29",
+     "library": "grafana/k6",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 6,
+      "c": 12
+     },
+     "cost_usd": 0.0438
+    },
+    {
+     "case": "open30",
+     "library": "traefik/traefik",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 4,
+      "c": 5
+     },
+     "cost_usd": 0.0299
+    },
+    {
+     "case": "open31",
+     "library": "traefik/traefik",
+     "b": true,
+     "c": true,
+     "tool_calls": {
+      "b": 5,
+      "c": 3
+     },
+     "cost_usd": 0.0498
+    },
+    {
+     "case": "open32",
+     "library": "tokio-rs/tokio",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 10
+     },
+     "cost_usd": 0.0857
+    },
+    {
+     "case": "open33",
+     "library": "argoproj/argo-cd",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 12
+     },
+     "cost_usd": 0.1011
+    },
+    {
+     "case": "open34",
+     "library": "fastapi/fastapi",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 7,
+      "c": 9
+     },
+     "cost_usd": 0.0619
+    },
+    {
+     "case": "open35",
+     "library": "kornia/kornia",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 12
+     },
+     "cost_usd": 0.0585
+    },
+    {
+     "case": "open37",
+     "library": "scrapy/scrapy",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 8,
+      "c": 12
+     },
+     "cost_usd": 0.0495
+    },
+    {
+     "case": "open38",
+     "library": "scrapy/scrapy",
+     "b": true,
+     "c": true,
+     "tool_calls": {
+      "b": 9,
+      "c": 9
+     },
+     "cost_usd": 0.0544
+    },
+    {
+     "case": "open39",
+     "library": "kornia/kornia",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 11
+     },
+     "cost_usd": 0.0575
+    },
+    {
+     "case": "open40",
+     "library": "fastapi/fastapi",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 6,
+      "c": 12
+     },
+     "cost_usd": 0.0442
+    },
+    {
+     "case": "open41",
+     "library": "streamlit/streamlit",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 4,
+      "c": 5
+     },
+     "cost_usd": 0.0362
+    },
+    {
+     "case": "open42",
+     "library": "scrapy/scrapy",
+     "b": true,
+     "c": true,
+     "tool_calls": {
+      "b": 5,
+      "c": 5
+     },
+     "cost_usd": 0.0495
+    },
+    {
+     "case": "open43",
+     "library": "dapr/dapr",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 12
+     },
+     "cost_usd": 0.0628
+    },
+    {
+     "case": "open44",
+     "library": "grafana/k6",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 10
+     },
+     "cost_usd": 0.0579
+    },
+    {
+     "case": "open45",
+     "library": "dapr/dapr",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 7,
+      "c": 4
+     },
+     "cost_usd": 0.058
+    },
+    {
+     "case": "open47",
+     "library": "celery/celery",
+     "b": false,
+     "c": false,
+     "tool_calls": {
+      "b": 12,
+      "c": 12
+     },
+     "cost_usd": 0.1138
+    },
+    {
+     "case": "open48",
+     "library": "pydantic/pydantic",
+     "b": true,
+     "c": false,
+     "tool_calls": {
+      "b": 11,
+      "c": 12
+     },
+     "cost_usd": 0.1145
+    }
+   ]
+  },
+  "both_runs_together": {
+   "cases": 46,
+   "right_answers_of_all_sessions": {
+    "the_lookup_as_before": 20,
+    "with_the_added_sentence": 21,
+    "sessions_in_each_arm": 92
+   },
+   "difference_in_the_share_right": 0.0109,
+   "interval_95_by_library": [
+    -0.0227,
+    0.0455
+   ],
+   "as_before": {
+    "the_lookup_returned_the_linked_report_in": 26,
+    "of_those_opened": 16,
+    "of_those_given": 8
+   },
+   "with_the_sentence": {
+    "the_lookup_returned_the_linked_report_in": 28,
+    "of_those_opened": 22,
+    "of_those_given": 13
+   },
+   "cases_where_an_arm_gave_a_different_verdict_in_the_two_runs": {
+    "as_before": 2,
+    "with_the_sentence": 5
+   },
+   "the_bar_for_changing_the_product": "not established: nothing is changed"
+  },
+  "spent_usd": 5.75
+ }
 }

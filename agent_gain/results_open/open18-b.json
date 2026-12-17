@@ -1,0 +1,122 @@
+{
+ "case": "open18",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "pydantic/pydantic",
+ "answer_issue": 12363,
+ "confidence": "medium",
+ "note": "The report's text cuts off before the final error. bugwarrior imports pydantic.v1 and shows the \"isn't compatible with Python 3.14\" warning, so the crash is most likely pydantic.v1's ConfigError \"unable to infer type for attribute\". That is the failure in pydantic #12363, which the pydantic maintainers closed as unsupported on 3.14. I did not confirm the exact error text for bugwarrior. Related issues are #12618 (the premature warning) and #11613 (initial 3.14 support).",
+ "tool_calls": 11,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 18,
+  "output": 1865,
+  "cache_read": 25278,
+  "cache_write": 7316
+ },
+ "cost_usd": 0.0395,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "pydantic.v1 Core Pydantic V1 functionality isn't compatible with Python 3.14 traceback error",
+    "libraries": [
+     "pydantic/pydantic"
+    ]
+   },
+   "result": "The lookup could not be asked: HTTPError"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "pydantic.v1 Python 3.14 compatible",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "[{\"repository\": \"pydantic/pydantic\", \"number\": 12618, \"title\": \"Premature warning about Python 3.14 in pydantic.v1\", \"state\": \"closed\", \"opened_on\": \"2025-12-10\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 11613, \"title\": \"Add initial support for Python 3.14\", \"state\": \"closed\", \"opened_on\": \"2025-03-24\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "pydantic.v1 python 3.14 fails unable to infer type for attribute",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "[{\"repository\": \"pydantic/pydantic\", \"number\": 11613, \"title\": \"Add initial support for Python 3.14\", \"state\": \"closed\", \"opened_on\": \"2025-03-24\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "pydantic/pydantic",
+    "number": 12618
+   },
+   "result": "{\"title\": \"Premature warning about Python 3.14 in pydantic.v1\", \"state\": \"closed\", \"opened_on\": \"2025-12-10\", \"closed_on\": \"2025-12-18\", \"labels\": [\"feature request\"], \"text\": \"### Initial Checks\\n\\n- [x] I confirm that I'm using Pydantic V2\\n\\n### Description\\n\\nWhen a module is imported `from pydantic.v1` and a user is running Python 3.14, they'll get a warning: \\\"Core Pydantic V1 functionality isn't compatible with Python 3.14 or greater.\\\"\\n\\nOn the surface, the logic here is sound: if the user is importing something from `pydantic.v1` they must be about to use that thing, so let's warn them that it's not going to work.\\n\\nBut there are packages that import classes from V1 just to _check_ if the end user is using V1. For example, [LangChain in this file](https://github.com/langchain-ai/langchain/blob/master/libs/core/langchain_core/utils/pydantic.py).\\n\\nIn these cases, the warning is confusing and sends developers down a rabbit hole of trying to work out \\\"who's trying to use Pydantic V1?\\\" and if they don't know Python intimately, they might think that different packages are using different versions of Pydantic at the same time and they're clashing, all rather unpleasant, considering that nothing's actually wrong!\\n\\nI see three possible futures:\\n1. Python 3.14 users in this situation get warnings, they can ignore them (warning fatigue, not great)\\n2. All packages that do this \\\"import from `pydantic.v1` to check usage\\\" pattern fix their code to check in some way that"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "bugwarrior fails on python 3.14 due to pydantic",
+    "repository": "GothenburgBitFactory/bugwarrior"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "pydantic.v1 Python 3.14 TypeError ConfigError class definition annotations",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Python 3.14 pydantic.v1 BaseSettings error",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "pydantic v1 python 3.14 unable to infer type",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"amazon-braket/amazon-braket-schemas-python\", \"number\": 234, \"title\": \"Python 3.14: the `pydantic.v1` models need pydantic >= 2.13\", \"state\": \"open\", \"opened_on\": \"2026-10-06\"}, {\"repository\": \"vikadata/vika.py\", \"number\": 62, \"title\": \"pydantic.errors.ConfigError: unable to infer type for attribute \\\"property\\\"\", \"state\": \"open\", \"opened_on\": \"2026-07-05\"}, {\"repository\": \"langgenius/dify\", \"number\": 43768, \"title\": \"bump to python 3.14\", \"state\": \"open\", \"opened_on\": \"2026-10-09\"}, {\"repository\": \"prowler-cloud/prowler\", \"number\": 12649, \"title\": \"Immediate crash in Python 3.14\", \"state\": \"open\", \"opened_on\": \"2026-08-28\"}, {\"repository\": \"clearbluejar/pyghidra-mcp\", \"number\": 57, \"title\": \"support python 3.14?\", \"state\": \"open\", \"opened_on\": \"2026-03-09\"}, {\"repository\": \"MolSSI/QCEngine\", \"number\": 481, \"title\": \"pydantic v2 / Python 3.14 incompatibility\", \"state\": \"open\", \"opened_on\": \"2025-08-26\"}, {\"repository\": \"cproctor/qualitative-coding\", \"number\": 102, \"title\": \"Python 3.14: `pydantic.v1.errors.ConfigError: unable to infer type for attribute \\\"REGEX\\\"`\", \"state\": \"open\", \"opened_on\": \"2026-02-11\"}, {\"repository\": \"peopledatalabs/peopledatalabs-python\", \"number\": 255, \"title\": \"Lacks python 3.14+ support (pydantic failure)\", \"state\": \"open\", \"opened_on\": \"2026-01-13\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "3.14 pydantic.v1 ConfigError unable to infer type for attribute",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "[{\"repository\": \"pydantic/pydantic\", \"number\": 11613, \"title\": \"Add initial support for Python 3.14\", \"state\": \"closed\", \"opened_on\": \"2025-03-24\"}, {\"repository\": \"pydantic/pydantic\", \"number\": 12363, \"title\": \"2.12.0: pydantic.v1.errors.ConfigError: unable to infer type for attribute for pydantic.v1 in Python 3.14\", \"state\": \"closed\", \"opened_on\": \"2025-10-09\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Python 3.14 support v1 models annotations deferred",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "[{\"repository\": \"pydantic/pydantic\", \"number\": 11613, \"title\": \"Add initial support for Python 3.14\", \"state\": \"closed\", \"opened_on\": \"2025-03-24\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "pydantic/pydantic",
+    "number": 12363
+   },
+   "result": "{\"title\": \"2.12.0: pydantic.v1.errors.ConfigError: unable to infer type for attribute for pydantic.v1 in Python 3.14\", \"state\": \"closed\", \"opened_on\": \"2025-10-09\", \"closed_on\": \"2025-10-13\", \"labels\": [\"bug V2\"], \"text\": \"### Initial Checks\\n\\n- [x] I confirm that I'm using Pydantic V2\\n\\n### Description\\n\\nI am using the Pydantic V1 compatibility module in Pydantic 2.12.0 (i.e., `from pydantic.v1 import BaseModel`).\\n\\nWhen trying to instantiate a simple model:\\n\\n```\\nclass QuestGiver(BaseModel):\\n\\n    name: str\\n    faction: Optional[str] = None\\n    location: str = \\\"Adventurer's Guild\\\"\\n```\\n\\nI get an error:\\n\\n`pydantic.v1.errors.ConfigError: unable to infer type for attribute \\\"faction\\\"`\\n\\n<details>\\n<summary>Full traceback</summary>\\n<pre>\\nTraceback (most recent call last):\\n  File \\\"<stdin>\\\", line 1, in <module>\\n    from erdantic.examples.pydantic_v1 import Party\\n  File \\\"/Users/jay/repos/erdantic/erdantic/examples/__init__.py\\\", line 3, in <module>\\n    from erdantic.examples import dataclasses, pydantic, pydantic_v1\\n  File \\\"/Users/jay/repos/erdantic/erdantic/examples/pydantic_v1.py\\\", line 39, in <module>\\n    class QuestGiver(BaseModel):\\n    ...<10 lines>...\\n        location: str = \\\"Adventurer's Guild\\\"\\n  File \\\"/Users/jay/repos/erdantic/.pixi/envs/test-py314/lib/python3.14/site-packages/pydantic/v1/main.py\\\", line 221, in __new__\\n    inferred = ModelField.infer(\\n        name=var_name,\\n    ...<3 lines>...\\n        config=config,\\n    )\\n  File \\"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "pydantic/pydantic",
+    "issue": 12363,
+    "confidence": "medium",
+    "note": "The report's text cuts off before the final error. bugwarrior imports pydantic.v1 and shows the \"isn't compatible with Python 3.14\" warning, so the crash is most likely pydantic.v1's ConfigError \"unable to infer type for attribute\". That is the failure in pydantic #12363, which the pydantic maintainers closed as unsupported on 3.14. I did not confirm the exact error text for bugwarrior. Related issues are #12618 (the premature warning) and #11613 (initial 3.14 support)."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

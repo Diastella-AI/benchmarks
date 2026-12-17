@@ -1,0 +1,122 @@
+{
+ "case": "open33",
+ "arm": "c",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "argoproj/argo-cd",
+ "answer_issue": 31756,
+ "confidence": "low",
+ "note": "This is the closest match I found, and I'm not sure it explains the failure. Argo CD issue 31756 is a v3.6.0 regression. After the controller restarts, an in-progress sync stays Running because nothing re-queues the operation. That matches a root operation stuck Running while the child Applications are Synced and Healthy. It would apply only if the drill's controller restarted mid-sync, or if its timeout.reconciliation is 0. The report doesn't say either, and the issue was opened after the failing run date. I read only part of the issue text. The other candidate, issue 23765, is a v2-to-v3 upgrade report with a stuck Running operationState, and it fits less well.",
+ "tool_calls": 11,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 2118,
+  "cache_read": 33407,
+  "cache_write": 9691
+ },
+ "cost_usd": 0.0488,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Argo CD app-of-apps root Application operation stays Running \"waiting for healthy state of argoproj.io/Application\" while child Applications are Synced and Healthy",
+    "libraries": [
+     "argoproj/argo-cd"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8472\", \"title\": \"Probing Dapr's /healthz endpoint throws sidecar error\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-02-07\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8507\", \"title\": \"Sidecars crash during SQLite name resolution cleanup process\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-02-20\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-7706\", \"title\": \"Dapr Workflows loop forever when app is disconnected from sidecar\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-04-25\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"app\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-7378\", \"title\": \"daprd placement service connection loop when ha mode is enabled\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-01-14\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-7626\", \"title\": \"Service invocation with ERR_DIRECT_INVOKE\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-03-14\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-10337\", \"title\": \""
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "operation stays Running waiting for healthy state of argoproj.io/Application",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "[{\"repository\": \"argoproj/argo-cd\", \"number\": 31756, \"title\": \"Application controller does not resume an in-progress sync or deletion after a restart when timeout.reconciliation is 0 (regression in v3.6.0)\", \"state\": \"open\", \"opened_on\": \"2026-12-15\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 23765, \"title\": \"[v2 to v3] Successfully Synced and Healthy Applications (some) show up stuck at \\\"Syncing\\\" until Application is deleted/recreated\", \"state\": \"open\", \"opened_on\": \"2025-07-11\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 5620, \"title\": \"argocd progressing state \\\"forever\\\"\", \"state\": \"open\", \"opened_on\": \"2021-02-26\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 5107, \"title\": \"Failing to deploy services due to \\\"helm dependency build\\\" failure\", \"state\": \"open\", \"opened_on\": \"2020-12-22\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 21079, \"title\": \"ArgoCD Application Stuck in OutOfSync When Deploying Multiple CRDs\", \"state\": \"open\", \"opened_on\": \"2024-12-05\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 7437, \"title\": \"Application dependencies\", \"state\": \"open\", \"opened_on\": \"2021-10-14\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 6880, \"title\": \"waiting for completion of hook and hook never succeds\", \"state\": \"closed\", \"opened_on\": \"2021-08-02\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 19535, \"title\": \"ApplicationSet rolling sync stuck in ArgoCD 2.12\", \"state\": \"closed\", \"opened_on\": \"2024-08-14\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "app-of-apps sync operation stuck Running child Applications healthy",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "[{\"repository\": \"argoproj/argo-cd\", \"number\": 23765, \"title\": \"[v2 to v3] Successfully Synced and Healthy Applications (some) show up stuck at \\\"Syncing\\\" until Application is deleted/recreated\", \"state\": \"open\", \"opened_on\": \"2025-07-11\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 7437, \"title\": \"Application dependencies\", \"state\": \"open\", \"opened_on\": \"2021-10-14\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 11638, \"title\": \"Application in any namespace | Synced with NO resources deployed\", \"state\": \"closed\", \"opened_on\": \"2022-12-09\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 2789, \"title\": \"Helm chart + values files from Git\", \"state\": \"closed\", \"opened_on\": \"2019-12-02\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 17257, \"title\": \"Upgrading to Argo CD 2.10.1 drop reconciliation/sync to nearly a zero. \", \"state\": \"closed\", \"opened_on\": \"2024-02-20\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "argoproj/argo-cd",
+    "number": 31756
+   },
+   "result": "{\"title\": \"Application controller does not resume an in-progress sync or deletion after a restart when timeout.reconciliation is 0 (regression in v3.6.0)\", \"state\": \"open\", \"opened_on\": \"2026-12-15\", \"closed_on\": null, \"labels\": [], \"text\": \"Checklist:\\n\\n- [x] I've searched in the docs and FAQ for my answer: https://bit.ly/argocd-faq.\\n- [x] I've included steps to reproduce the bug.\\n- [ ] I've pasted the output of `argocd version`. (core install without the API server; the controller start line is below)\\n\\n**TL;DR:**\\n\\n- With `timeout.reconciliation: 0s` ([documented](https://argo-cd.readthedocs.io/en/stable/faq/#how-often-does-argo-cd-check-for-changes-to-my-git-or-helm-repository) for webhook-only setups), if the application controller restarts while an Application has a sync in progress or is being deleted, the new controller never picks it up. The sync stays `Running` and the cascade deletion stays pending until something updates the Application (a webhook, a manual refresh).\\n- This is a regression in v3.6.0. After #28619 the operation queue is fed only by `UpdateFunc`, by managed resource events and by the in-process 30s backstop. On controller start every Application arrives through `AddFunc`, which only enqueues a refresh. With `0s` there is no informer resync, and since #27683 the refresh is skipped as not expired, so nothing enqueues the operation.\\n- v3.4.18, v3.5.0 and v3.5.1 resume the sync within seconds of the controller start. v3.6.6 does not resume it in "
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "argoproj/argo-cd",
+    "number": 23765
+   },
+   "result": "{\"title\": \"[v2 to v3] Successfully Synced and Healthy Applications (some) show up stuck at \\\"Syncing\\\" until Application is deleted/recreated\", \"state\": \"open\", \"opened_on\": \"2025-07-11\", \"closed_on\": null, \"labels\": [\"bug\"], \"text\": \"<!-- If you are trying to resolve an environment-specific issue or have a one-off question about the edge case that does not require a feature then please consider asking a question in argocd slack [channel](https://argoproj.github.io/community/join-slack). -->\\n\\nChecklist:\\n\\n* [x] I've searched in the docs and FAQ for my answer: https://bit.ly/argocd-faq.\\n* [x] I've included steps to reproduce the bug. <-- N/A\\n* [x] I've pasted the output of `argocd version`.\\n\\n**Describe the bug**\\n\\nAfter I upgraded to ArgoCD v3.x (initially v3.0.6, now v3.0.11) from v2.x, we see some apps showing as \\\"Syncing\\\" in the UI, despite being successfully synced and healthy:\\n\\n\\n<img width=\\\"70%\\\" height=\\\"211\\\" alt=\\\"Image\\\" src=\\\"https://github.com/user-attachments/assets/778ea227-a6d8-43c9-a585-347c05149402\\\" />\\n\\nBut the app is **Synced and Healthy** and no managed resources are actually syncing:\\n\\n```\\n$ kubectl get application <redacted>\\nNAME                       SYNC STATUS   HEALTH STATUS\\n<redacted>                 Synced        Healthy\\n```\\n\\n<img width=\\\"50%\\\" height=\\\"370\\\" alt=\\\"Image\\\" src=\\\"https://github.com/user-attachments/assets/48324f03-e648-438c-a38c-ad900ef5e2e1\\\" />\\n\\n\\n**To Reproduce**\\n\\nNot entirely sure, but seemed to happen a"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "sync operation Running \"waiting for healthy state\" child Application healthy not progressing until refresh",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "[{\"repository\": \"argoproj/argo-cd\", \"number\": 23765, \"title\": \"[v2 to v3] Successfully Synced and Healthy Applications (some) show up stuck at \\\"Syncing\\\" until Application is deleted/recreated\", \"state\": \"open\", \"opened_on\": \"2025-07-11\"}, {\"repository\": \"argoproj/argo-cd\", \"number\": 12943, \"title\": \"Application Deletion and Refresh Race/Deadlock\", \"state\": \"open\", \"opened_on\": \"2023-03-21\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Argo CD sync operation stays Running, waiting for healthy state of Application resources, though children are Synced and Healthy; controller does not process operation",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8854\", \"title\": \"Dapr Operator pod crash: API server timeout and cache sync failure on startup (v1.14.4, EKS 1.31)\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-07-08\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"sync\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-10337\", \"title\": \"daprd never recovers after placement/scheduler control-plane restart. Stuck permanently on `dapr is not ready: [grpc-api-server grpc-internal-server]`\", \"state\": \"open\", \"reported_on\": \"2026-08-11\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8472\", \"title\": \"Probing Dapr's /healthz endpoint throws sidecar error\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-02-07\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8507\", \"title\": \"Sidecars crash during SQLite name resolution cleanup process\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-02-20\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"process\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8322\", \"title\": \"Dapr Workflow: unexpected restart of a long running workflow activity\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-12-01\", \"closed_by\": [], \"firs"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "operation Running not resumed after controller restart sync stuck Running v3.6",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "parent app sync stays Running after child Application becomes healthy, operation not re-processed",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "sync stuck Running regression 3.6 operation queue",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "#28619 operation queue refresh",
+    "repository": "argoproj/argo-cd"
+   },
+   "result": "[{\"repository\": \"argoproj/argo-cd\", \"number\": 31756, \"title\": \"Application controller does not resume an in-progress sync or deletion after a restart when timeout.reconciliation is 0 (regression in v3.6.0)\", \"state\": \"open\", \"opened_on\": \"2026-12-15\"}]"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "argoproj/argo-cd",
+    "issue": 31756,
+    "confidence": "low",
+    "note": "This is the closest match I found, and I'm not sure it explains the failure. Argo CD issue 31756 is a v3.6.0 regression. After the controller restarts, an in-progress sync stays Running because nothing re-queues the operation. That matches a root operation stuck Running while the child Applications are Synced and Healthy. It would apply only if the drill's controller restarted mid-sync, or if its timeout.reconciliation is 0. The report doesn't say either, and the issue was opened after the failing run date. I read only part of the issue text. The other candidate, issue 23765, is a v2-to-v3 upgrade report with a stuck Running operationState, and it fits less well."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

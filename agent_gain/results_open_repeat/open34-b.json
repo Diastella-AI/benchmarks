@@ -1,0 +1,92 @@
+{
+ "case": "open34",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "The report is truncated and has no error message, stack trace or library names. It looks like a FastAPI app on AWS Lambda failing at /docs. I searched for upstream FastAPI, Mangum and similar issues and found no report that matches. Two FastAPI issues were loosely related: #829 (OpenAPI routes ignore root_path) and #10978 (Behind a Proxy). I didn't read either one, and nothing in the report points to them. I'm answering none.",
+ "tool_calls": 7,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 12,
+  "output": 1369,
+  "cache_read": 13701,
+  "cache_write": 5575
+ },
+ "cost_usd": 0.029,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "FastAPI on AWS Lambda API Gateway: unable to access /docs page, error (Swagger UI, openapi.json not found with stage path)",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-14271\", \"title\": \"\\ud83d\\udc1b 0.120.3 breaks `SecurityBase` based dependencies in OpenAPI\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-10-31\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"openapi\"]}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-5857\", \"title\": \"In fastapi==0.89.0 add_api_route fails with FileResponse\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2023-01-08\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-9780\", \"title\": \"\\ud83d\\udc1b OpenAPI validation errors after upgrading from FastAPI 0.98.0 to 0.99.0, valid JSON Schema includes `bool`\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2023-07-02\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"openapi\", \"json\"]}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-16010\", \"title\": \"app.frontend() with fallback=\\\"index.html\\\" returns 404 for client side routes that have a dot in the last path segment (like /users/john.doe or /v/1.2.3)\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-07-16\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"path\"]}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-10978\", \"title\": \"\\\"Behind a Proxy\\\" changed behaviour in the new ve"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "unable to access /docs lambda",
+    "repository": "jordaneremieff/mangum"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "unable to access /docs page error lambda deploy",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"jobdeputy/jobdeputy\", \"number\": 183, \"title\": \"Session sync: A \\u2194 B coordination log\", \"state\": \"open\", \"opened_on\": \"2026-11-29\"}, {\"repository\": \"georchestra/georchestra\", \"number\": 4642, \"title\": \"geoserver - bump to 3.0.0\", \"state\": \"open\", \"opened_on\": \"2026-03-31\"}, {\"repository\": \"reihlinstinct/collaboration-docs\", \"number\": 69, \"title\": \"task(Poke): tested offline relative Markdown link checker\", \"state\": \"open\", \"opened_on\": \"2026-11-16\"}, {\"repository\": \"NovapharmHealthacre/novapharm-website\", \"number\": 176, \"title\": \"NovaPharm Intelligence: complete governed web-app, NOVA and global API integration\", \"state\": \"open\", \"opened_on\": \"2026-11-09\"}, {\"repository\": \"open-contracting/aviary\", \"number\": 38, \"title\": \"Catalogue the environments where AI agents run code, on a schedule\", \"state\": \"open\", \"opened_on\": \"2026-12-01\"}, {\"repository\": \"metapointgg/les-buttes-website\", \"number\": 46, \"title\": \"Direct booking delivery tracker \\u2014 LB-01 to LB-14\", \"state\": \"open\", \"opened_on\": \"2026-10-31\"}, {\"repository\": \"getsentry/sentry\", \"number\": 24821, \"title\": \"Support for AWS Lambda on Self Hosted\", \"state\": \"open\", \"opened_on\": \"2021-03-30\"}, {\"repository\": \"aws-amplify/amplify-cli\", \"number\": 7844, \"title\": \"Access to pinpoint app id using cloudformation\", \"state\": \"open\", \"opened_on\": \"2021-07-30\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "unable to access to /docs",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"raetha/ha-dockhand\", \"number\": 114, \"title\": \"unable to access dockhand app\", \"state\": \"open\", \"opened_on\": \"2026-11-27\"}, {\"repository\": \"JigSawFr/dockhand-ha-addon\", \"number\": 45, \"title\": \"[Ingress]: Unable to access from home assistant integration\", \"state\": \"open\", \"opened_on\": \"2026-11-28\"}, {\"repository\": \"bbhtborah-create/daily-free-content\", \"number\": 1, \"title\": \"Expand Free Access to Daily Content\", \"state\": \"open\", \"opened_on\": \"2026-12-06\"}, {\"repository\": \"WhitewaterFoundry/Fedora-Remix-for-WSL\", \"number\": 250, \"title\": \"systemd unable to connect to d-bus\", \"state\": \"open\", \"opened_on\": \"2026-12-10\"}, {\"repository\": \"FlowCrypt/flowcrypt-android\", \"number\": 3385, \"title\": \"Unable to send password-protected messages\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"storybookjs/storybook\", \"number\": 20634, \"title\": \"[Bug]: Unable to access context in docs.container\", \"state\": \"open\", \"opened_on\": \"2023-01-16\"}, {\"repository\": \"KittyCAD/modeling-app\", \"number\": 15487, \"title\": \"Generate KCL documentation per version to be accessed on our website\", \"state\": \"open\", \"opened_on\": \"2026-12-02\"}, {\"repository\": \"docker/docs\", \"number\": 26731, \"title\": \"[404]: Unable to find Postgresql related doc\", \"state\": \"open\", \"opened_on\": \"2026-11-23\"}]"
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "FastAPI /docs returns Internal Server Error on AWS Lambda behind API Gateway, START RequestId",
+    "libraries": [
+     "jordaneremieff/mangum",
+     "awslabs/aws-lambda-web-adapter",
+     "fastapi/fastapi"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-428\", \"title\": \"OpenAPI: response keys are limited to be status codes\", \"state\": \"fixed\", \"reported_on\": \"2019-08-12\", \"closed_by\": [\"PR-435\"], \"first_release_after_the_fix\": \"0.37.0\", \"words_shared_with_your_description\": []}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-829\", \"title\": \"OpenAPI routes do not acknowledge root_path\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2020-01-06\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-492\", \"title\": \"FastAPI exceptions module mistakenly references the 'requests' package\", \"state\": \"fixed\", \"reported_on\": \"2019-08-31\", \"closed_by\": [\"PR-493\"], \"first_release_after_the_fix\": \"0.38.1\", \"words_shared_with_your_description\": []}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-14271\", \"title\": \"\\ud83d\\udc1b 0.120.3 breaks `SecurityBase` based dependencies in OpenAPI\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2025-10-31\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"fastapi/fastapi\", \"report\": \"ISSUE-10978\", \"title\": \"\\\"Behind a Proxy\\\" changed behaviour in the new version 0.109.0 (in Uvicorn)\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-01-16\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"behind\"]}, {\"library\": \"fas"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "/docs not working API Gateway Lambda swagger",
+    "repository": "Kludex/mangum"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "FastAPI /docs Lambda error \"Unable to access\" swagger docs internal server error",
+    "repository": "fastapi/fastapi"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "The report is truncated and has no error message, stack trace or library names. It looks like a FastAPI app on AWS Lambda failing at /docs. I searched for upstream FastAPI, Mangum and similar issues and found no report that matches. Two FastAPI issues were loosely related: #829 (OpenAPI routes ignore root_path) and #10978 (Behind a Proxy). I didn't read either one, and nothing in the report points to them. I'm answering none."
+   },
+   "result": "Recorded."
+  }
+ ]
+}
