@@ -1,0 +1,144 @@
+{
+ "case": "case18",
+ "arm": "a",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I couldn't find an existing upstream bug report that explains this failure. The searches in nestjs/nest turned up LazyModuleLoader issues. I read one of them (#13761), and it covers a different problem. I didn't get to read #14341. The failure may come from nest-mongodb itself and not from a library it depends on.",
+ "tool_calls": 12,
+ "asked_diastella": 0,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 18,
+  "output": 1968,
+  "cache_read": 22932,
+  "cache_write": 6488
+ },
+ "cost_usd": 0.0382,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Lazy loading doesn't work nest-mongodb",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "LazyModuleLoader dynamic module forRoot global providers can't resolve dependencies",
+    "repository": "nestjs/nest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "lazy loading module forRoot dynamic module",
+    "repository": "nestjs/nest"
+   },
+   "result": "[{\"repository\": \"nestjs/nest\", \"number\": 1438, \"title\": \"Add dynamic routing\", \"state\": \"open\", \"opened_on\": \"2019-01-12\"}, {\"repository\": \"nestjs/nest\", \"number\": 13710, \"title\": \"Allow ConditionalModule to execute `register` after evaluating its condition.\", \"state\": \"closed\", \"opened_on\": \"2024-06-21\"}, {\"repository\": \"nestjs/nest\", \"number\": 8302, \"title\": \"feat(core): Implicitly throw an error when someone provides not a module to imports array\", \"state\": \"closed\", \"opened_on\": \"2021-10-12\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "lazy loading nest-mongodb",
+    "repository": "skunight/nest-mongodb"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "LazyModuleLoader global module providers not available in lazy loaded module",
+    "repository": "nestjs/nest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "lazy loaded module cannot resolve dependencies dynamic module imports",
+    "repository": "nestjs/nest"
+   },
+   "result": "[{\"repository\": \"nestjs/nest\", \"number\": 1706, \"title\": \"Nx & nestjs@6.0.0 errors using \\\"ng build --prod\\\"\", \"state\": \"closed\", \"opened_on\": \"2019-03-17\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "LazyModuleLoader",
+    "repository": "nestjs/nest"
+   },
+   "result": "[{\"repository\": \"nestjs/nest\", \"number\": 17628, \"title\": \"LazyModuleLoader.load({ logger: false }) permanently silences InstanceLoader logging for all subsequent lazy loads\", \"state\": \"closed\", \"opened_on\": \"2026-08-30\"}, {\"repository\": \"nestjs/nest\", \"number\": 17428, \"title\": \"LazyModuleLoader re-constructs singleton providers of already-initialized modules on every load() \\u2014 lazy consumers don't share eager instances, and cached reloa\", \"state\": \"closed\", \"opened_on\": \"2026-08-06\"}, {\"repository\": \"nestjs/nest\", \"number\": 17462, \"title\": \"Fix for #17428 strands dynamic imports of lazily loaded dynamic modules: pre-registered but never scanned, providers unresolvable.\", \"state\": \"closed\", \"opened_on\": \"2026-08-12\"}, {\"repository\": \"nestjs/nest\", \"number\": 14341, \"title\": \"LazyModuleLoader reusing same provider implementation for two modules with strict false\", \"state\": \"closed\", \"opened_on\": \"2024-12-16\"}, {\"repository\": \"nestjs/nest\", \"number\": 13761, \"title\": \" Dependencies are not resolved when using lazy load transient providers\", \"state\": \"closed\", \"opened_on\": \"2024-07-06\"}, {\"repository\": \"nestjs/nest\", \"number\": 9107, \"title\": \"Add ability to disable LazyModuleLoader's logging\", \"state\": \"closed\", \"opened_on\": \"2022-02-06\"}, {\"repository\": \"nestjs/nest\", \"number\": 12906, \"title\": \"TypeError: at Reflect.getMetadata\", \"state\": \"closed\", \"opened_on\": \"2023-12-10\"}, {\"repository\": \"nestjs/nest\", \"number\": 12300, \"title\": \"LazyModuleLoader - Cannot read properties of "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "nest-mongodb lazy loading",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"schapman1974/tinymongo\", \"number\": 136, \"title\": \"Add full non-blocking PyMongo async API parity\", \"state\": \"open\", \"opened_on\": \"2026-07-19\"}, {\"repository\": \"InnovatorsHub1/backend\", \"number\": 31, \"title\": \"MongoDB JSON Encoder System\", \"state\": \"open\", \"opened_on\": \"2025-01-22\"}, {\"repository\": \"drasi-project/drasi-core\", \"number\": 227, \"title\": \"MongoDB Bootstrap Provider for Drasi-Lib\", \"state\": \"open\", \"opened_on\": \"2026-02-01\"}, {\"repository\": \"Chelas-js/chelajs-website\", \"number\": 10, \"title\": \"Ideas de la comunidad para la web de chela.js\", \"state\": \"closed\", \"opened_on\": \"2025-03-13\"}, {\"repository\": \"graphql-python/graphene\", \"number\": 268, \"title\": \"Performance issues with large data sets\", \"state\": \"open\", \"opened_on\": \"2016-09-02\"}, {\"repository\": \"albertoirurueta/docs\", \"number\": 294, \"title\": \"Add \\\"Swift Vapor\\\" section under Guides & References / Backend Development (reused under Web Development): a detailed Vapor 4 guide with the Swift Reference nav,\", \"state\": \"closed\", \"opened_on\": \"2026-10-12\"}, {\"repository\": \"AMASI-SA/AMASI-SA\", \"number\": 1006, \"title\": \"Release Train handoff \\u2014 \\u0627\\u0644\\u062d\\u0627\\u0644\\u0629 \\u0627\\u0644\\u062d\\u0627\\u0644\\u064a\\u0629 \\u0648\\u0627\\u0644\\u0645\\u0647\\u0627\\u0645 \\u0627\\u0644\\u0645\\u062a\\u0628\\u0642\\u064a\\u0629 \\u2014 2026-09-03\", \"state\": \"open\", \"opened_on\": \"2026-09-03\"}, {\"repository\": \"fderuiter/imednet-toolkit\", \"number\": 1101, \"title\": \"feat(core): Build extensible export architecture for"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "lazy loaded module can't resolve dependencies global module provider",
+    "repository": "nestjs/nest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "nestjs/nest",
+    "number": 13761
+   },
+   "result": "{\"title\": \" Dependencies are not resolved when using lazy load transient providers\", \"state\": \"closed\", \"opened_on\": \"2024-07-06\", \"closed_on\": \"2024-11-12\", \"labels\": [\"needs triage\"], \"text\": \"### Is there an existing issue for this?\\r\\n\\r\\n- [X] I have searched the existing issues\\r\\n\\r\\n### Current behavior\\r\\n\\r\\nWhen I lazy loading and resolve module/provider with transient provider and some singleton sub providers. The first exec function (API call) it works fine. But the second exec of itself, the injected providers (in this case is \\\"B\\\") is undefined. \\r\\n\\r\\nWhen I tried to cache the result of `.load()` and reuse it. It works, but I'm not sure if there is a issue behind the screen that I'd have not known it yet. \\r\\n\\r\\n### Minimum reproduction code\\r\\n\\r\\nhttps://stackblitz.com/edit/nestjs-typescript-starter-nzzyej?file=src%2Fapp.controller.ts\\r\\n\\r\\n### Steps to reproduce\\r\\n\\r\\nNot-working endpoint: `/not-work`\\r\\nWorking endpoint: `/work`\\r\\n\\r\\n### Expected behavior\\r\\n\\r\\nI expect that when using resolve, it creates a transient provider as my use case and all sub-dependencies as \\\"Singleton\\\" won't be re-created\\r\\n\\r\\n### Package\\r\\n\\r\\n- [ ] I don't know. Or some 3rd-party package\\r\\n- [ ] <code>@nestjs/common</code>\\r\\n- [ ] <code>@nestjs/core</code>\\r\\n- [ ] <code>@nestjs/microservices</code>\\r\\n- [ ] <code>@nestjs/platform-express</code>\\r\\n- [ ] <code>@nestjs/platform-fastify</code>\\r\\n- [ ] <code>@nestjs/platform-socket.io</code>\\r\\n- [ ] <code>@nestjs"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "lazy loading",
+    "repository": "skunight/nestjs-mongodb"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "lazy loaded module forRoot dynamic module provider not found UnknownDependenciesException",
+    "repository": "nestjs/nest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "LazyModuleLoader Global modules not resolved in lazy module",
+    "repository": "nestjs/nest"
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "nestjs/nest",
+    "number": 14341
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I couldn't find an existing upstream bug report that explains this failure. The searches in nestjs/nest turned up LazyModuleLoader issues. I read one of them (#13761), and it covers a different problem. I didn't get to read #14341. The failure may come from nest-mongodb itself and not from a library it depends on."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

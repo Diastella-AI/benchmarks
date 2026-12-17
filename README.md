@@ -177,6 +177,48 @@ python test_agent.py run --cases agent_pilot/cases.json --out out --only case08 
 python test_agent.py score --cases agent_pilot/cases.json --out out
 ```
 
+
+## The agent experiment (17 December 2026): a small gain, run twice
+
+The pilot above was too small and three of its twelve cases were not failures. This is the same question on cases
+that are: does asking Diastella's known-bugs lookup make a coding agent right more often?
+
+**What was run.** From the 297 fair pairs, 158 show a failure by a written pattern. Sixty were drawn by a fixed seed,
+at most four for one library, the pilot's twelve left out. Each report was then read once, without its answer, and
+eight that were not failures were left out (the reasons are in the record), leaving 52 cases in 19 libraries. Each
+case was given to two sessions of the test agent in this repository (`test_agent.py`, Claude Sonnet 5.5): one with
+GitHub search only, one with GitHub search and the lookup. The agent enforces its own limits: 12 tool calls, and the
+project that reported the failure is never shown. An answer is right only if it names the linked report. The rules
+and the bar were written before any case was read (`agent_gain.py`). Then the whole thing was run a second time, under
+rules written before the repeat started.
+
+| | First run | Repeat | Both runs |
+|---|---|---|---|
+| GitHub search only | 7 of 52 | 6 of 52 | 13 of 104 sessions |
+| GitHub search and Diastella's lookup | 12 of 52 | 9 of 52 | 21 of 104 sessions |
+| Difference, with its 95% interval by library | 9.6 points (1.9 to 19.0) | 5.8 points (-3.6 to 16.0) | 7.7 points (0.9 to 15.6) |
+
+**How to read it.** The bar set beforehand was that the interval, with whole libraries as the unit, excludes zero.
+The first run met it. The repeat alone did not, so by its own rule the gain was not repeated. Both runs together meet
+it, narrowly. The direction was the same both times, and the size is small. Of the seven cases right only with the
+lookup in the first run, three were so again; in the other four the agent was wrong in both arms the second time. A
+sign test on the nine cases that differed in the first run gives p = 0.18.
+
+**What it does not show.** One model. Libraries the benchmark already covered, which have been looked at before. The
+pairs are links between issues, not always causes, even after the reading. The lookup is the live service, whose
+stored reports change from day to day. Nothing here says an agent finishes real work sooner.
+
+**What else the records show.** In about twenty cases of each run the lookup returned the linked report, and the agent
+gave it as its answer in five to eight of them. Four sessions in the first run tried to open the reporting project's
+own issue and were refused. In the repeat, each of the two processes stopped once on a network timeout and was started
+again; only unfinished sessions were run.
+
+**The files.** `agent_gain.py` (the rules, how the cases were drawn, the scoring); `agent_gain/cases.json` (the sixty
+drawn) and `agent_gain/cases_read.json` (the 52 kept); `agent_gain/results/` and `agent_gain/results_repeat/` (every
+session: each call, each result shortened to 1,500 characters, tokens and cost); `results/agent-gain-2026-12-17.json`
+(the record, with the reading of each case). It cost 6.18 dollars of API credit. To run it yourself:
+`uv run python test_agent.py run --cases agent_gain/cases_read.json --out my-results --model claude-sonnet-5-5`.
+
 ## How it was made
 
 Diastella is built by one founder with the help of an AI coding assistant (Claude, through Claude Code), which wrote

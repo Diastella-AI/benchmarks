@@ -1,0 +1,64 @@
+{
+ "case": "case51",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no upstream library bug that explains this. The report looks like a Dapr configuration or networking problem. In 1.15 the scheduler and placement services are probably not reachable from the VM. The search turned up only loosely related Dapr issues about the scheduler in slim mode. I didn't read any of them, and none is in a dependency library.",
+ "tool_calls": 4,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 8,
+  "output": 795,
+  "cache_read": 4105,
+  "cache_write": 2969
+ },
+ "cost_usd": 0.0158,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "Dapr 1.15 standalone mode not working from VM (Parallels) connecting to dapr runtime on host, dapr init --slim, placement/scheduler connection",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8338\", \"title\": \"dapr runtime should disable watching for scheduler jobs by default when initialized in slim mode\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-12-07\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"mode\", \"runtime\", \"slim\", \"scheduler\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-8100\", \"title\": \"Allow user to completely remove/disable scheduler in 1.14+\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-09-12\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"scheduler\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-7993\", \"title\": \"dapr.runtime.scheduler transport: Error while dialing: dial tcp: address localhost: missing port in address \", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-08-14\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"runtime\", \"scheduler\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-7900\", \"title\": \"Scheduler Helm Chart not respecting HA replicas\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-07-10\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"scheduler\"]}, {\"library\": \"dapr/dapr\", \"report\": \"ISSUE-9566\", \"title\": \"dapr init --slim installs the dashboard\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-02-27\", \"closed_by\": ["
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "DAPR 1.15 not working in standalone mode when called from a VM",
+    "repository": "dapr/dapr"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "standalone mode VM Parallels dapr runtime host scheduler localhost",
+    "repository": "dapr/dapr"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "dapr 1.15 slim mode VM connect remote placement scheduler address",
+    "repository": "dapr/cli"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no upstream library bug that explains this. The report looks like a Dapr configuration or networking problem. In 1.15 the scheduler and placement services are probably not reachable from the VM. The search turned up only loosely related Dapr issues about the scheduler in slim mode. I didn't read any of them, and none is in a dependency library."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

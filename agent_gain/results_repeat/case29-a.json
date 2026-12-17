@@ -1,0 +1,120 @@
+{
+ "case": "case29",
+ "arm": "a",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "The failure looks like a bug in pytest-playwright itself. Its retain-on-failure logic only checks rep_call. Searches of microsoft/playwright-pytest, microsoft/playwright-python, pytest-dev/pytest and all of GitHub found no matching upstream issue.",
+ "tool_calls": 11,
+ "asked_diastella": 0,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 18,
+  "output": 1545,
+  "cache_read": 17517,
+  "cache_write": 4193
+ },
+ "cost_usd": 0.0277,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retain-on-failure discards trace if teardown/setup fails in fixtures",
+    "repository": "microsoft/playwright-pytest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retain-on-failure trace fixture teardown",
+    "repository": "microsoft/playwright-pytest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retain-on-failure discards trace video setup teardown fixture fails",
+    "repository": "microsoft/playwright-python"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "tracing retain-on-failure",
+    "repository": "microsoft/playwright-pytest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retain-on-failure teardown fixture trace discarded pytest",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"craigbalding/safeyolo\", \"number\": 908, \"title\": \"CI: repair maintained macOS CLI fixture and preview prerequisites\", \"state\": \"open\", \"opened_on\": \"2026-10-03\"}, {\"repository\": \"akaszubski/autonomous-dev\", \"number\": 1818, \"title\": \"Fix-mode pytest gate cannot honestly complete on inherited-red repositories\", \"state\": \"open\", \"opened_on\": \"2026-09-26\"}, {\"repository\": \"daniel-ospina/tortoise\", \"number\": 16154, \"title\": \"Bug: hosted MCP reads reported at 11 seconds with three 504s during agent onboarding\", \"state\": \"open\", \"opened_on\": \"2026-12-13\"}, {\"repository\": \"spenskoj90-sudo/forma-fitness-android\", \"number\": 10, \"title\": \"release blocker: API 26 recovery/resume must persist after process death\", \"state\": \"open\", \"opened_on\": \"2026-10-25\"}, {\"repository\": \"banodoco/astrid-dev\", \"number\": 2693, \"title\": \"board: lane core plan 38\", \"state\": \"open\", \"opened_on\": \"2026-12-03\"}, {\"repository\": \"KestrelSovereignAI/kestrel-sovereign-sdk\", \"number\": 121, \"title\": \"Retire native SSE body in its original streaming Task without losing cleanup failures\", \"state\": \"open\", \"opened_on\": \"2026-11-11\"}, {\"repository\": \"reubenfirmin/TuneConsole\", \"number\": 978, \"title\": \"Tests: renew returning-account maintenance checks at the real cutover boundary\", \"state\": \"closed\", \"opened_on\": \"2026-11-03\"}, {\"repository\": \"reubenfirmin/TuneConsole\", \"number\": 1280, \"title\": \"Investigate five intermittent failures in the four-worker test suite\", \"state\": \"closed\", \"opened_on\": \"2026-1"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "trace video retain-on-failure",
+    "repository": "microsoft/playwright-pytest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "pytest_runtest_makereport rep_call rep_setup rep_teardown",
+    "repository": "pytest-dev/pytest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "pytest-playwright retain-on-failure trace setup teardown",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"amruthvvkp/flaui-uiautomation-wrapper\", \"number\": 141, \"title\": \"feat: pytest-flaui plugin (fixtures, backend matrix, capture-on-failure)\", \"state\": \"open\", \"opened_on\": \"2026-11-25\"}, {\"repository\": \"StavLobel/playwright-ui-api-automation\", \"number\": 10, \"title\": \"Enhance Playwright Configuration with Retries, Video, and Trace Retention\", \"state\": \"open\", \"opened_on\": \"2025-08-14\"}, {\"repository\": \"eduvijna-ai/eduvijna-aieos-frontend\", \"number\": 52, \"title\": \"PK-V1-HINT-E2E-I01 \\u2014 Real-Stack Learner-Hint Vertical & SP02A Adversarial Proof (Non-Production)\", \"state\": \"open\", \"opened_on\": \"2026-11-23\"}, {\"repository\": \"reubenfirmin/TuneConsole\", \"number\": 901, \"title\": \"Tests: resolve generated-launch browser failures while preserving launch and recovery\", \"state\": \"closed\", \"opened_on\": \"2026-11-03\"}, {\"repository\": \"reubenfirmin/TuneConsole\", \"number\": 2411, \"title\": \"P0: Critical CI runtime regression \\u2014 unit shards take 10\\u201320m+ (with 24m+ hangs) and slowest browser shards still hit 10m+\", \"state\": \"closed\", \"opened_on\": \"2026-12-09\"}, {\"repository\": \"reubenfirmin/TuneConsole\", \"number\": 1173, \"title\": \"Fix seven test failures from PR #700 run 42274364569\", \"state\": \"closed\", \"opened_on\": \"2026-11-06\"}, {\"repository\": \"tedgershon/Pheme\", \"number\": 14, \"title\": \"15.1-playwright-setup\", \"state\": \"closed\", \"opened_on\": \"2026-09-29\"}, {\"repository\": \"banodoco/astrid-dev\", \"number\": 796, \"title\": \"coordination: Release 14 mailbox (Lead, Orchestrator"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "trace discarded",
+    "repository": "microsoft/playwright-pytest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "tracing retain-on-failure setup teardown",
+    "repository": "microsoft/playwright-python"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retain-on-failure",
+    "repository": "microsoft/playwright-pytest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "The failure looks like a bug in pytest-playwright itself. Its retain-on-failure logic only checks rep_call. Searches of microsoft/playwright-pytest, microsoft/playwright-python, pytest-dev/pytest and all of GitHub found no matching upstream issue."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "case": "case39",
+ "arm": "a",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "fastapi/fastapi",
+ "answer_issue": 2253,
+ "confidence": "medium",
+ "note": "The failure matches FastAPI issue 2253. A JSONResponse with status 204 and a body makes h11 raise \"Too much data for declared Content-Length\". That issue was closed as a usage question, not fixed as a library bug. I didn't see the reporter's full code, so I'm inferring that it returns a 204 with a body.",
+ "tool_calls": 5,
+ "asked_diastella": 0,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 12,
+  "output": 917,
+  "cache_read": 8945,
+  "cache_write": 4674
+ },
+ "cost_usd": 0.0218,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Too much data for declared Content-Length 204",
+    "repository": "tiangolo/fastapi"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Too much data for declared Content-Length",
+    "repository": "fastapi/fastapi"
+   },
+   "result": "[{\"repository\": \"fastapi/fastapi\", \"number\": 2253, \"title\": \"h11._util.LocalProtocolError: Too much data for declared Content-Length - when returning dict as response, with custom status code\", \"state\": \"closed\", \"opened_on\": \"2020-10-27\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 2381, \"title\": \"File upload with httpx from utf-8 str content (not encoded) leads to h11._util.LocalProtocolError: Too much data for declared Content-Length\", \"state\": \"closed\", \"opened_on\": \"2020-11-19\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 717, \"title\": \"How to send 204 response?\", \"state\": \"closed\", \"opened_on\": \"2019-11-19\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 1458, \"title\": \"http 204 causes gunicorn shutdown on appengine [BUG]\", \"state\": \"closed\", \"opened_on\": \"2020-05-23\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 4946, \"title\": \"default HTTPException handler adds content when there should be none\", \"state\": \"closed\", \"opened_on\": \"2022-05-24\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 1240, \"title\": \"Using StreamingResponse to stream videos with seeking capabilities\", \"state\": \"closed\", \"opened_on\": \"2020-04-11\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 1663, \"title\": \"CORSMiddleware not work\", \"state\": \"closed\", \"opened_on\": \"2020-07-01\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Too much data for declared Content-Length status 204",
+    "repository": "encode/starlette"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "fastapi/fastapi",
+    "number": 2253
+   },
+   "result": "{\"title\": \"h11._util.LocalProtocolError: Too much data for declared Content-Length - when returning dict as response, with custom status code\", \"state\": \"closed\", \"opened_on\": \"2020-10-27\", \"closed_on\": \"2023-02-28\", \"labels\": [\"question\", \"question-migrate\"], \"text\": \"### First check\\r\\n\\r\\n* [x] I added a very descriptive title to this issue.\\r\\n* [x] I used the GitHub search to find a similar issue and didn't find it.\\r\\n* [x] I searched the FastAPI documentation, with the integrated search.\\r\\n* [x] I already searched in Google \\\"How to X in FastAPI\\\" and didn't find any information.\\r\\n* [x] I already read and followed all the tutorial in the docs and didn't find an answer.\\r\\n* [x] I already checked if it is not related to FastAPI but to [Pydantic](https://github.com/samuelcolvin/pydantic).\\r\\n* [x] I already checked if it is not related to FastAPI but to [Swagger UI](https://github.com/swagger-api/swagger-ui).\\r\\n* [x] I already checked if it is not related to FastAPI but to [ReDoc](https://github.com/Redocly/redoc).\\r\\n* [x] After submitting this, I commit to one of:\\r\\n    * Read open issues with questions until I find 2 issues where I can help someone and add a comment to help there.\\r\\n    * I already hit the \\\"watch\\\" button in this repository to receive notifications and I commit to help at least 2 people that ask questions in the future.\\r\\n    * Implement a Pull Request for a confirmed bug.\\r\\n\\r\\n<!-- \\r\\n\\r\\nI'm asking all this because answering questions and"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "status_code=204 response body Content-Length LocalProtocolError",
+    "repository": "fastapi/fastapi"
+   },
+   "result": "[{\"repository\": \"fastapi/fastapi\", \"number\": 717, \"title\": \"How to send 204 response?\", \"state\": \"closed\", \"opened_on\": \"2019-11-19\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 2253, \"title\": \"h11._util.LocalProtocolError: Too much data for declared Content-Length - when returning dict as response, with custom status code\", \"state\": \"closed\", \"opened_on\": \"2020-10-27\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 1458, \"title\": \"http 204 causes gunicorn shutdown on appengine [BUG]\", \"state\": \"closed\", \"opened_on\": \"2020-05-23\"}, {\"repository\": \"fastapi/fastapi\", \"number\": 4946, \"title\": \"default HTTPException handler adds content when there should be none\", \"state\": \"closed\", \"opened_on\": \"2022-05-24\"}]"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "fastapi/fastapi",
+    "issue": 2253,
+    "confidence": "medium",
+    "note": "The failure matches FastAPI issue 2253. A JSONResponse with status 204 and a body makes h11 raise \"Too much data for declared Content-Length\". That issue was closed as a usage question, not fixed as a library bug. I didn't see the reporter's full code, so I'm inferring that it returns a 204 with a body."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

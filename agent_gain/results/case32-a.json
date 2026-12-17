@@ -1,0 +1,136 @@
+{
+ "case": "case32",
+ "arm": "a",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "tokio-rs/tokio",
+ "answer_issue": 7632,
+ "confidence": "low",
+ "note": "Best guess. The same reporter, on aarch64-apple-darwin, hit a wake_by_ref lost-wakeup deadlock with tokio and the crossfire channel. That is tokio #7632, which came after #7589 and #7622. I did not confirm that it matches the Weak/WakerInner code in this report. I also did not check the other candidates, such as crossfire issue 39.",
+ "tool_calls": 12,
+ "asked_diastella": 0,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 18,
+  "output": 2057,
+  "cache_read": 28343,
+  "cache_write": 8702
+ },
+ "cost_usd": 0.0452,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Strange atomic behavior aarch64-apple-darwin",
+    "repository": "rust-lang/rust"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "crossfire waker not woken arm deadlock",
+    "repository": "tokio-rs/tokio"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Strange atomic behavior aarch64 async channel waker Weak",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"xixishidibei/clippy\", \"number\": 1, \"title\": \"20250410\", \"state\": \"open\", \"opened_on\": \"2025-04-10\"}, {\"repository\": \"ivabus/lonelyradio\", \"number\": 5, \"title\": \"failed to resolve: use of undeclared crate or module `lonelyradio_types`\", \"state\": \"closed\", \"opened_on\": \"2024-08-29\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "deadlock arm waker not woken atomic miri",
+    "repository": "tokio-rs/tokio"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "miri waker",
+    "repository": "tokio-rs/tokio"
+   },
+   "result": "[{\"repository\": \"tokio-rs/tokio\", \"number\": 8240, \"title\": \"Alternative algorithm for `AtomicWaker`\", \"state\": \"open\", \"opened_on\": \"2026-06-30\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 7714, \"title\": \"Value sent through `mpsc::Permit` should be immediately dropped when receiver is already dropped\", \"state\": \"open\", \"opened_on\": \"2025-10-28\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 3399, \"title\": \"UB in the batch_semaphore linked list\", \"state\": \"open\", \"opened_on\": \"2021-01-10\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 8547, \"title\": \"32-bit async semaphore requests truncate into false grants\", \"state\": \"closed\", \"opened_on\": \"2026-10-02\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 8541, \"title\": \"Tracing subscriber panic leaves a completed semaphore waiter linked (use-after-free)\", \"state\": \"closed\", \"opened_on\": \"2026-10-02\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 4724, \"title\": \"Tasks should drop the waker when they complete\", \"state\": \"closed\", \"opened_on\": \"2022-05-29\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 7378, \"title\": \"`tokio::fs::File::write` returns early before OS says that the operation is completed\", \"state\": \"closed\", \"opened_on\": \"2025-06-01\"}, {\"repository\": \"tokio-rs/tokio\", \"number\": 7632, \"title\": \"Fix wake_by_ref() weak memory issue\", \"state\": \"closed\", \"opened_on\": \"2025-09-19\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "AtomicWaker deadlock aarch64",
+    "repository": "tokio-rs/tokio"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "tokio-rs/tokio",
+    "number": 7632
+   },
+   "result": "{\"title\": \"Fix wake_by_ref() weak memory issue\", \"state\": \"closed\", \"opened_on\": \"2025-09-19\", \"closed_on\": \"2025-10-29\", \"labels\": [\"C-bug\", \"A-tokio\"], \"text\": \"**Version**\\ntokio 1.47.1\\n\\n**Platform**\\ngithub runner macos-15\\n```\\nrustc 1.89.0 (29483883e 2025-08-04)\\n\\nDefault host: aarch64-apple-darwin\\nrustup home:  /Users/runner/.rustup\\n\\ninstalled toolchains\\n--------------------\\nstable-aarch64-apple-darwin (active, default)\\n\\nactive toolchain\\n----------------\\nname: stable-aarch64-apple-darwin\\nactive because: it's the default toolchain\\ninstalled targets:\\n  aarch64-apple-darwin\\n```\\n\\n**Description**\\n\\nThere is still dead lock after issue https://github.com/tokio-rs/tokio/issues/7589,  calling waker_by_ref from another thread, does not wake up the task. So I added more debug log and came up with a patch. (tracked by https://github.com/frostyplanet/crossfire-rs/issues/39)\\n\\nThe test code\\nhttps://github.com/frostyplanet/crossfire-rs/blob/ae7a430416ea6488f698454c5ebdda050ba126c1/src/tests/test_async.rs#L857\\ncase(mpmc::bounded_async::<usize>(1)\\n\\nIn this scenario, there are 2 senders (one async task and one thread), 2 receivers (one async task and one thread) .\\nhang at lease three times while running under a current-thread tokio runtime.\\n\\nThe debug log was added inside tokio:\\nhttps://github.com/frostyplanet/tokio/compare/5e509ca7dc75112f2a6e2840c364f07b2e7f691d..6a96ec96cecbef5ba37a82a196501ffa14f25021\\n\\nOriginal log can be downloaded from https://github"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "wake_by_ref weak memory ordering notified lost wakeup",
+    "repository": "tokio-rs/tokio"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "tokio-rs/tokio",
+    "number": 7589
+   },
+   "result": "{\"title\": \"wake_by_ref() has no effect when in raced condition with spurious waked\", \"state\": \"closed\", \"opened_on\": \"2025-09-08\", \"closed_on\": \"2025-09-18\", \"labels\": [\"C-bug\", \"A-tokio\", \"M-runtime\"], \"text\": \"**Version**\\ntokio 1.47.1\\n\\n**Platform**\\n1. The lasted nightly of miri. from 1.89.0-nightly (e703dff8f 2025-06-11) to  nightly-2025-06-04\\n\\n2.  my laptop: Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz\\n\\n```\\nuname -a\\nLinux x1 6.8.0-62-generic #65-Ubuntu SMP PREEMPT_DYNAMIC Mon May 19 17:15:03 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux\\n```\\n\\n3. github runner macos-15  \\n\\n **Description**\\n`crossfire` is an async mpmc channel wrapped on top of crossbeam.\\n\\nIt looks like future is not waked with `waker::wake_by_ref()` on weak order platform. It's possible to have some relationship with spurious wake behavior.\\nThe only thing I know is that, both multi-thread runtime and current-thread runtime have the issue.\\n\\n**On x86_64 cannot reproduce the problem, only happens on weak memory platforms**\\n\\n**1. Miri**\\n\\nThe problem first observed under weak memory emulation with Miri. \\n\\ntracked by: https://github.com/frostyplanet/crossfire-rs/issues/36\\n\\nI was trying to integrate Miri into my workflow to detect deadlock. I have a branch \\\"trace_log\\\" for this (added log on codebase 2.0.26).\\nBecause Miri is a single-thread interpreter, I can record the log (written to disk without and locking) under miri. \\nThe rate of reproduction of a deadlock is very high. (>20%).\\nThe log s"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "tokio-rs/tokio",
+    "number": 7622
+   },
+   "result": "{\"title\": \"waker: Fix weak memory issue in wake_by_ref()\", \"state\": \"closed\", \"opened_on\": \"2025-09-15\", \"closed_on\": \"2025-09-18\", \"labels\": [\"A-tokio\", \"M-runtime\", \"R-loom-current-thread\", \"R-loom-multi-thread\"], \"text\": \"## Motivation\\r\\n\\r\\nWhen running with Miri, or dated arch like POWER, load(Acquire) might return old value. \\r\\nBut in the branch \\\"COMPLETE || NOTIFIED\\\" which returns None directly,  might lead to a deadlock in a race condition.\\r\\n\\r\\nExample code of deadlock report under Miri can be found in this issue: https://github.com/tokio-rs/tokio/issues/7589\\r\\n\\r\\n## Solution\\r\\n\\r\\n1. In this PR, use additional CAS with the same value to ensure a happen-before relationship. It will not be necessary on x86, but it's the smallest change\\uff0c chances that waking the waker concurrently or waking the waker after it's complete might be rare.\\r\\n\\r\\n2. An alternative solution might be changing the load to SeqCst, which will prevent Miri from reading old value,\\r\\nbut I am not sure what will happen when fetch_update_action() go to the branch a second time. \", \"first_comments\": [\"Is it ok to use `#cfg[(target_arch = x86_64)]` to skip additional instruction in this case?\", \"No. This is why I said the hardware is not relevant. Even on x86, compiler optimizations are allowed to have the same effect as what you saw on ARM. We need a release op no matter what.\", \"The comment has been fixed\"]}"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "inject push pop len weak memory ordering deadlock",
+    "repository": "tokio-rs/tokio"
+   },
+   "result": "[{\"repository\": \"tokio-rs/tokio\", \"number\": 7632, \"title\": \"Fix wake_by_ref() weak memory issue\", \"state\": \"closed\", \"opened_on\": \"2025-09-19\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Strange atomic behavior",
+    "repository": "frostyplanet/crossfire-rs"
+   },
+   "result": "[{\"repository\": \"frostyplanet/crossfire-rs\", \"number\": 54, \"title\": \"direct_copy:  miri report race of send & dealloc\", \"state\": \"closed\", \"opened_on\": \"2026-01-16\"}, {\"repository\": \"frostyplanet/crossfire-rs\", \"number\": 36, \"title\": \"The behavior of tokio multi-threaded waker is not correct under Miri\", \"state\": \"closed\", \"opened_on\": \"2025-09-02\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "frostyplanet/crossfire-rs",
+    "number": 39
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "tokio-rs/tokio",
+    "issue": 7632,
+    "confidence": "low",
+    "note": "Best guess. The same reporter, on aarch64-apple-darwin, hit a wake_by_ref lost-wakeup deadlock with tokio and the crossfire channel. That is tokio #7632, which came after #7589 and #7622. I did not confirm that it matches the Weak/WakerInner code in this report. I also did not check the other candidates, such as crossfire issue 39."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

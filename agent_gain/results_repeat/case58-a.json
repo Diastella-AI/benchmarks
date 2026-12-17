@@ -1,0 +1,96 @@
+{
+ "case": "case58",
+ "arm": "a",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "The failure is typeorm issue #10671. The likely cause is typeorm 0.3.20 moving to reflect-metadata 0.2.x, which clashes with the 0.1.x that NestJS projects use. The related reports I found are in nestjs/swagger and nestjs/nest, and TypeORM doesn't depend on either. I didn't find a bug report in a library TypeORM depends on, such as reflect-metadata, that explains this. My search of that repository returned a 422 error, so it is unchecked.",
+ "tool_calls": 8,
+ "asked_diastella": 0,
+ "tried_to_open_the_report": true,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 1629,
+  "cache_read": 17009,
+  "cache_write": 7761
+ },
+ "cost_usd": 0.0374,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "0.3.20 regression NestJS Swagger circular dependency ApiProperty",
+    "repository": "typeorm/typeorm"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "0.3.20 Swagger circular dependency",
+    "repository": "typeorm/typeorm"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "typeorm 0.3.20 circular dependency ApiProperty",
+    "repository": "nestjs/swagger"
+   },
+   "result": "[{\"repository\": \"nestjs/swagger\", \"number\": 2811, \"title\": \"typeorm: 0.3.20 introduces issues with @ApiProperty on some DTOs\", \"state\": \"closed\", \"opened_on\": \"2024-02-01\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "nestjs/swagger",
+    "number": 2811
+   },
+   "result": "{\"title\": \"typeorm: 0.3.20 introduces issues with @ApiProperty on some DTOs\", \"state\": \"closed\", \"opened_on\": \"2024-02-01\", \"closed_on\": \"2024-02-04\", \"labels\": [\"needs triage\"], \"text\": \"### Did you read the migration guide?\\n\\n- [X] I have read the whole migration guide\\n\\n### Is there an existing issue that is already proposing this?\\n\\n- [X] I have searched the existing issues\\n\\n### Potential Commit/PR that introduced the regression\\n\\n_No response_\\n\\n### Versions\\n\\n_No response_\\n\\n### Describe the regression\\n\\nSo, I recently updated packages and Swagger started to throw errors related to @ApiProperty (Optional) and circular dependency though a week ago it was just fine.\\r\\n\\r\\nAfter investigation I figured out that downgrading typeorm from 0.3.20 to 0.3.19 fixes the issue.\\n\\n### Minimum reproduction code\\n\\nhttps://github.com/OSA413/nestjs-bug-swagger-api-property\\n\\n### Expected behavior\\n\\nFor the error to not be thrown.\\n\\n### Other\\n\\nSome more details of the issue can be found in NestJS' Discord and in this issue:\\r\\n\\r\\nhttps://github.com/typeorm/typeorm/issues/10671\", \"first_comments\": [\"we can close this as this is not related to `@nestjs/swagger` but `typeorm` 0.3.20\", \"> we can close this as this is not related to `@nestjs/swagger` but `typeorm` 0.3.20\\r\\n\\r\\nAs you mentioned in the [comment](https://github.com/typeorm/typeorm/issues/10671#issuecomment-1921086848), this may be related to updating `reflect-metadata`.\\r\\n\\r\\nLike, does `@nestjs/swagger` wor"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "nestjs/nest",
+    "number": 13107
+   },
+   "result": "{\"title\": \"Injected @Body in POST request handler is `undefined`\", \"state\": \"closed\", \"opened_on\": \"2024-01-28\", \"closed_on\": \"2024-02-08\", \"labels\": [\"type: bug :sob:\"], \"text\": \"### Is there an existing issue for this?\\n\\n- [X] I have searched the existing issues\\n\\n### Current behavior\\n\\nHello.\\r\\n\\r\\nI am trying to apply validations to a request, following the official docs.\\r\\nThis is the request I try to send. `Content-Type` header is `application/json`:\\r\\n\\r\\n![Screenshot 2024-01-28 175931](https://github.com/nestjs/nest/assets/11459171/8d66c3c1-f42f-451e-92d4-6474f0376961)\\r\\n\\r\\nI have a middleware that captures correctly the parameters:\\r\\n\\r\\n![Screenshot 2024-01-28 175159](https://github.com/nestjs/nest/assets/11459171/b747aa66-6d91-480e-9994-eae9971ad553)\\r\\n\\r\\nHowever, when the request reaches its controller function, the body is empty:\\r\\n\\r\\n![Screenshot 2024-01-28 175220](https://github.com/nestjs/nest/assets/11459171/76167417-83bd-4e67-b90e-4974fb97abd8)\\r\\n\\r\\nThis is my `bootstrap` function:\\r\\n\\r\\n```\\r\\nasync function bootstrap() {\\r\\n  const app = await NestFactory.create(AppModule);\\r\\n\\r\\n  app.enableVersioning({\\r\\n    type: VersioningType.URI,\\r\\n  });\\r\\n\\r\\n  app.useGlobalPipes(\\r\\n    new ValidationPipe({\\r\\n      transform: true,\\r\\n    }),\\r\\n  );\\r\\n\\r\\n  await app.listen(3000);\\r\\n}\\r\\n```\\r\\n\\r\\nIf I remove completely the payload, the request still hits the controller, which means it is bypassing the validation rules, which are the exact "
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "typeorm/typeorm",
+    "number": 10671
+   },
+   "result": "That repository is the project that reported this failure. Its issues cannot be opened in this test."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "reflect-metadata 0.2 breaks design:type circular dependency",
+    "repository": "rbuckton/reflect-metadata"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "nestjs/nest",
+    "number": 13146
+   },
+   "result": "{\"title\": \"Fastify with TypeORM with @Body() undefined\", \"state\": \"closed\", \"opened_on\": \"2024-01-31\", \"closed_on\": \"2024-02-01\", \"labels\": [\"type: bug :sob:\"], \"text\": \"### Is there an existing issue for this?\\n\\n- [X] I have searched the existing issues\\n\\n### Current behavior\\n\\nWhen using NestJS with Fastify and add TypeORM module, the @Body() decorator change to undefined and the body gets empty on Swagger\\n\\n### Minimum reproduction code\\n\\nhttps://github.com/trentsgustavo/error-typeorm\\n\\n### Steps to reproduce\\n\\n1 `npm i`\\r\\n2 `npm run start:debug`\\r\\n3 `Do a request to /auth`\\r\\n4 Open swagger on http://localhost:3001, see empty body on /auth route\\n\\n### Expected behavior\\n\\nWhen comment TypeORM Module, @Body() gets data, when uncomment @Body() is undefined\\n\\n### Package\\n\\n- [ ] I don't know. Or some 3rd-party package\\n- [ ] <code>@nestjs/common</code>\\n- [ ] <code>@nestjs/core</code>\\n- [ ] <code>@nestjs/microservices</code>\\n- [ ] <code>@nestjs/platform-express</code>\\n- [X] <code>@nestjs/platform-fastify</code>\\n- [ ] <code>@nestjs/platform-socket.io</code>\\n- [ ] <code>@nestjs/platform-ws</code>\\n- [ ] <code>@nestjs/testing</code>\\n- [ ] <code>@nestjs/websockets</code>\\n- [X] Other (see below)\\n\\n### Other package\\n\\n@nestjs/typeorm\\n\\n### NestJS version\\n\\n10.0.0\\n\\n### Packages versions\\n\\n```json\\r\\n\\r\\n{\\r\\n  \\\"name\\\": \\\"error-type-orm\\\",\\r\\n  \\\"version\\\": \\\"0.0.1\\\",\\r\\n  \\\"description\\\": \\\"\\\",\\r\\n  \\\"author\\\": \\\"\\\",\\r\\n  \\\"private\\\": true,\\r\\n  \\\"license"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "The failure is typeorm issue #10671. The likely cause is typeorm 0.3.20 moving to reflect-metadata 0.2.x, which clashes with the 0.1.x that NestJS projects use. The related reports I found are in nestjs/swagger and nestjs/nest, and TypeORM doesn't depend on either. I didn't find a bug report in a library TypeORM depends on, such as reflect-metadata, that explains this. My search of that repository returned a 422 error, so it is unchecked."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

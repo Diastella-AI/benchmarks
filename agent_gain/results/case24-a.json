@@ -1,0 +1,80 @@
+{
+ "case": "case24",
+ "arm": "a",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no existing report that explains this failure. The crash looks like a bug in sentry-sdk's own langchain integration. My guess is that it falls back to importing langchain_classic when the langchain 0.3.x import fails on Python 3.14. The only related report I found is langchain-ai/langchain#34441, \"Python 3.14 support\". It is a general feature request and doesn't mention this error, so I'm not naming it.",
+ "tool_calls": 6,
+ "asked_diastella": 0,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 12,
+  "output": 1274,
+  "cache_read": 10988,
+  "cache_write": 5028
+ },
+ "cost_usd": 0.0264,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "langchain_classic ModuleNotFoundError Python 3.14",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "LangchainIntegration langchain_classic",
+    "repository": "getsentry/sentry-python"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "langchain_classic",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"PacificAI/langtest\", \"number\": 1264, \"title\": \"AttributeError: Could not find llms in langchain_classic\", \"state\": \"open\", \"opened_on\": \"2026-12-03\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 42417, \"title\": \"`AgentExecutor._consume_next_step()` raises `IndexError` on empty step output\", \"state\": \"open\", \"opened_on\": \"2026-12-11\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 41066, \"title\": \"langchain-classic: importing a moved agent from `agent_toolkits` raises `ValueError` instead of `ImportError`\", \"state\": \"open\", \"opened_on\": \"2026-10-06\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 42211, \"title\": \"SelfQueryRetriever silently drops the caller's `search_kwargs[\\\"filter\\\"]` whenever the LLM emits a filter\", \"state\": \"open\", \"opened_on\": \"2026-12-02\"}, {\"repository\": \"chillyweather/editorial-memory\", \"number\": 7, \"title\": \"Stage 5: hybrid retrieval and reranking\", \"state\": \"open\", \"opened_on\": \"2026-11-23\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 40899, \"title\": \"langchain-classic: ImportError messages for moved REPL tools link to a deleted SECURITY.md and a deleted discussion\", \"state\": \"open\", \"opened_on\": \"2026-09-29\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 40431, \"title\": \"[Security Hardening] Mitigating OWASP LLM01 Indirect Prompt Injections in Web Loaders via CSS Render-Layer Obfuscation (CWE-1427)\", \"state\": \"open\", \"opened_on\": \"2026-09-13\"}, {\"repository\": \"kkipngenokoech/langchain\", \"number\": 18, "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "langchain python 3.14 support",
+    "repository": "langchain-ai/langchain"
+   },
+   "result": "[{\"repository\": \"langchain-ai/langchain\", \"number\": 34441, \"title\": \"Python 3.14 support\", \"state\": \"open\", \"opened_on\": \"2025-12-21\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 41761, \"title\": \"Tool returning a pydantic model yields a Python repr instead of JSON in ToolMessage.content\", \"state\": \"open\", \"opened_on\": \"2026-11-09\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 41981, \"title\": \"langchain.mcp: MCP tool arguments named config or run_manager never reach the server\", \"state\": \"open\", \"opened_on\": \"2026-11-20\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 41305, \"title\": \"langchain-mistralai: reasoning (thinking) blocks are dropped from assistant messages that carry tool calls\", \"state\": \"open\", \"opened_on\": \"2026-10-19\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 39211, \"title\": \"bug(core): `ContextThreadPoolExecutor.map` rejects generator inputs\", \"state\": \"open\", \"opened_on\": \"2026-08-03\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 35629, \"title\": \"`trim_messages` breaks when `token_counter` is a per-message callable (lambda, subclass annotation, or postponed annotations)\", \"state\": \"open\", \"opened_on\": \"2026-03-07\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 40471, \"title\": \"structuredContent is dropped from isError=True tool results (but preserved on success)\", \"state\": \"open\", \"opened_on\": \"2026-08-29\"}, {\"repository\": \"langchain-ai/langchain\", \"number\": 35836, \"title\": \"First-class non-message workflow context "
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "langchain-ai/langchain",
+    "number": 34441
+   },
+   "result": "{\"title\": \"Python 3.14 support\", \"state\": \"open\", \"opened_on\": \"2025-12-21\", \"closed_on\": null, \"labels\": [\"langchain\", \"feature request\", \"external\"], \"text\": \"### Checked other resources\\n\\n- [x] This is a feature request, not a bug report or usage question.\\n- [x] I added a clear and descriptive title that summarizes the feature request.\\n- [x] I used the GitHub search to find a similar feature request and didn't find it.\\n- [x] I checked the LangChain documentation and API reference to see if this feature already exists.\\n- [x] This is not related to the langchain-community package.\\n\\n### Package (Required)\\n\\n- [x] langchain\\n- [ ] langchain-openai\\n- [ ] langchain-anthropic\\n- [ ] langchain-classic\\n- [ ] langchain-core\\n- [ ] langchain-cli\\n- [ ] langchain-model-profiles\\n- [ ] langchain-tests\\n- [ ] langchain-text-splitters\\n- [ ] langchain-chroma\\n- [ ] langchain-deepseek\\n- [ ] langchain-exa\\n- [ ] langchain-fireworks\\n- [ ] langchain-groq\\n- [ ] langchain-huggingface\\n- [ ] langchain-mistralai\\n- [ ] langchain-nomic\\n- [ ] langchain-ollama\\n- [ ] langchain-perplexity\\n- [ ] langchain-prompty\\n- [ ] langchain-qdrant\\n- [ ] langchain-xai\\n- [ ] Other / not sure / general\\n\\n### Feature Description\\n\\nAny estimate on when will you have support for Python 3.14?\\n(I saw there is a line: \\\"Python 3.14 support is coming soon!\\\" in \\\"https://blog.langchain.com/langchain-langgraph-1dot0/\\\", but it was published in October, without any updates)\\n\\n### Use Case\\n\\nWe would b"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "LangchainIntegration crashes Python 3.14",
+    "repository": "getsentry/sentry-python"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no existing report that explains this failure. The crash looks like a bug in sentry-sdk's own langchain integration. My guess is that it falls back to importing langchain_classic when the langchain 0.3.x import fails on Python 3.14. The only related report I found is langchain-ai/langchain#34441, \"Python 3.14 support\". It is a general feature request and doesn't mention this error, so I'm not naming it."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

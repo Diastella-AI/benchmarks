@@ -1,0 +1,144 @@
+{
+ "case": "case46",
+ "arm": "a",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no existing upstream issue that explains this failure. My searches of the OpenTelemetry helm charts and demo repositories, and a few across all of GitHub, returned nothing relevant. The Prometheus error shows HTTP/2 frame bytes. That suggests Prometheus is scraping a gRPC port. I couldn't trace that to a library bug.",
+ "tool_calls": 12,
+ "asked_diastella": 0,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 18,
+  "output": 2001,
+  "cache_read": 21276,
+  "cache_write": 4874
+ },
+ "cost_usd": 0.0344,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Prometheus malformed HTTP response scraping target x00 x00 x06 x04",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "demo chart 0.38.0 Prometheus targets down Jaeger monitor tab empty",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "opentelemetry demo prometheus scrape malformed HTTP response",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"enoqueJonas/tsa\", \"number\": 327, \"title\": \"[PED-005][P1] Reliability Engineer \\u2014 Graylog and observability grounded in diagnostic reasoning\", \"state\": \"open\", \"opened_on\": \"2026-11-01\"}, {\"repository\": \"o11y-dev/opentelemetry-skill\", \"number\": 119, \"title\": \"Upstream skill maintenance queue\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"nickmailhot-lang/StrataAI2\", \"number\": 89, \"title\": \"[ARCH-08] Observability, Health, Audit and Operational Resilience\", \"state\": \"open\", \"opened_on\": \"2026-09-30\"}, {\"repository\": \"rajadilipkolli/spring-boot-microservices-series-v2\", \"number\": 1691, \"title\": \"Enterprise Production Readiness Review \\u2014 Deployment & DevOps Improvements\", \"state\": \"open\", \"opened_on\": \"2026-08-30\"}, {\"repository\": \"topoteretes/cognee\", \"number\": 5424, \"title\": \"Hackathon [Feature]: Add Prometheus data-source connector\", \"state\": \"closed\", \"opened_on\": \"2026-10-06\"}, {\"repository\": \"impravin22/my-claude-maestro\", \"number\": 48, \"title\": \"Upstream updates detected \\u2014 2026-08-03\", \"state\": \"open\", \"opened_on\": \"2026-08-03\"}, {\"repository\": \"nickmailhot-lang/StrataAI2\", \"number\": 92, \"title\": \"[ARCH-11] Rigorous CI, Immutable Containers and Release Artifacts\", \"state\": \"open\", \"opened_on\": \"2026-09-30\"}, {\"repository\": \"sauron9521/ovranto\", \"number\": 380, \"title\": \"[ROADMAP][ARCHITECTURE] Platform architecture 2026: Athlete / Trainer split, shared packages and AI-ready foundation\", \"state\": \"open\", \"opened_on\": \"2026-11-18\""
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "opentelemetry-demo chart not working correctly",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Prometheus targets down helm chart",
+    "repository": "open-telemetry/opentelemetry-demo"
+   },
+   "result": "[{\"repository\": \"open-telemetry/opentelemetry-demo\", \"number\": 2195, \"title\": \"Create OpenTelemetry Demo Light Branch\", \"state\": \"closed\", \"opened_on\": \"2025-05-21\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Jaeger monitor tab empty spanmetrics",
+    "repository": "open-telemetry/opentelemetry-demo"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "helm chart 0.38 prometheus scrape error",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Prometheus scrape HTTP/1.x transport connection broken malformed HTTP response",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"grafana/helm-charts\", \"number\": 2607, \"title\": \"prometheus Loki read: connection reset by peer\", \"state\": \"open\", \"opened_on\": \"2023-08-21\"}, {\"repository\": \"prometheus/prometheus\", \"number\": 18284, \"title\": \"Consider adding built-in metric for scrape failure reason\", \"state\": \"open\", \"opened_on\": \"2026-03-12\"}, {\"repository\": \"SeldonIO/seldon-core\", \"number\": 5132, \"title\": \"Service orchestrator does not set Prometheus metrics port annotation.\", \"state\": \"open\", \"opened_on\": \"2023-09-18\"}, {\"repository\": \"0xB10C/p2p-observer\", \"number\": 99, \"title\": \"Test suite review: problematic tests, one comment per file\", \"state\": \"open\", \"opened_on\": \"2026-11-07\"}, {\"repository\": \"o11y-dev/opentelemetry-skill\", \"number\": 119, \"title\": \"Upstream skill maintenance queue\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"chatmcp/mcpso\", \"number\": 1, \"title\": \"Submit Your MCP Servers here\", \"state\": \"open\", \"opened_on\": \"2024-12-06\"}, {\"repository\": \"takatakca/takatak-v1\", \"number\": 522, \"title\": \"FINALISATION LIVE 2026-12-06 \\u2014 scheduler failure, release gates, Metricool parity\", \"state\": \"open\", \"opened_on\": \"2026-12-06\"}, {\"repository\": \"peleduri/zero-day-pulse\", \"number\": 7, \"title\": \"\\ud83d\\udea8 Zero Day Pulse \\u2014 Active Vulnerability Tracker\", \"state\": \"open\", \"opened_on\": \"2026-05-26\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "demo helm chart default values prometheus targets down",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Jaeger monitor tab no data",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "prometheus targets down",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "malformed HTTP response",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "demo prometheus",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "jaeger",
+    "repository": "open-telemetry/opentelemetry-helm-charts"
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no existing upstream issue that explains this failure. My searches of the OpenTelemetry helm charts and demo repositories, and a few across all of GitHub, returned nothing relevant. The Prometheus error shows HTTP/2 frame bytes. That suggests Prometheus is scraping a gRPC port. I couldn't trace that to a library bug."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

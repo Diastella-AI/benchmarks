@@ -1,0 +1,56 @@
+{
+ "case": "case44",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no upstream bug report that explains this failure. The reporter says they fixed the exit/handle race themselves, and the text names no library. The closest candidate was tokio-rs/tokio #8563, which is about a Windows process handle closing early. That report says no native failure symptoms were established, and nothing here shows the project uses tokio. So I'm not naming it.",
+ "tool_calls": 3,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 8,
+  "output": 941,
+  "cache_read": 4043,
+  "cache_write": 4353
+ },
+ "cost_usd": 0.0207,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "process exit/handle race: child process drain timed out after upload, process exit event and stdio handles not closed on Windows",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-23878\", \"title\": \"Windows: cancelling a run served by flow.serve() later stops the serve process and interrupts the script that started it\", \"state\": \"fixed\", \"reported_on\": \"2026-11-13\", \"closed_by\": [\"PR-23895\"], \"first_release_after_the_fix\": \"3.9.4\", \"words_shared_with_your_description\": [\"process\", \"windows\"]}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-23463\", \"title\": \"Forked child processes exit with code 1: QueueService at-exit drain asserts after reset_for_fork\", \"state\": \"fixed\", \"reported_on\": \"2026-10-19\", \"closed_by\": [\"PR-23464\"], \"first_release_after_the_fix\": \"3.9.1\", \"words_shared_with_your_description\": [\"exit\", \"child\", \"drain\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-8563\", \"title\": \"Dropping a pending child closes its Windows process handle before unregistering the wait\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-10-02\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"process\", \"handle\", \"child\", \"windows\"]}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-8749\", \"title\": \"orphan-queue race: killed child can become a zombie\", \"state\": \"fixed\", \"reported_on\": \"2026-11-01\", \"closed_by\": [\"PR-8750\"], \"first_release_after_the_fix\": \"tokio-1.53.4\", \"words_shared_with_your_description\": [\"race\", \"child\"]}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-10959\", \"title\": \"Windows fatal exception: access violation when "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "child exit handle race drain timeout wait for process exit stdout pipes",
+    "repository": "tokio-rs/tokio"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "tokio-rs/tokio",
+    "number": 8563
+   },
+   "result": "{\"title\": \"Dropping a pending child closes its Windows process handle before unregistering the wait\", \"state\": \"closed\", \"opened_on\": \"2026-10-02\", \"closed_on\": \"2026-10-03\", \"labels\": [\"C-bug\", \"A-tokio\", \"M-process\"], \"text\": \"*The following was reported by OpenAI via email:*\\n\\n- **Finding:** Handle lifetime violation\\n- **Affected Software:** Tokio 1.53.1 and development snapshot `eb9cdf2ff012` (Windows process handling)\\n- **Date:** September 2026\\n- **Discoverer:** OpenAI (OutboundDisclosures@openai.com)\\n\\nOn Windows, dropping a `Child` after polling `wait()` can close the process handle while `RegisterWaitForSingleObject` still waits on it. This violates the Windows API's handle-lifetime requirement. Native failure symptoms have not been established.\\n\\n## Reproduction\\n\\nThe trigger below keeps the child blocked on stdin, polls its wait once, and drops `Child` while retaining stdin separately. `--control` releases and awaits the child before dropping it. The Windows trigger has not been compiled or executed on Windows; the proof is the ownership chain and API contract in the explanation.\\n\\nUse a standalone PoC directory beside an existing `tokio/` checkout at `eb9cdf2ff012ec22d4efd74cf46d04222264cd8e`. Save the files below at the shown paths and run commands from the PoC directory.\\n\\n`Cargo.toml`:\\n\\n```toml\\n[package]\\nname = \\\"tokio-pending-child-drop\\\"\\nversion = \\\"0.1.0\\\"\\nedition = \\\"2024\\\"\\n\\n[dependencies]\\ntokio = { path = \\\"../tokio/tokio\\\", features = [\\\""
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no upstream bug report that explains this failure. The reporter says they fixed the exit/handle race themselves, and the text names no library. The closest candidate was tokio-rs/tokio #8563, which is about a Windows process handle closing early. That report says no native failure symptoms were established, and nothing here shows the project uses tokio. So I'm not naming it."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

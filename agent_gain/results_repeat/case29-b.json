@@ -1,0 +1,139 @@
+{
+ "case": "case29",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no existing report for this. The behaviour comes from pytest-playwright's own code, which checks only rep_call. That makes it a bug in the project itself, not in a library it depends on. My searches of microsoft/playwright-pytest, playwright-python and playwright returned nothing. The known-bugs lookup returned only loosely related pytest teardown issues, which I judged not to explain this failure.",
+ "tool_calls": 12,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 20,
+  "output": 2026,
+  "cache_read": 28629,
+  "cache_write": 6597
+ },
+ "cost_usd": 0.0397,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retain-on-failure discards trace video if teardown/setup fails in fixtures",
+    "repository": "microsoft/playwright-pytest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retain-on-failure trace teardown fixture fails",
+    "repository": "microsoft/playwright-pytest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "pytest --tracing retain-on-failure discards trace if teardown/setup fails in fixtures; only rep_call checked",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-10597\", \"title\": \"If a fixture is called `teardown`, tests fail\", \"state\": \"fixed\", \"reported_on\": \"2022-12-21\", \"closed_by\": [\"PR-10696\"], \"first_release_after_the_fix\": \"7.2.2\", \"words_shared_with_your_description\": [\"teardown\"]}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-9266\", \"title\": \"Pytest crash when exception is raised in fixture teardown and --exitfirst flag is set\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2021-11-04\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"teardown\"]}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-8750\", \"title\": \"Incorrect mixture of exit code and jUnit report when pytest.exit is called and a fixture teardown fails\", \"state\": \"open\", \"reported_on\": \"2021-06-11\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"teardown\"]}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-13650\", \"title\": \"pytest.exit() not working when in ExceptionGroup\", \"state\": \"open\", \"reported_on\": \"2025-08-14\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-12021\", \"title\": \"Pytest 8.0.0 `--maxfail` fix caused a regression in pytest-xdist\", \"state\": \"fixed\", \"reported_on\": \"2024-02-23\", \"closed_by\": [\"PR-12022\"], \"first_release_after_the_fix\": \"8.0.2\", \"words_shared_with_your_description\""
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retain-on-failure trace discarded teardown setup fixture fails",
+    "repository": "microsoft/playwright-python"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retain-on-failure discards trace video teardown",
+    "repository": "microsoft/playwright"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retain-on-failure discards trace if teardown fails in fixtures",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"Rambolarsen/orkworks\", \"number\": 2495, \"title\": \"Qualify read-only AHP observation for a local VS Code Agent Host\", \"state\": \"open\", \"opened_on\": \"2026-11-30\"}, {\"repository\": \"guirossibrum/VariaxWorkbench\", \"number\": 399, \"title\": \"Reconcile Variax Get, Refresh and backup scope with Workbench 1.75\", \"state\": \"open\", \"opened_on\": \"2026-11-29\"}, {\"repository\": \"jimboy3100/jimboy3100.github.io\", \"number\": 264, \"title\": \"[P1] Expand Bug Intelligence coverage and actionable diagnostics: exact files, functions, stack traces, build provenance and performance evidence\", \"state\": \"open\", \"opened_on\": \"2026-12-15\"}, {\"repository\": \"OpenCoven/coven-cave\", \"number\": 6064, \"title\": \"test(runtime): golden-14 \\u2014 qualify large traces and lazy-output denial\", \"state\": \"open\", \"opened_on\": \"2026-10-18\"}, {\"repository\": \"operantboog/romed8-moe-inference\", \"number\": 21, \"title\": \"Architectural Pivot (Reviewing Lab): PP4 + Async MoE Scheduling, Clairvoyant Eviction, Kernel Fusion & 80% Nsight Efficiency Gate\", \"state\": \"open\", \"opened_on\": \"2026-12-12\"}, {\"repository\": \"gonz0w/faction-bbs\", \"number\": 326, \"title\": \"Diagnose retained Linux maximum-file own-home fetch deadline failure\", \"state\": \"open\", \"opened_on\": \"2026-11-01\"}, {\"repository\": \"doublemover/RNS8\", \"number\": 43, \"title\": \"[Research P1] Complete public asynchronous execution and graph-safe lifetime contracts\", \"state\": \"open\", \"opened_on\": \"2026-10-23\"}, {\"repository\": \"LMhdez/zapfast-legacy\", \"number\": 5, \"tit"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "tracing retain-on-failure rep_call setup teardown",
+    "repository": "microsoft/playwright-pytest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "trace discarded when fixture teardown fails",
+    "repository": "microsoft/playwright-pytest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retain-on-failure",
+    "repository": "microsoft/playwright-pytest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "retain-on-failure discards trace video if teardown/setup fails in fixtures, only rep_call checked",
+    "libraries": [
+     "microsoft/playwright-pytest",
+     "pytest-playwright"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"gradio-app/gradio\", \"report\": \"ISSUE-13807\", \"title\": \"Audio(streaming=True): a second streaming run never plays\", \"state\": \"fixed\", \"reported_on\": \"2026-09-01\", \"closed_by\": [\"PR-13808\"], \"first_release_after_the_fix\": \"@gradio/audio@0.24.3\", \"words_shared_with_your_description\": []}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-8750\", \"title\": \"Incorrect mixture of exit code and jUnit report when pytest.exit is called and a fixture teardown fails\", \"state\": \"open\", \"reported_on\": \"2021-06-11\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"teardown\"]}, {\"library\": \"sveltejs/svelte\", \"report\": \"ISSUE-14245\", \"title\": \"`oncanplay` event called after video element is removed\", \"state\": \"fixed\", \"reported_on\": \"2024-11-10\", \"closed_by\": [\"PR-16005\"], \"first_release_after_the_fix\": \"svelte@5.33.3\", \"words_shared_with_your_description\": [\"video\"]}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-13650\", \"title\": \"pytest.exit() not working when in ExceptionGroup\", \"state\": \"open\", \"reported_on\": \"2025-08-14\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"mlflow/mlflow\", \"report\": \"ISSUE-25551\", \"title\": \"create_experiment leaves dangling experiment when trace location linking fails\", \"state\": \"fixed\", \"reported_on\": \"2026-09-03\", \"closed_by\": [\"PR-25604\"], \"first_release_after_the_fix\": \"v3.17.0\", \"words_shared_with_your_description\": [\"tr"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "playwright pytest tracing retain-on-failure teardown fixture trace discarded",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"Young-Consultations/.github\", \"number\": 129, \"title\": \"SF-001: Architecturally governed autonomous software factory \\u2014 architecture and roadmap\", \"state\": \"open\", \"opened_on\": \"2026-11-28\"}, {\"repository\": \"reubenfirmin/TuneConsole\", \"number\": 1280, \"title\": \"Investigate five intermittent failures in the four-worker test suite\", \"state\": \"closed\", \"opened_on\": \"2026-11-17\"}, {\"repository\": \"reubenfirmin/TuneConsole\", \"number\": 715, \"title\": \"Tests: repair account-scoped mutation fixtures and unsave contract\", \"state\": \"closed\", \"opened_on\": \"2026-11-01\"}, {\"repository\": \"TheHighBrid/JobTomatik\", \"number\": 252, \"title\": \"AI cooperation board: Manus execution lead + integration\", \"state\": \"open\", \"opened_on\": \"2026-08-04\"}, {\"repository\": \"banodoco/astrid-dev\", \"number\": 796, \"title\": \"coordination: Release 14 mailbox (Lead, Orchestrator, packet sessions)\", \"state\": \"open\", \"opened_on\": \"2026-11-17\"}, {\"repository\": \"Sonkhe-Shongwe/PilotODIN\", \"number\": 2, \"title\": \"Build E QA: Master defect, validation and consolidated release register\", \"state\": \"open\", \"opened_on\": \"2026-10-23\"}, {\"repository\": \"reubenfirmin/TuneConsole\", \"number\": 1171, \"title\": \"Tests: retain high-value browser coverage within a 20-minute total runtime budget\", \"state\": \"closed\", \"opened_on\": \"2026-11-06\"}, {\"repository\": \"datarelay-labs/datarelay-control\", \"number\": 413, \"title\": \"[AI Work] Flow-First Data Flows UX / Control PF-CI Adoption\", \"state\": \"open\", \"opened_on\": \"2026-10-08\"}"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "pytest-playwright trace video retain-on-failure fixture teardown fails",
+    "repository": "microsoft/playwright-python"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "discards trace",
+    "repository": "microsoft/playwright-pytest"
+   },
+   "result": "You have used all your tool calls. Call submit_answer now."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no existing report for this. The behaviour comes from pytest-playwright's own code, which checks only rep_call. That makes it a bug in the project itself, not in a library it depends on. My searches of microsoft/playwright-pytest, playwright-python and playwright returned nothing. The known-bugs lookup returned only loosely related pytest teardown issues, which I judged not to explain this failure."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

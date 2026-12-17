@@ -1,0 +1,48 @@
+{
+ "case": "case24",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "medium",
+ "note": "The crash comes from sentry-sdk's own LangchainIntegration. It imports langchain_classic, which an older langchain 0.3.25 install doesn't provide. The search results didn't turn up an upstream library bug that explains it. The mlflow issue is a similar import error but is a different library and a different cause.",
+ "tool_calls": 2,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 6,
+  "output": 572,
+  "cache_read": 1558,
+  "cache_write": 2766
+ },
+ "cost_usd": 0.0128,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "ModuleNotFoundError: No module named 'langchain_classic' on Python 3.14 with langchain 0.3.25",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"mlflow/mlflow\", \"report\": \"ISSUE-24774\", \"title\": \"mlflow.langchain.autolog() raises ModuleNotFoundError when only langchain-core + langgraph are installed\", \"state\": \"fixed\", \"reported_on\": \"2026-07-31\", \"closed_by\": [\"PR-24846\"], \"first_release_after_the_fix\": \"v3.16.0\", \"words_shared_with_your_description\": [\"modulenotfounderror\", \"langchain\"]}, {\"library\": \"pydantic/pydantic\", \"report\": \"ISSUE-12421\", \"title\": \"Deferred imports failure with Python 3.14\", \"state\": \"fixed\", \"reported_on\": \"2025-10-18\", \"closed_by\": [\"PR-12427\"], \"first_release_after_the_fix\": \"v2.12.4\", \"words_shared_with_your_description\": [\"python\"]}, {\"library\": \"gradio-app/gradio\", \"report\": \"ISSUE-12824\", \"title\": \"Broken code examples for LangChain\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-01-26\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"langchain\"]}, {\"library\": \"celery/celery\", \"report\": \"ISSUE-8711\", \"title\": \"No module named 'backports' after python upgrade\", \"state\": \"open\", \"reported_on\": \"2023-12-10\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"module\", \"named\", \"python\"]}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-22011\", \"title\": \"`ModuleNotFoundError: No module named 'importlib_metadata'` on `prefect deploy`\", \"state\": \"fixed\", \"reported_on\": \"2026-05-19\", \"closed_by\": [\"PR-22012\"], \"first_release_after_the_fix\": \"3.7.2\", \"words_shared_"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "langchain_classic ModuleNotFoundError Python 3.14",
+    "repository": "getsentry/sentry-python"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "medium",
+    "note": "The crash comes from sentry-sdk's own LangchainIntegration. It imports langchain_classic, which an older langchain 0.3.25 install doesn't provide. The search results didn't turn up an upstream library bug that explains it. The mlflow issue is a similar import error but is a different library and a different cause."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

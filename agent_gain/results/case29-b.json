@@ -1,0 +1,132 @@
+{
+ "case": "case29",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "medium",
+ "note": "The failure looks like a bug in pytest-playwright's own code. Its retain-on-failure logic only checks rep_call. I found no existing upstream report of it. The searches of playwright-pytest and playwright-python returned nothing, and the known-bugs lookup only returned unrelated pytest issues.",
+ "tool_calls": 12,
+ "asked_diastella": 2,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 18,
+  "output": 1750,
+  "cache_read": 22116,
+  "cache_write": 6583
+ },
+ "cost_usd": 0.0362,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retain-on-failure discards trace video if teardown/setup fails in fixtures",
+    "repository": "microsoft/playwright-pytest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retain-on-failure trace fixture teardown fails",
+    "repository": "microsoft/playwright-pytest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "pytest --tracing retain-on-failure discards trace/video if teardown/setup fails in fixtures; only rep_call checked",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-8750\", \"title\": \"Incorrect mixture of exit code and jUnit report when pytest.exit is called and a fixture teardown fails\", \"state\": \"open\", \"reported_on\": \"2021-06-11\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"teardown\"]}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-9266\", \"title\": \"Pytest crash when exception is raised in fixture teardown and --exitfirst flag is set\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2021-11-04\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"teardown\"]}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-12021\", \"title\": \"Pytest 8.0.0 `--maxfail` fix caused a regression in pytest-xdist\", \"state\": \"fixed\", \"reported_on\": \"2024-02-23\", \"closed_by\": [\"PR-12022\"], \"first_release_after_the_fix\": \"8.0.2\", \"words_shared_with_your_description\": []}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-10597\", \"title\": \"If a fixture is called `teardown`, tests fail\", \"state\": \"fixed\", \"reported_on\": \"2022-12-21\", \"closed_by\": [\"PR-10696\"], \"first_release_after_the_fix\": \"7.2.2\", \"words_shared_with_your_description\": [\"teardown\"]}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-13650\", \"title\": \"pytest.exit() not working when in ExceptionGroup\", \"state\": \"open\", \"reported_on\": \"2025-08-14\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\""
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "tracing retain-on-failure setup teardown",
+    "repository": "microsoft/playwright-pytest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retain-on-failure discards trace if teardown fails in fixtures",
+    "repository": "microsoft/playwright-python"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retain-on-failure discards trace teardown fixtures",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"guirossibrum/VariaxWorkbench\", \"number\": 399, \"title\": \"Reconcile Variax Get, Refresh and backup scope with Workbench 1.75\", \"state\": \"open\", \"opened_on\": \"2026-11-29\"}, {\"repository\": \"Rambolarsen/orkworks\", \"number\": 2495, \"title\": \"Qualify read-only AHP observation for a local VS Code Agent Host\", \"state\": \"open\", \"opened_on\": \"2026-11-30\"}, {\"repository\": \"OpenCoven/coven-cave\", \"number\": 6064, \"title\": \"test(runtime): golden-14 \\u2014 qualify large traces and lazy-output denial\", \"state\": \"open\", \"opened_on\": \"2026-10-18\"}, {\"repository\": \"jimboy3100/jimboy3100.github.io\", \"number\": 264, \"title\": \"[P1] Expand Bug Intelligence coverage and actionable diagnostics: exact files, functions, stack traces, build provenance and performance evidence\", \"state\": \"open\", \"opened_on\": \"2026-12-15\"}, {\"repository\": \"LMhdez/zapfast-legacy\", \"number\": 5, \"title\": \"ZFL-AUDIT-01 \\u2014 Auditoria integral de encerramento (A00\\u2013A11, 31 tarefas / 88 crit\\u00e9rios)\", \"state\": \"open\", \"opened_on\": \"2026-12-05\"}, {\"repository\": \"djakuzi/build-and-break\", \"number\": 1, \"title\": \"PH04.6F.1A \\u2014 C3 review required for isolated Jolt 1.1.2 artifact custody\", \"state\": \"open\", \"opened_on\": \"2026-12-10\"}, {\"repository\": \"gonz0w/faction-bbs\", \"number\": 326, \"title\": \"Diagnose retained Linux maximum-file own-home fetch deadline failure\", \"state\": \"open\", \"opened_on\": \"2026-11-01\"}, {\"repository\": \"Mosas123/ApoloEngine\", \"number\": 22, \"title\": \"Roadmap: libavcodec correctness, canc"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "tracing retain-on-failure",
+    "repository": "microsoft/playwright-pytest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "trace discarded when fixture teardown fails",
+    "repository": "microsoft/playwright-pytest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "retain-on-failure",
+    "repository": "microsoft/playwright-pytest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "pytest playwright retain-on-failure trace teardown",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"amruthvvkp/flaui-uiautomation-wrapper\", \"number\": 141, \"title\": \"feat: pytest-flaui plugin (fixtures, backend matrix, capture-on-failure)\", \"state\": \"open\", \"opened_on\": \"2026-11-25\"}, {\"repository\": \"TommyE123/RacingBettingSyndicate\", \"number\": 66, \"title\": \"Set up Playwright end-to-end tests for the web UI\", \"state\": \"open\", \"opened_on\": \"2026-11-17\"}, {\"repository\": \"StavLobel/playwright-ui-api-automation\", \"number\": 10, \"title\": \"Enhance Playwright Configuration with Retries, Video, and Trace Retention\", \"state\": \"open\", \"opened_on\": \"2025-08-14\"}, {\"repository\": \"eduvijna-ai/eduvijna-aieos-frontend\", \"number\": 52, \"title\": \"PK-V1-HINT-E2E-I01 \\u2014 Real-Stack Learner-Hint Vertical & SP02A Adversarial Proof (Non-Production)\", \"state\": \"open\", \"opened_on\": \"2026-11-23\"}, {\"repository\": \"CandleViewer/CandleViewer\", \"number\": 444, \"title\": \"[E11-Q02] Build the Playwright E2E suite for chart interaction, multi-pane and sync\", \"state\": \"open\", \"opened_on\": \"2026-09-24\"}, {\"repository\": \"szwnba/affweb\", \"number\": 730, \"title\": \"Python Playwright \\u5e93\\u6df1\\u5ea6\\u89e3\\u6790\\u4e0e\\u5b9e\\u6218\\u6307\\u5357_python playwright \\u89e3\\u6790\\u5934\\u90e8\\u6570\\u636e-CSDN\\u535a\\u5ba2\", \"state\": \"open\", \"opened_on\": \"2025-07-07\"}, {\"repository\": \"CandleViewer/CandleViewer\", \"number\": 293, \"title\": \"[E09-Q02] Playwright E2E suite for login, TOTP, idle lock, step-up and onboarding\", \"state\": \"open\", \"opened_on\": \"2026-09-24\"}, {\"repository\": \"wm-agent-harn/wmah-llm-auth-"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "trace video rep_call setup teardown failed",
+    "repository": "microsoft/playwright-pytest"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "playwright pytest tracing retain-on-failure trace discarded when fixture setup/teardown fails, only rep_call checked",
+    "libraries": [
+     "microsoft/playwright-pytest",
+     "microsoft/playwright-python",
+     "pytest-playwright"
+    ]
+   },
+   "result": "{\"matches\": [{\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-8750\", \"title\": \"Incorrect mixture of exit code and jUnit report when pytest.exit is called and a fixture teardown fails\", \"state\": \"open\", \"reported_on\": \"2021-06-11\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"fixture\", \"teardown\"]}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-9266\", \"title\": \"Pytest crash when exception is raised in fixture teardown and --exitfirst flag is set\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2021-11-04\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": [\"fixture\", \"teardown\"]}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-10597\", \"title\": \"If a fixture is called `teardown`, tests fail\", \"state\": \"fixed\", \"reported_on\": \"2022-12-21\", \"closed_by\": [\"PR-10696\"], \"first_release_after_the_fix\": \"7.2.2\", \"words_shared_with_your_description\": [\"fixture\", \"teardown\"]}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-13650\", \"title\": \"pytest.exit() not working when in ExceptionGroup\", \"state\": \"open\", \"reported_on\": \"2025-08-14\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"pytest-dev/pytest\", \"report\": \"ISSUE-12028\", \"title\": \"Pytest misbehaves if a forked test doesn't exit properly\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-02-24\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"w"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "medium",
+    "note": "The failure looks like a bug in pytest-playwright's own code. Its retain-on-failure logic only checks rep_call. I found no existing upstream report of it. The searches of playwright-pytest and playwright-python returned nothing, and the known-bugs lookup only returned unrelated pytest issues."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

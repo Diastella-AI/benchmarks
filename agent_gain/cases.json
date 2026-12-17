@@ -1,0 +1,603 @@
+[
+ {
+  "id": "case01",
+  "report": "WakerRegistrar mentioned in comment is not present // Remove the interest which just got triggered // the IoSourceState/WakerRegistrar used with this selector will add back // the interest using reregister. poll_fd.events &= !poll_fd.revents; when I use mio within on Solaris it does not reregister (and rustup doesn't download stuff) Looking at IoSourceState (mentioned in the comment as well) it does reregistration just in case of error!? @jasta, where is WakerRegistrar and how is reregistration supposed to work?",
+  "title": "WakerRegistrar mentioned in comment is not present",
+  "upstream": "tokio-rs/tokio",
+  "answers": [
+   "ISSUE-5866"
+  ],
+  "downstream": "tokio-rs/mio#1728"
+ },
+ {
+  "id": "case02",
+  "report": "Plugin prevents Dozzle from fetching logs Thanks for the great plugin! While it runs nearly flawless for me, it weirdly breaks from fetching any logs (the website itself still runs fine and can be navigated, only the log stream is affected). Adding the URL to ignoreURLs also didn't help, only with the plugin disabled for the service could the logs be fetched again. I'm running the newest version of the Plugin, Traefik and Dozzle and route my traffic through Cloudflare with Cloudflare Tunnels and Access, if that provides more valuable information. Failing log request in Chrome Devtools: Respons",
+  "title": "Plugin prevents Dozzle from fetching logs",
+  "upstream": "traefik/traefik",
+  "answers": [
+   "ISSUE-10269"
+  ],
+  "downstream": "astappiev/traefik-umami-feeder#7"
+ },
+ {
+  "id": "case03",
+  "report": "HMR breaks after client-side navigation when compilerOptions.experimental.async is enabled Describe the bug When compilerOptions.experimental.async: true is enabled in svelte.config.js, Hot Module Replacement (HMR) fails after client-side navigation. The page component content disappears from the DOM when editing the page's .svelte file. A full page refresh is required to restore functionality. Reproduction Enable experimental async in svelte.config.js: export default compilerOptions: experimental: async: true, , , ; Start dev server and loading the page directly (works fine) Edit the page com",
+  "title": "HMR breaks after client-side navigation when compilerOptions.experimental.async is enabled",
+  "upstream": "sveltejs/svelte",
+  "answers": [
+   "ISSUE-12403"
+  ],
+  "downstream": "sveltejs/kit#14699"
+ },
+ {
+  "id": "case04",
+  "report": "Cannot run in cluster mode Hi, I'm trying to use this cool stuff, but it doesn't seem to be worked on my system. I'm using Azure Cache for Redis which has a single endpoint to do load-balance among shard hosts. I set up with example test scripts, ran k6 run demo.js, and it has these errors: ERRO 0000 Uncaught (in promise) MOVED 7220 172.23.16.132:13004 executor=shared-iterations scenario=usingRedisData ERRO 0000 Uncaught (in promise) MOVED 7220 172.23.16.132:13004 executor=shared-iterations scenario=usingRedisData ERRO 0000 Uncaught (in promise) MOVED 9988 172.23.16.132:13003 executor=shared-i",
+  "title": "Cannot run in cluster mode",
+  "upstream": "grafana/k6",
+  "answers": [
+   "ISSUE-3031"
+  ],
+  "downstream": "grafana/xk6-redis#15"
+ },
+ {
+  "id": "case05",
+  "report": "Support add importmap script into head Is your feature request related to a problem? Please describe. I want to add a script which type is 'importmap' into top of head, but all solution is failed. The official custom head config, will add script into end of head, this causes 'importmap' to fail to work. Describe the solution you'd like add 'importmap' config in .vitepress/config or, let head config to support position top/end Describe alternatives you've considered No response Additional context No response Validations Follow our Code of Conduct Read the docs. Read the Contributing Guidelines.",
+  "title": "Support add importmap script into head",
+  "upstream": "vitejs/vite",
+  "answers": [
+   "ISSUE-15192"
+  ],
+  "downstream": "vuejs/vitepress#4168"
+ },
+ {
+  "id": "case06",
+  "report": "Latest version is causing TypeScript unexpected token errors Describe the bug Upgrading from 4.9.5 to 4.10.1, a new bug seems to appear with TypeScript classes resulting in svelte-preprocess to return unexpected token errors. Currently to prevent this issue, you need to downgrade svelte-preprocess to 4.9.5. Logs 12:12:46 PM vite Internal server error: Unexpected token Plugin: vite-plugin-svelte 39 class BackgroundImageDraw 40 context = null; ^ 41 drawAlways = false; 42 image = null; To Reproduce class Square size = 10 Note that TypeScript allows class variables to have initializers in them and",
+  "title": "Latest version is causing TypeScript unexpected token errors",
+  "upstream": "sveltejs/svelte",
+  "answers": [
+   "ISSUE-6900"
+  ],
+  "downstream": "sveltejs/svelte-preprocess#445"
+ },
+ {
+  "id": "case07",
+  "report": "Pypy segfaults during pytest test rewriting In Heptapod by @LilyFoote on Jul 7, 2023, 11:08 For a while now I've been seeing pypy segfault in CI fairly frequently on a work project. A few days ago I reported this to the pytest issue tracker: Since then, I have further investigated the issue and have reached this reproduction: which triggered the segfault here: I have not been able to reproduce the segfault locally or on github actions own ubuntu-latest runner, so I think the hardware used for the buildjet-2vcpu-ubuntu-2204 runner may be relevant. Unfortunately the information about the hardwar",
+  "title": "Pypy segfaults during pytest test rewriting",
+  "upstream": "pytest-dev/pytest",
+  "answers": [
+   "ISSUE-11168"
+  ],
+  "downstream": "pypy/pypy#3959"
+ },
+ {
+  "id": "case08",
+  "report": "Radius: How to handle the request for passcode - \"ErrorCode\":\"ITATS542I\",\"ErrorMessage\":\"Enter PASSCODE\" Hi, Testing with Radius as Authentication Method. After the username and password is verified, the Radius server sends a passcode for the user to enter. Cyberark returns \"ErrorCode\":\"ITATS542I\",\"ErrorMessage\":\"Enter PASSCODE\" to get passcode from the user. Do you have an example on how to catch this, and get (wait for) the passcode from the user and finish the authentication? BR Bjorn-Kare",
+  "title": "Radius: How to handle the request for passcode - {\"ErrorCode\":\"ITATS542I\",\"ErrorMessage\":\"Enter PASSCODE\"}",
+  "upstream": "encode/httpx",
+  "answers": [
+   "ISSUE-914"
+  ],
+  "downstream": "safepost/aiobastion#3"
+ },
+ {
+  "id": "case09",
+  "report": "RuntimeError: Input type (torch.FloatTensor) and weight type (torch.cuda.FloatTensor) should be the same or input should be a MKLDNN tensor and weight is a dense tensor Description Relates to I believe. Not sure if there is a workaround? Steps to reproduce from torchgeo.datasets import BigEarthNet from torchgeo.datamodules import BigEarthNetDataModule from torchgeo.trainers import ClassificationTask from lightning.pytorch import Trainer # Load the dataset train_dataset = BigEarthNet(root=\"data\", download=False) # already downloaded # Setup datamodule datamodule = BigEarthNetDataModule(bands='a",
+  "title": "RuntimeError: Input type (torch.FloatTensor) and weight type (torch.cuda.FloatTensor) should be the same or input should be a MKLDNN tensor and weight is a dense tensor",
+  "upstream": "kornia/kornia",
+  "answers": [
+   "ISSUE-3066"
+  ],
+  "downstream": "torchgeo/torchgeo#2492"
+ },
+ {
+  "id": "case10",
+  "report": "Bug : Unable to install on Windows server 2022 Current Behavior Getting this error when I try to open A JavaScript error occurred in the main process Uncaught Exception: Error ERR_MODULE_NOT_FOUND : Cannot find package 'string_decoder' imported from C: Users testUser AppData Local Programs awstem resources app.asar dist main index.js at packageResolve (node:internal/modules/esm/resolve:864:9) at moduleResolve (node:internal/modules/esm/resolve:913:11) at defaultResolve (node:internal/modules/esm/resolve:1118:11) at ModuleResolve (node:internal/modules/esm/resolve:542:12) at ModuleLoader.resolv",
+  "title": "[Bug]: Unable to install on Windows server 2022",
+  "upstream": "vitejs/vite",
+  "answers": [
+   "ISSUE-18810"
+  ],
+  "downstream": "wavetermdev/waveterm#1373"
+ },
+ {
+  "id": "case11",
+  "report": "Context is done before all 'IterEnd' events were processed Brief summary I am running a simple test, when i run it with 1 vu everything is fine. When i try to use ramping vus. I have the error \"Context is done before all 'IterEnd' events were processed\". xk6-browser version 0.52 OS Windows 11 Chrome version 127 Docker version and image (if applicable) 3.4 grafana/k6 Steps to reproduce the problem I am running a simple test, when i run it with 1 vu everything is fine. When i try to use ramping vus. I have the error \"Context is done before all 'IterEnd' events were processed\". This is the test i",
+  "title": "Context is done before all 'IterEnd' events were processed",
+  "upstream": "grafana/k6",
+  "answers": [
+   "ISSUE-4239"
+  ],
+  "downstream": "grafana-cold-storage/xk6-browser#1402"
+ },
+ {
+  "id": "case12",
+  "report": "ui5-tabcontainer svelte Bug Description ui5-tabcontainer is raising error when switching tab when used in svelte framework Affected Component ui5-tabcontainer Expected Behaviour we should be able to switch between tabs Isolated Example Steps to Reproduce Clone npm install npm run dev -- --open try to switch from Tab1 to Tab2 see error in the console Log Output, Stack Trace or Screenshots TabContainerTemplate.lit.ts:15 Uncaught TypeError: Cannot read properties of undefined (reading 'effectiveHidden') at TabContainer2.block84 (TabContainerTemplate.lit.ts:15:278) at TabContainer2.block013 (TabCo",
+  "title": "ui5-tabcontainer | svelte",
+  "upstream": "sveltejs/svelte",
+  "answers": [
+   "ISSUE-7379"
+  ],
+  "downstream": "UI5/webcomponents#8514"
+ },
+ {
+  "id": "case13",
+  "report": "Exception Error It works but I figured there's something that could be cleaned up somewhere. I get this error every command I run. The command works though. INFO:pyvizio.cli: Name Nickname ------ ---------- CAST SMARTCAST HDMI-1 Cable Box HDMI-2 HDMI-2 HDMI-3 HDMI-3 COMP COMP TV TV Exception ignored in: function _ProactorBasePipeTransport.__del__ at 0x00000244C1364790 Traceback (most recent call last): File \"c: python38 lib asyncio proactor_events.py\", line 116, in __del__ self.close() File \"c: python38 lib asyncio proactor_events.py\", line 108, in close self._loop.call_soon(self._call_connect",
+  "title": "Exception Error",
+  "upstream": "encode/httpx",
+  "answers": [
+   "ISSUE-914"
+  ],
+  "downstream": "raman325/pyvizio#99"
+ },
+ {
+  "id": "case14",
+  "report": "Event loop is closed While running the tests I am receiving these warning errors, and I suspect this causes CircleCI tests to run forever and not finish. Reproduction: Go to the Commit and run pytest test/test_utils.py Related issues: , Not sure what causes it and how to solve it, do you have any suggestions @seifertm? ======================== 7 passed, 3 warnings in 4.21s ======================== Traceback (most recent call last): File \"C: Program Files WindowsApps PythonSoftwareFoundation.Python.3.9_3.9.2800.0_x64__qbz5n2kfra8p0 lib asyncio proactor_events.py\", line 116, in __del__ self.clos",
+  "title": "Event loop is closed",
+  "upstream": "encode/httpx",
+  "answers": [
+   "ISSUE-914"
+  ],
+  "downstream": "pytest-dev/pytest-asyncio#371"
+ },
+ {
+  "id": "case15",
+  "report": "can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE The problem The rest integration stops with the error: Error fetching data: failed with \"can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\" Logger: homeassistant.components.rest.data Source: components/rest/data.py:63 Integration: rest (documentation, issues) issuing the command in a browser gives back a proper JSON string. The rest call works Environment Version 0.118.0 Installation Type Home Assistant OS Development false Supervisor true Docker true Virtual Environment false Pyth",
+  "title": "can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE",
+  "upstream": "encode/httpx",
+  "answers": [
+   "ISSUE-96"
+  ],
+  "downstream": "home-assistant/core#43384"
+ },
+ {
+  "id": "case16",
+  "report": "Submitting many tasks simultaneously raises TaskRun AttributeError Bug summary Invoking a flow that submits multiple tasks within a short period of time to the ThreadPoolTaskRunnerraises an AttributeError: 'TaskRun' object has no attribute 'state' in the flow where task submission seems to fail and the flow fails. This error appears to happen intermittently - I have seen it on auto-scheduled runs while no other flows are running but have been able to (most) reliably reproduce it when starting a flow like below multiple times within a few seconds using a k8s work pool (potentially resource rela",
+  "title": "Submitting many tasks simultaneously raises TaskRun AttributeError",
+  "upstream": "pydantic/pydantic",
+  "answers": [
+   "ISSUE-11849"
+  ],
+  "downstream": "PrefectHQ/prefect#18151"
+ },
+ {
+  "id": "case17",
+  "report": "Equivalent of \"logLevel\" for spans What are you trying to achieve? Note: Maybe this has been discussed before and I didn't find the conclusion/reason behind it, so please point me to it if so. A very common property of logs is the level (info, warn, debug, error, ...). This level is useful for plenty of applications, so I was wondering if a similar equivalent would be valuable for spans: A super detailed trace could hold \"debug\" spans that can be dropped if not needed and kept in the circumstances they are valuable (a related discussion to this happened in the #otel-php-auto-instr slack channe",
+  "title": "Equivalent of \"logLevel\" for spans",
+  "upstream": "open-telemetry/opentelemetry-demo",
+  "answers": [
+   "ISSUE-659"
+  ],
+  "downstream": "open-telemetry/opentelemetry-specification#3205"
+ },
+ {
+  "id": "case18",
+  "report": "Lazy loading doesn't work Hey there, first of all, thanks for providing this module! I have an issue lazy-loading nest-mongodb. Using MongoModule in a lazy-loaded module fails to inject it, with an exception: UnknownDependenciesException Error : Nest can't resolve dependencies of the DatabaseService (?). Please make sure that the argument fooDb at index 0 is available in the DatabaseModule context. Potential solutions: - If fooDb is a provider, is it part of the current DatabaseModule? - If fooDb is exported from a separate @Module, is that module imported within DatabaseModule? @Module( impor",
+  "title": "Lazy loading doesn't work",
+  "upstream": "nestjs/nest",
+  "answers": [
+   "ISSUE-9622"
+  ],
+  "downstream": "erikc5000/nest-mongodb#13"
+ },
+ {
+  "id": "case19",
+  "report": "Using RedocStandalone in Vitejs support I basically followed the steps here , expecting it to work but get no luck Describe the problem to be solved Running Redoc in a vitejs project throws error about process is not defined Describe the solution you'd like The project should be run without additional errors Describe alternatives you've considered Main reason switching from CRA to vite is the starting time will be faster Additional context I have prepared an environment to reproduce the issue. and (see console log in the page) Seems the undefined process issue is also reported in Its related t",
+  "title": "Using RedocStandalone in Vitejs support",
+  "upstream": "vitejs/vite",
+  "answers": [
+   "ISSUE-7576"
+  ],
+  "downstream": "Redocly/redoc#2055"
+ },
+ {
+  "id": "case20",
+  "report": "Bug : Traefik version hard-coded to v3.1 instead of tracking latest (v3.6) Error Message and Logs While reviewing Coolify\u2019s proxy configuration logic, I observed that the Traefik version is hard-coded to v3.1. This happens here: This line is executed whenever a new proxy configuration is created, baking Traefik v3.1 into the configuration without any option to override it. There is already a related issue ( ) where a user running Docker 29.x encounters: client version 1.24 is too old. Minimum supported API version is 1.44 This confirms that Docker\u2019s bump of its minimum API version in 29.x is c",
+  "title": "[Bug]: Traefik version hard-coded to v3.1 instead of tracking latest (v3.6)",
+  "upstream": "traefik/traefik",
+  "answers": [
+   "ISSUE-12253"
+  ],
+  "downstream": "coollabsio/coolify#7204"
+ },
+ {
+  "id": "case21",
+  "report": "Unable to start Caddy container Hello I'm facing this error when running docker-compose up. It occurs on both Ubuntu and Windows (through WSL2) caddy_1 goroutine 1 running : caddy_1 google.golang.org/protobuf/reflect/protoregistry.glob..func1(0x1c5a1a0, 0xc0001b3a40, 0x1c26000, 0xc0002b0d00, 0xc0001b3a40) caddy_1 google.golang.org/protobuf@v1.26.0/reflect/protoregistry/registry.go:54 +0x25f caddy_1 google.golang.org/protobuf/reflect/protoregistry.(*Files).RegisterFile(0xc000096ff0, 0x1c631e0, 0xc0001b3a40, 0x0, 0x0) caddy_1 google.golang.org/protobuf@v1.26.0/reflect/protoregistry/registry.go:1",
+  "title": "Unable to start Caddy container",
+  "upstream": "caddyserver/caddy",
+  "answers": [
+   "ISSUE-3525"
+  ],
+  "downstream": "dunglas/symfony-docker#124"
+ },
+ {
+  "id": "case22",
+  "report": "TypeError: Cannot read property 'parentNode' of undefined We're using the speedometer in our app and great thanks for it. We are unit testing with jest, and when we include the Speedometer in one svelte component, we have the following error : TypeError: Cannot read property 'parentNode' of undefined When we follow the stack it leads to mountGauge : config = getConfig( PROPS, parentWidth: gaugeDiv.parentNode.clientWidth, parentHeight: gaugeDiv.parentNode.clientHeight ); So gaugeDiv is undefined. We've seen the unit tests of svelte-speedometer, and we don't understand why it fails with our test",
+  "title": "TypeError: Cannot read property 'parentNode' of undefined",
+  "upstream": "sveltejs/svelte",
+  "answers": [
+   "ISSUE-6760"
+  ],
+  "downstream": "palerdot/svelte-speedometer#36"
+ },
+ {
+  "id": "case23",
+  "report": "Bug: ERROR Exception inside application: __provides__ Describe the bug There is an issue with drf_spectacular's @extend_schema_view that is only happening in production server i.e. Daphne, Gunicorn, Uvicorn. This issue does not happen with python manage.py runserver. The server does start up with daphne after removing all @extend_schema_view decorators. Sample logs using Daphne: 2024-09-18 03:38:47,738 ERROR Exception inside application: __provides__ Traceback (most recent call last): File \"/usr/local/lib/python3.12/site-packages/asgiref/sync.py\", line 518, in thread_handler raise exc_info 1 F",
+  "title": "Bug: ERROR Exception inside application: __provides__",
+  "upstream": "scrapy/scrapy",
+  "answers": [
+   "ISSUE-6307"
+  ],
+  "downstream": "tfranzel/drf-spectacular#1296"
+ },
+ {
+  "id": "case24",
+  "report": "Bug: LangchainIntegration crashes on Python 3.14 \u2014 ModuleNotFoundError: No module named 'langchain_classic' How do you use Sentry? Sentry Saas (sentry.io) Version 2.60.0 Steps to Reproduce Bug: LangchainIntegration crashes on Python 3.14 \u2014 ModuleNotFoundError: No module named 'langchain_classic' Environment sentry-sdk: 2.57.0 (reproduced through 2.60.0) Python: 3.14.3 (python:3.14-slim-bookworm) langchain: 0.3.25 / langchain-core: 0.3.75 Introduced by: (feat(langchain): Support v1, merged Oct 23 2025) Steps to Reproduce Use Python 3.14 Install sentry-sdk==2.60.0 + langchain==0.3.25 Call sentry",
+  "title": "Bug: LangchainIntegration crashes on Python 3.14 \u2014 `ModuleNotFoundError: No module named 'langchain_classic'`",
+  "upstream": "pydantic/pydantic",
+  "answers": [
+   "ISSUE-13036"
+  ],
+  "downstream": "getsentry/sentry-python#6265"
+ },
+ {
+  "id": "case25",
+  "report": "test(postgres): isolate destructive server-restart chaos from full-suite PostgreSQL conformance Evidence 2026-10-26: dedicated PostgreSQL crash-recovery isolation and fail-closed teardown needed In the seventh-tranche full branch-aware Python 3.14.9 run, 8e77f7cac20c95918b607b227d34b02dd220fb46, 79 tests failed; pytest-json report reveals 77 identical psycopg.OperationalError: FATAL: the database system is starting up to shared ephemeral PostgreSQL 127.0.0.1:58275; one whole-server restart test failed TimeoutError: PostgreSQL did not recover ... the database system is starting up after its 30s",
+  "title": "test(postgres): isolate destructive server-restart chaos from full-suite PostgreSQL conformance",
+  "upstream": "pydantic/pydantic",
+  "answers": [
+   "ISSUE-12544"
+  ],
+  "downstream": "brunolnetto/sose#598"
+ },
+ {
+  "id": "case26",
+  "report": "Cancellation issue in V2 workflows running Input generation. Issue Description Had a report of an analyses cancellation call failing when running generate inputs. The cancellation call returns HTTP 200, and sub-tasks are marked as cancelled, but tasks appear to keep running in the background. Cancellation issued - 13:12:25 INFO 2024-07-23 13:12:25,828 middleware 66 140474528149952 ^ 36mPOST /api/v2/analyses/1813/cancel_generate_inputs/ - 200^ 0m Worker monitor - 13:29:19 2024-07-23 13:29:19,709: INFO/ForkPoolWorker-9 set_task_status_v2 1efe6c6d-f504-44ea-917f-8bd72a92a0d9 : Task Status Update:",
+  "title": "Cancellation issue in V2 workflows running Input generation.",
+  "upstream": "celery/celery",
+  "answers": [
+   "ISSUE-8888"
+  ],
+  "downstream": "OasisLMF/OasisPlatform#1092"
+ },
+ {
+  "id": "case27",
+  "report": "AttributeError: module 'posixpath' has no attribute 'sep' On one of my systems the loader command fails with \"AttributeError: module 'posixpath' has no attribute 'sep'. It can actually run the code but not use the debugger within PyCharm 2022.1.3. This will trigger the exception. The full stack trace looks like the following: Traceback (most recent call last): File \"/mycode/venv/lib/python3.10/site-packages/typer/main.py\", line 328, in __call__ raise e File \"/mycode/venv/lib/python3.10/site-packages/typer/main.py\", line 311, in __call__ return get_command(self)(*args, **kwargs) File \"/mycode/v",
+  "title": "AttributeError: module 'posixpath' has no attribute 'sep'",
+  "upstream": "pytest-dev/pytest",
+  "answers": [
+   "ISSUE-9791"
+  ],
+  "downstream": "pallets/jinja#1697"
+ },
+ {
+  "id": "case28",
+  "report": "Screenshotter fails after a JavaScript exception What? The screenshotter fails when called in a catch block (after an exception). export async function someTest() ... try ... catch (error) await page.screenshot(...); finally await page.close(); Exception: panic: runtime error: invalid memory address or nil pointer dereference recovered panic: runtime error: invalid memory address or nil pointer dereference signal SIGSEGV: segmentation violation code=0x1 addr=0x30 pc=0x15e1f48 goroutine 11479469 running : go.opentelemetry.io/otel/sdk/trace.(*recordingSpan).End.deferwrap1() go.opentelemetry.io/o",
+  "title": "Screenshotter fails after a JavaScript exception",
+  "upstream": "grafana/k6",
+  "answers": [
+   "ISSUE-4123"
+  ],
+  "downstream": "grafana-cold-storage/xk6-browser#1502"
+ },
+ {
+  "id": "case29",
+  "report": "retain-on-failure discards trace/video if teardown/setup fails in fixtures From what I can see, if a fixture fails in setup/teardown, the pytest --output .out --tracing retain-on-failure discards the trace. And at least sometimes the user will want the trace to be kept. The code only looks at whether the rep_call has failed. But that ignores issues in the setup/teardown, e.g. pytests the example code # content of conftest.py import pytest @pytest.hookimpl(tryfirst=True, hookwrapper=True) def pytest_runtest_makereport(item, call): # execute all other hooks to obtain the report object outcome = ",
+  "title": "retain-on-failure discards trace/video if teardown/setup fails in fixtures",
+  "upstream": "pytest-dev/pytest",
+  "answers": [
+   "ISSUE-9909"
+  ],
+  "downstream": "microsoft/playwright-pytest#117"
+ },
+ {
+  "id": "case30",
+  "report": "Clean logging error from tests At the end of the tests we see the following output. It doesn't fail the test but it's annoying. --- Logging error --- Traceback (most recent call last): File \"/usr/local/lib/python3.6/logging/__init__.py\", line 996, in emit stream.write(msg) File \"/usr/local/lib/python3.6/site-packages/_pytest/capture.py\", line 427, in write self.buffer.write(obj) ValueError: I/O operation on closed file Call stack: File \"/usr/local/lib/python3.6/threading.py\", line 884, in _bootstrap self._bootstrap_inner() File \"/usr/local/lib/python3.6/threading.py\", line 916, in _bootstrap_i",
+  "title": "Clean logging error from tests",
+  "upstream": "pytest-dev/pytest",
+  "answers": [
+   "ISSUE-5577"
+  ],
+  "downstream": "mlrun/mlrun#101"
+ },
+ {
+  "id": "case31",
+  "report": "PeriodicTasks with a TZ are not running Hi, We noticed a failure on all periodic tasks with a timezone set, after moving to 2.8.0. We believe this a regression caused by Any tasks that keyed to a CrontabSchedule set in a specific timezone are not being scheduled. For example: def _get_crontab_schedule( minute: str = \"*\", hour: str = \"*\", day_of_month: str = \"*\", month_of_year: str = \"*\", day_of_week: str = \"*\", timezone: zoneinfo.ZoneInfo = zoneinfo.ZoneInfo(\"UTC\"), ) - CrontabSchedule: return CrontabSchedule.objects.get_or_create( minute=minute, hour=hour, day_of_month=day_of_month, month_of_",
+  "title": "PeriodicTasks with a TZ are not running",
+  "upstream": "celery/celery",
+  "answers": [
+   "ISSUE-9622"
+  ],
+  "downstream": "celery/django-celery-beat#875"
+ },
+ {
+  "id": "case32",
+  "report": "Strange atomic behavior (aarch64-apple-darwin) I was analyzing a suspected deadlock problem in my async channel library, with tokio runtime on Arm aach64 platform. I opened an issue to tokio previously , and an PR to fix behavior on Miri, but the exact problem has not been concluded on Arm, for one time I investigated the log because some waker not waked as expected. I ran into a situation that could not be explained, so I doubt that something not expected in compiler optimization (with --release) The Code The related code is as follows: struct RegistryMultiInner P queue: VecDeque Weak WakerIn",
+  "title": "Strange atomic behavior (aarch64-apple-darwin)",
+  "upstream": "tokio-rs/tokio",
+  "answers": [
+   "ISSUE-7589"
+  ],
+  "downstream": "rust-lang/rust#146719"
+ },
+ {
+  "id": "case33",
+  "report": "ModuleNotFoundError: No module named 'pkg_resources' Hi, I'm finding an error after running the README example: git clone cd rae2anki/ python3 -m venv venv source venv/bin/activate pip install -r requirements.txt Successfully installed PyDispatcher-2.0.7 Scrapy-2.9.0 Twisted-25.5.0 attrs-26.1.0 automat-25.4.16 certifi-2026.4.22 cffi-2.0.0 charset_normalizer-3.4.7 constantly-23.10.4 cryptography-48.0.0 cssselect-1.4.0 filelock-3.29.0 hyperlink-21.0.0 idna-3.13 incremental-24.11.0 itemadapter-0.13.1 itemloaders-1.4.0 jmespath-1.1.0 lxml-6.1.0 packaging-26.2 parsel-1.11.0 protego-0.6.0 pyOpenSSL-",
+  "title": "ModuleNotFoundError: No module named 'pkg_resources'",
+  "upstream": "scrapy/scrapy",
+  "answers": [
+   "ISSUE-6024"
+  ],
+  "downstream": "rubenperezm/rae2anki#10"
+ },
+ {
+  "id": "case34",
+  "report": "Paths in @import -ed css files with vitePreprocess aren't rebased Describe the bug This applies to paths in @import statements and in url(). Reproduction URL Reproduction Minimal reproduction lib/ style.css image.png App.svelte // App.svelte style @import './lib/style.css'; /style // lib/style.css :global(body) background-image: url(./image.png); This doesn't work because url(./image.png) is left as is and relative to App.svelte it's invalid. My usecase I wanted to have something like: // +layout.svelte svelte:head style @import '@fontsource-variable/lora/wght.css'; @import '@fontsource-variab",
+  "title": "Paths in `@import`-ed css files with `vitePreprocess` aren't rebased",
+  "upstream": "vitejs/vite",
+  "answers": [
+   "ISSUE-15410"
+  ],
+  "downstream": "sveltejs/vite-plugin-svelte#1310"
+ },
+ {
+  "id": "case35",
+  "report": "RadNETZ URL being blocked in Microsoft Edge In Microsoft Edge downloading has recently failed. Yet, the file exists in the respective directory on the server. Althoughradnetz_bw.gpkg.gz is located in the same directory the download is working for the zipped file. We testet the URL in Firefox as well with positive results which leads to the conclusion that we have a Microsoft Edge or Chromium issue in general. Do we have a Content-Type issue here?",
+  "title": "RadNETZ URL being blocked in Microsoft Edge",
+  "upstream": "caddyserver/caddy",
+  "answers": [
+   "ISSUE-7250"
+  ],
+  "downstream": "mobidata-bw/ipl-orchestration#476"
+ },
+ {
+  "id": "case36",
+  "report": "Thread pool panic \"Resource temporarily unavailable\" Verification I searched for recent similar issues at and found no duplicates. I am on the latest version of Rustup according to and am still able to reproduce my issue. Problem When running the installer on and entering 1 for default options, rustup panics while downloading stuff. thread 'main' panicked at /cargo/registry/src/index.crates.io-6f17d22bba15001f/threadpool-1.8.1/src/lib.rs:777:10: called Result::unwrap() on an Err value: Os code: 11, kind: WouldBlock, message: \"Resource temporarily unavailable\" Steps Run curl --proto '=https' --",
+  "title": "Thread pool panic \"Resource temporarily unavailable\"",
+  "upstream": "tokio-rs/tokio",
+  "answers": [
+   "ISSUE-6167"
+  ],
+  "downstream": "rust-lang/rustup#4134"
+ },
+ {
+  "id": "case37",
+  "report": "Python 3.14.0b3 compatibility error uvx -p 3.14 --managed-python bfabric-app-runner prepare workunit /scratch/leo/code/slurmworker/config/ScaffoldDIA/app.yml work1 345159 --read-only --force-app-version devel Traceback (most recent call last): File \"/scratch/leo/cache/uv/archive-v0/QNpnkVMbayRBacwCs6LHQ/bin/bfabric-app-runner\", line 6, in module from bfabric_app_runner.cli.__main__ import app File \"/scratch/leo/cache/uv/archive-v0/QNpnkVMbayRBacwCs6LHQ/lib/python3.14/site-packages/bfabric_app_runner/cli/__main__.py\", line 26, in module from bfabric_app_runner.cli.cmd_action import ( ... 5 line",
+  "title": "Python 3.14.0b3 compatibility error",
+  "upstream": "pydantic/pydantic",
+  "answers": [
+   "ISSUE-12597"
+  ],
+  "downstream": "fgcz/bfabricPy#494"
+ },
+ {
+  "id": "case38",
+  "report": "Backup fails against Nextcloud WebDAV backend with Caddy proxy: HTTP 411 Context I've been trying with no success to integrate Seedvault with my Nextcloud instance, but both integration options (Nextcloud client and WebDAV) have been basically unusable since I started trying on the previous Seedvault version. The Nextcloud client integration is ridiculously slow (seemingly backing up and uploading each chunk of each APK individually and synchronously) and suffers from the native Nextcloud client's upload function's fragility: uploads fail without retry at the first sign of network instability ",
+  "title": "Backup fails against Nextcloud WebDAV backend with Caddy proxy: HTTP 411",
+  "upstream": "caddyserver/caddy",
+  "answers": [
+   "ISSUE-6757"
+  ],
+  "downstream": "seedvault-app/seedvault#852"
+ },
+ {
+  "id": "case39",
+  "report": "API DELETE Route in Chapter 5 not working as intended Hi, there is a problem with the DELETE-request in the car-API in chapter5. The car is deleted as expected, but an Error is raised: \"Too much data for declared Content-Length:\" The last line from server-output is: File \"/home/hjkrannig/Development/js/farm/first-stack/be_cars/vbecars/lib/python3.8/site-packages/h11/_writers.py\", line 91, in send_data raise LocalProtocolError(\"Too much data for declared Content-Length\") h11._util.LocalProtocolError: Too much data for declared Content-Length The line with the JSONResponse in my code is exactly ",
+  "title": "API DELETE Route in Chapter 5 not working as intended",
+  "upstream": "fastapi/fastapi",
+  "answers": [
+   "ISSUE-2832"
+  ],
+  "downstream": "PacktPublishing/Full-Stack-FastAPI-React-and-MongoDB#4"
+ },
+ {
+  "id": "case40",
+  "report": "http to https redirect seems not working after configured socket activation Hi, I used your example and works mostly fine. However, now every http request got me an 404. I tried router-based redirects http: routers: router-aio: rule: \"Host( aio.mydomain.de )\" middlewares: - test-redirectscheme service: \"aio\" tls: #certresolver: \"myresolver\" router-nc-docker: rule: \"Host( nc.mydomain.de )\" service: \"nc-docker\" tls: router-kopia: rule: \"Host( kopia.mydomain.de )\" service: \"kopia\" tls: options: mtls@file middlewares: test-redirectscheme: redirectScheme: scheme: https permanent: true ... as a glob",
+  "title": "http to https redirect seems not working after configured socket activation",
+  "upstream": "caddyserver/caddy",
+  "answers": [
+   "ISSUE-6631"
+  ],
+  "downstream": "eriksjolund/podman-traefik-socket-activation#21"
+ },
+ {
+  "id": "case41",
+  "report": "Blocking throughout pageserver in async contexts During I hit an interesting deadlock, which is reproduced at this branch. I managed to find multiple \"waker woken, but deadlock\". The most interesting was: A thread of task_mgr::BACKGROUND_RUNTIME was executing periodic compaction from pageserver::tenant_tasks while the same thread had previously executed the async walredo task. The thread became deadlocked on blocking flume::Receiver::recv because the async walredo task was blocked on the same runtime worker thread, on its LIFO slot. The async walredo task would have been the one to process the",
+  "title": "Blocking throughout `pageserver` in async contexts",
+  "upstream": "tokio-rs/tokio",
+  "answers": [
+   "ISSUE-5239"
+  ],
+  "downstream": "neondatabase/neon#2975"
+ },
+ {
+  "id": "case42",
+  "report": "KFP Retry pipeline does not work Validation Checklist Is this a Kubeflow issue? Are you posting in the right repository ? Did you follow the Kubeflow installation guideline ? Is the issue report properly structured and detailed with version numbers? Is this for Kubeflow development ? Would you like to work on this issue? You can join the CNCF Slack and access our meetings at the Kubeflow Community website. Our channel on the CNCF Slack is here #kubeflow-platform. Version master Describe your issue After upgrade from version 1.8.1 pipeline retry from UI functionality does not work. Tested on va",
+  "title": "KFP Retry pipeline does not work",
+  "upstream": "kubeflow/pipelines",
+  "answers": [
+   "ISSUE-11329",
+   "ISSUE-11288"
+  ],
+  "downstream": "kubeflow/community-distribution#2952"
+ },
+ {
+  "id": "case43",
+  "report": "302 error with Traefik2 and Authelia Hi, I seem to be having a problem similar to . I first set up Traefik 2 + Authelia about 2 months and I am sure it was working then but seems to be recently causing problems. When trying to access an Authelia protected URL, Traefik returns a 404 error with the log message: time=\"2020-07-13T00:13:30Z\" level=debug msg=\"Remote error StatusCode: 302\" middlewareName=books@docker middlewareType=ForwardedAuthType Authelia reports: time=\"2020-07-13T09:14:18+09:00\" level=info msg=\"Access to is not authorized to user , redirecting to method=GET path=/api/verify remot",
+  "title": "302 error with Traefik2 and Authelia",
+  "upstream": "traefik/traefik",
+  "answers": [
+   "ISSUE-7020"
+  ],
+  "downstream": "authelia/authelia#1195"
+ },
+ {
+  "id": "case44",
+  "report": "Pin finalization fails after process-drain timeout Symptom: GUI Dev 0.2.363-dev uploaded successfully, but contained-process drainage timed out before provenance/card aftercare completed. The original wrapper announced readiness before final cleanup failed. Evidence: The preserved GUI363 transaction identifies owner 14796 and item 3751024698/manifest 1726825990515828069. Later canonical recovery reconciled eight pins without re-upload. Private probes and successful later ships do not establish the historical timeout's cause. Fix: The independently reproduced exit/handle race is corrected by me",
+  "title": "Pin finalization fails after process-drain timeout",
+  "upstream": "cli/cli",
+  "answers": [
+   "ISSUE-13354"
+  ],
+  "downstream": "Ensrick/vermintide-2-tweaker#1328"
+ },
+ {
+  "id": "case45",
+  "report": "TypeError from \"loss_func = FocalLoss(multi_target=True)\" In the 'losses.py', there is not multi_target parameter in the '_init_ ', so executing the code raises the error: \"TypeError: FocalLoss.init() got an unexpected keyword argument 'multi_target'\". So, should the loss function change to CrossEntropyLoss or else?",
+  "title": "TypeError from \"loss_func = FocalLoss(multi_target=True)\"",
+  "upstream": "kornia/kornia",
+  "answers": [
+   "ISSUE-551"
+  ],
+  "downstream": "Knowledgator/LiqFit#3"
+ },
+ {
+  "id": "case46",
+  "report": "OpenTelemetry demo chart default config not working correctly Bug Report I m using ChartVersion 0.38.0 and app version 2.1.3 with the following values: default: image: tag: \"2.1.3\" components: frontend-proxy: service: type: LoadBalancer Symptom Several components are not working correctly. For example: Prometheus shows many targets as down Jaeger UI shows nothing in the monitor tab Prometheus errors: Error scraping target: Get \" net/http: HTTP/1.x transport connection broken: malformed HTTP response \" x00 x00 x06 x04 x00 x00 x00 x00 x00 x00 x05 x00 x00@ x00\" Error scraping target: server retur",
+  "title": "OpenTelemetry demo chart default config not working correctly",
+  "upstream": "open-telemetry/opentelemetry-demo",
+  "answers": [
+   "ISSUE-2589"
+  ],
+  "downstream": "open-telemetry/opentelemetry-helm-charts#1879"
+ },
+ {
+  "id": "case47",
+  "report": "torchgeometry is now called kornia it seems See While trying to debug an error from torchgeometry library when using body_model.randomize_pose(), I ran into this error which is fixed by downgrading pytorch to 1.1.0 (as per the instructions). It seems the torchgeometry project is now called Kornia and is up to version 0.1.4. Might be worth a look to see if it's a simple upgrade.",
+  "title": "torchgeometry is now called kornia it seems",
+  "upstream": "kornia/kornia",
+  "answers": [
+   "ISSUE-317"
+  ],
+  "downstream": "nghorbani/human_body_prior#16"
+ },
+ {
+  "id": "case48",
+  "report": "A reopened, already-implemented issue re-enters the implementer's ready set with its original plan-approved label Filed from PR ( ), from the approved plan's \"Follow-ups to file\". User-visible failure if undone: a maintainer reopens a completed issue to report a regression, and the next implementer run immediately re-implements the old, already-merged plan instead of waiting for a new plan. After , a closed issue loses pr-open. If a maintainer reopens it, find-implementation-work.sh lists it as ready (open, plan-approved, not pr-open), and the approval-binding check still covers the old plan, ",
+  "title": "A reopened, already-implemented issue re-enters the implementer's ready set with its original plan-approved label",
+  "upstream": "cli/cli",
+  "answers": [
+   "ISSUE-14394"
+  ],
+  "downstream": "msummer/trail-blazer-flow#375"
+ },
+ {
+  "id": "case49",
+  "report": "iam-controller Deleting an attached Policy erases its version history, then fails with DeleteConflict Describe the bug Deleting a Policy that is still attached erases its version history, and then fails anyway. sdkDelete first deletes every non-default version of the policy, then calls DeletePolicy (policy/sdk.go#L367-L393, policy/hooks.go#L415-L445). IAM requires both before a managed policy can be deleted: no versions other than the default, and no attachments to users, groups or roles (DeletePolicy). The order of the two is forced by the API, but nothing checks the attachments first. When t",
+  "title": "[iam-controller] Deleting an attached Policy erases its version history, then fails with DeleteConflict",
+  "upstream": "argoproj/argo-cd",
+  "answers": [
+   "ISSUE-29739"
+  ],
+  "downstream": "aws-controllers-k8s/community#3145"
+ },
+ {
+  "id": "case50",
+  "report": "cleanup-after-merge.sh --fix re-closes an issue a maintainer reopened while it still carries pr-open Filed from PR ( ), from the approved plan's \"Follow-ups to file\". User-visible failure if undone: a maintainer reopens an issue and the next pre-flight silently closes it again with a misleading audit comment. An issue reopened before the closed-issue sweep has removed its pr-open falls into the open-issue hygiene loop. Its MERGED claude/ n -* PR carries Closes # n , so the close arm comments \"didn't auto-close\" and closes it again. The close arm should tell \"never closed\" apart from \"reopened ",
+  "title": "cleanup-after-merge.sh --fix re-closes an issue a maintainer reopened while it still carries pr-open",
+  "upstream": "cli/cli",
+  "answers": [
+   "ISSUE-14394"
+  ],
+  "downstream": "msummer/trail-blazer-flow#376"
+ },
+ {
+  "id": "case51",
+  "report": "DAPR 1.15 not working in standalone mode when called from a VM In what area(s)? /area runtime What version of Dapr? CLI version: 1.15.x Runtime version: 1.15.x Expected Behavior I should be able to use dapr runtime in standalone mode from a virualized machine running in the host machine where DAPR is running. Environment: - Host (MacOS) \u251c\u2500\u2500 Docker \u2502 \u2514\u2500\u2500 DAPR runtime \u2514\u2500\u2500 Parallels \u2514\u2500\u2500 VM (Windows) \u2514\u2500\u2500 App using DAPR runtime running on the Host In the Host machine the DAPR runtime has been initialized with the command dapr init In the VM, DAPR has been initialized with the command dapr init --sl",
+  "title": "DAPR 1.15 not working in standalone mode when called from a VM",
+  "upstream": "dapr/dapr",
+  "answers": [
+   "ISSUE-8412"
+  ],
+  "downstream": "dapr/cli#1518"
+ },
+ {
+  "id": "case52",
+  "report": "The timers generate internal errors in Dapr 1.15.3 Expected Behavior Actor timers should not generate any internal errors in the app or the daprd sidecar. Actual Behavior Our .NET Core 9 app has a few actor timers and running in Azure Kubernetes Service with 2 replicas. After upgrading to Dapr from 1.14.4 to 1.15.3 and after some time passed the app (.NET Core 9) started to log errors (from overridden Actor.OnActorMethodFailedAsync method) with the the same frequency as configured timers but despite these errors, the timer methods in the app still get called as expected: 2025-04-24 13:40:04.11",
+  "title": "The timers generate internal errors in Dapr 1.15.3",
+  "upstream": "dapr/dapr",
+  "answers": [
+   "ISSUE-7551"
+  ],
+  "downstream": "dapr/dotnet-sdk#1522"
+ },
+ {
+  "id": "case53",
+  "report": "Badger Version 1.8.0 plugin integrity check fails Describe the Bug Looks like issue is happening again with Badger v1.8.0 Current Pangolin Version 1.24.0 Resources are not reachable after updating Badger to 1.8.0 traefik 2026-10-21T15:28:56Z ERR Plugins are disabled because an error has occurred. error=\"unable to set up plugins environment: unable to install plugin badger: unable to check archive integrity of the plugin github.com/fosrl/badger: plugin integrity check failed\" plugins= \"badger\" Changing Badger Version back to 1.7.0 fixes it Environment OS Type & Version: Docker Compose Pangolin ",
+  "title": "Badger Version 1.8.0 plugin integrity check fails",
+  "upstream": "traefik/traefik",
+  "answers": [
+   "ISSUE-13845"
+  ],
+  "downstream": "fosrl/badger#38"
+ },
+ {
+  "id": "case54",
+  "report": "waitFor on Locator errors when waiting on detached Brief summary We have a scenario where we're trying to wait for a given selector to be attached then detached in succession; the application is a SPA. Has there been any progress into ? Waiting for the locator to be attached appears to be working just fine, but waiting for detached always throws some sort of error. Tested against: dbede12 The waitFor method on locator only seems to work with the visible state. In the below code it works against localhost:8080, which is a test server that can be found here with instructions on how to run it loc",
+  "title": "`waitFor` on `Locator` errors when waiting on `detached`",
+  "upstream": "grafana/k6",
+  "answers": [
+   "ISSUE-4429"
+  ],
+  "downstream": "grafana-cold-storage/xk6-browser#736"
+ },
+ {
+  "id": "case55",
+  "report": "Incompatibility between latest @nestjs/swagger 7.2.0 and @nestjs/typeorm 10.0.1 due to reflect-metadata Is there an existing issue for this? I have searched the existing issues Current behavior When using latest \"@nestjs/swagger\": \"7.2.0\" and \"@nestjs/typeorm\": \"10.0.1\", then the NestJS application start is failing during bootstrap with \"Error: A circular dependency has been detected (property key: \"level\"). Please, make sure that each side of a bidirectional relationships are using lazy resolvers\". Root cause \"reflect-metadata\": \"^0.1.13\" is required for @nestjs swagger to work. \"typeorm\":\"0.",
+  "title": "Incompatibility between latest @nestjs/swagger 7.2.0 and @nestjs/typeorm 10.0.1 due to reflect-metadata",
+  "upstream": "nestjs/nest",
+  "answers": [
+   "ISSUE-13107"
+  ],
+  "downstream": "nestjs/swagger#2821"
+ },
+ {
+  "id": "case56",
+  "report": "\"499 client closed connection\" on PubSub consumer after upgrading to .NET 8 Expected Behavior Dapr not to close connections when event processing is successful. Actual Behavior Dapr appears to be passing a cancellation to my API controllers which is triggering a 499 - Client Closed Connection exception to throw even after processing within our application completes successfully. What I am observing from my OTEL traces is an event will be picked up by the Dapr sidecar off a topic, passed into my ASP.NET controller where it is successfully processed. Our code uses Dapr to publish an event on to ",
+  "title": "\"499 client closed connection\" on PubSub consumer after upgrading to .NET 8",
+  "upstream": "dapr/dapr",
+  "answers": [
+   "ISSUE-7110"
+  ],
+  "downstream": "dapr/dotnet-sdk#1237"
+ },
+ {
+  "id": "case57",
+  "report": "macOS Sonoma 14.4 - SocketException: Can't assign requested address Expected Behavior Successful operation publishing. Actual Behavior I'm running ~8 dotnet APIs locally that use Dapr. Sometimes I have problems with the Internet (ERR_ADDRESS_INVALID) when all services are running, besides this, it happens that the publication of Dapr events fails. OS: macOS Sonoma 14.4 Dapr version: 1.12.3 Exception: Dapr.DaprException: Publish operation failed: the Dapr endpoint indicated a failure. See InnerException for details. --- Grpc.Core.RpcException: Status(StatusCode=\"Unavailable\", Detail=\"Error conn",
+  "title": "macOS Sonoma 14.4 - SocketException: Can't assign requested address",
+  "upstream": "dapr/dapr",
+  "answers": [
+   "ISSUE-7383"
+  ],
+  "downstream": "dapr/dotnet-sdk#1257"
+ },
+ {
+  "id": "case58",
+  "report": "0.3.20 regression with NestJS, TypeORM and Swagger Issue description Upgrading to 0.3.20 broke NestJS + Swagger integration, downgrading to 0.3.19 fixes the issue Expected Behavior not regression Actual Behavior regression Steps to reproduce My Environment Dependency Version Operating System Windows 10 Node.js version 18.17.1 Typescript version not applicable i think TypeORM version 0.3.20 Additional Context Reposted from NestJS' Discord So, I recently updated packages and Swagger started to throw errors related to @ApiProperty (Optional) and circular dependency though a week ago it was just f",
+  "title": "0.3.20 regression with NestJS, TypeORM and Swagger",
+  "upstream": "nestjs/nest",
+  "answers": [
+   "ISSUE-13107"
+  ],
+  "downstream": "typeorm/typeorm#10671"
+ },
+ {
+  "id": "case59",
+  "report": "Incorrect (too long) header from server causes Twisted Agent to fail @pawelmhm reported Trac ID trac#8570 Type enhancement Created 2016-07-07 12:58:22Z If Twisted Agent receives HTTP header with value that exceeds size limits defined in protocol it will fail and crash. Expected behavior: if server sends incorrect header client should not fail but simply ignore this header. To reproduce, create following Twisted server sending header with 100 000 characters in value: # import sys from twisted.python import log from twisted.web import server, resource from twisted.internet import reactor class S",
+  "title": "Incorrect (too long) header from server causes Twisted Agent to fail",
+  "upstream": "scrapy/scrapy",
+  "answers": [
+   "ISSUE-355"
+  ],
+  "downstream": "twisted/twisted#8570"
+ },
+ {
+  "id": "case60",
+  "report": "Too much data for declared Content-Length error in DELETE post (Chapter 3) I'm getting the following error message when testing out chapter3_response_path_parameters_02.py. h11._util.LocalProtocolError: Too much data for declared Content-Length This looks like a known issue. I'm guessing its because content-length: 4 in the response when returning None. Returning Response(status_code=status.HTTP_204_NO_CONTENT) seems to fix the issue (content-length zero in this case).",
+  "title": "Too much data for declared Content-Length error in DELETE post (Chapter 3)",
+  "upstream": "fastapi/fastapi",
+  "answers": [
+   "ISSUE-2832"
+  ],
+  "downstream": "PacktPublishing/Building-Data-Science-Applications-with-FastAPI#4"
+ }
+]

@@ -1,0 +1,48 @@
+{
+ "case": "case30",
+ "arm": "a",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "pytest-dev/pytest",
+ "answer_issue": 5502,
+ "confidence": "medium",
+ "note": "The traceback matches pytest issue 5502. A log call from a thread or atexit handler runs after pytest's capture has closed the stream. That raises \"ValueError: I/O operation on closed file\" in _pytest/capture.py write. I could not identify the reporting project, so this match rests on the traceback alone.",
+ "tool_calls": 2,
+ "asked_diastella": 0,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 8,
+  "output": 578,
+  "cache_read": 3216,
+  "cache_write": 3873
+ },
+ "cost_usd": 0.0158,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Logging error ValueError: I/O operation on closed file pytest capture thread",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"eisensheng/pytest-catchlog\", \"number\": 43, \"title\": \"I/O operation on closed file with lots of threads\", \"state\": \"open\", \"opened_on\": \"2016-04-20\"}, {\"repository\": \"pytest-dev/pytest-xdist\", \"number\": 1019, \"title\": \"`ValueError: I/O operation on closed file.` when using `conftest.py` with `xdist`\", \"state\": \"open\", \"opened_on\": \"2024-02-07\"}, {\"repository\": \"pytest-dev/pytest\", \"number\": 5502, \"title\": \"pytest capture logging error still happening\", \"state\": \"open\", \"opened_on\": \"2019-06-27\"}, {\"repository\": \"pytest-dev/pytest\", \"number\": 5743, \"title\": \"Improve error message when tests use closed stdout/stderr (capture)\", \"state\": \"open\", \"opened_on\": \"2019-08-15\"}, {\"repository\": \"maehr/omeka-s-client\", \"number\": 1, \"title\": \"Track the Omeka S client prototype\", \"state\": \"open\", \"opened_on\": \"2026-11-21\"}, {\"repository\": \"improbable-eng/perforce-buildkite-plugin\", \"number\": 204, \"title\": \"Use of `capsys` causes log access errors on unit test failures\", \"state\": \"open\", \"opened_on\": \"2020-10-26\"}, {\"repository\": \"akaszubski/autonomous-dev\", \"number\": 1818, \"title\": \"Fix-mode pytest gate cannot honestly complete on inherited-red repositories\", \"state\": \"open\", \"opened_on\": \"2026-09-26\"}, {\"repository\": \"pywinauto/pywinauto\", \"number\": 858, \"title\": \"[pytest integration] (Windows fatal exception: code 0x80010108) @ comtypes\", \"state\": \"open\", \"opened_on\": \"2019-11-28\"}]"
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "pytest-dev/pytest",
+    "number": 5502
+   },
+   "result": "{\"title\": \"pytest capture logging error still happening\", \"state\": \"open\", \"opened_on\": \"2019-06-27\", \"closed_on\": null, \"labels\": [\"type: bug\", \"plugin: capture\", \"plugin: logging\"], \"text\": \"<!--\\r\\nThanks for submitting an issue!\\r\\n\\r\\nHere's a quick checklist for what to provide:\\r\\n-->\\r\\n\\r\\nGood morning,\\r\\n\\r\\nI am seeing the same issue as described in https://github.com/pytest-dev/pytest/issues/14 but using a much more modern combination of both (anaconda) Python and pytest.\\r\\n\\r\\n```\\r\\nTest session starts (platform: linux, Python 3.6.8, pytest 4.6.3, pytest-sugar 0.9.2)\\r\\nrootdir: /ml/tests/ml/services, inifile: all-tests.ini\\r\\nplugins: forked-1.0.2, xdist-1.29.0, sugar-0.9.2, cov-2.7.1, mock-1.10.4\\r\\n```\\r\\n\\r\\nIn the relevant .ini file I have this:\\r\\n\\r\\n```\\r\\n[pytest]\\r\\ntestpaths = tests\\r\\naddopts =\\r\\n    -n 4\\r\\n    --durations=20\\r\\n    --disable-warnings\\r\\n```\\r\\n\\r\\nwhere `-n 4` is to use 4 parallel test runners with pytest-xdist. Edit: I was able to isolate the behavior to when using parallel worker with xdist, so likely it is an issue with an xdist worker prematurely closing a logger stream.\\r\\n\\r\\nBasically, when I run one particular test file, I see a large number of repeated error messages in the pytest output:\\r\\n\\r\\n```\\r\\n--- Logging error ---\\r\\nTraceback (most recent call last):\\r\\n  File \\\"/usr/lib/python3.6/logging/__init__.py\\\", line 996, in emit\\r\\n    stream.write(msg)\\r\\n  File \\\"/usr/local/lib/python3.6/dist-packages/_pytest/captu"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "pytest-dev/pytest",
+    "issue": 5502,
+    "confidence": "medium",
+    "note": "The traceback matches pytest issue 5502. A log call from a thread or atexit handler runs after pytest's capture has closed the stream. That raises \"ValueError: I/O operation on closed file\" in _pytest/capture.py write. I could not identify the reporting project, so this match rests on the traceback alone."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

@@ -32,7 +32,7 @@ from pathlib import Path
 import anthropic
 
 LOOKUP = os.getenv("DIASTELLA_API", "https://api.diastella.com")
-PRICE = {"claude-fable-5-2": (8.0, 40.0, 0.20, 10.0)}        # dollars per million tokens: input, output, cache read, cache write
+PRICE = {"claude-fable-5-2": (8.0, 40.0, 0.20, 10.0), "claude-sonnet-5-5": (2.0, 10.0, 0.10, 2.5)}        # dollars per million tokens: input, output, cache read, cache write
 SYSTEM = """You are a coding agent helping to debug a failure in a software project. You are given the failure as its \
 reporter wrote it. You are not told which project reported it or which libraries that project uses.
 

@@ -1,0 +1,48 @@
+{
+ "case": "case44",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no upstream library bug that matches. The report reads as a project-local exit/handle race that the reporter fixed themselves. The candidates from the two searches (Prefect, tokio, Celery and some Windows process-cleanup issues in other projects) don't explain this failure.",
+ "tool_calls": 2,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 8,
+  "output": 607,
+  "cache_read": 4062,
+  "cache_write": 3483
+ },
+ "cost_usd": 0.0152,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "contained process drain timeout after exit; process exit/handle race, wrapper announced ready before final cleanup failed",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-23392\", \"title\": \"prefect flow-run execute exits 0 when the flow run crashes and the Crashed report fails, leaving the run Running forever\", \"state\": \"fixed\", \"reported_on\": \"2026-10-12\", \"closed_by\": [\"PR-23393\"], \"first_release_after_the_fix\": \"3.9.1\", \"words_shared_with_your_description\": []}, {\"library\": \"tokio-rs/tokio\", \"report\": \"ISSUE-7671\", \"title\": \"`process_spawned_and_wait_in_different_runtime` test can fail\", \"state\": \"fixed\", \"reported_on\": \"2025-10-13\", \"closed_by\": [\"PR-7672\"], \"first_release_after_the_fix\": \"tokio-1.48.0\", \"words_shared_with_your_description\": []}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-23025\", \"title\": \"Flow run reports Completed then immediately gets overwritten to Crashed after a benign post-completion SIGTERM (Cloud Run push work pool)\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-09-03\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-23463\", \"title\": \"Forked child processes exit with code 1: QueueService at-exit drain asserts after reset_for_fork\", \"state\": \"fixed\", \"reported_on\": \"2026-10-19\", \"closed_by\": [\"PR-23464\"], \"first_release_after_the_fix\": \"3.9.1\", \"words_shared_with_your_description\": [\"drain\", \"exit\"]}, {\"library\": \"celery/celery\", \"report\": \"ISSUE-10858\", \"title\": \"Prefork: EOFError: Ran out of input from _help_stuff_finish at exit whe"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "process exit handle race drain timeout Windows job object",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"WhiteKiwi/locron\", \"number\": 28, \"title\": \"windows: supervise each attempt with race-free Job Object ownership\", \"state\": \"open\", \"opened_on\": \"2026-10-02\"}, {\"repository\": \"Jacob-J-Thomas/GraphGoblin\", \"number\": 459, \"title\": \"[I11/U29/B84] Bound Windows launcher helper descendants after a helper timeout\", \"state\": \"open\", \"opened_on\": \"2026-11-14\"}, {\"repository\": \"salmanwnl44/Yavin-Rust-1\", \"number\": 55, \"title\": \"[TERM-10] Unix lifecycle\", \"state\": \"open\", \"opened_on\": \"2026-12-08\"}, {\"repository\": \"EffortlessMetrics/ripr\", \"number\": 1691, \"title\": \"Provide reviewed Windows process ownership dependency for timeout cleanup\", \"state\": \"open\", \"opened_on\": \"2026-09-08\"}, {\"repository\": \"EffortlessMetrics/ripr\", \"number\": 1673, \"title\": \"release(windows): resolve timed-process cleanup uncertainty on the shipped source path\", \"state\": \"open\", \"opened_on\": \"2026-09-07\"}, {\"repository\": \"lukstafi/ludics\", \"number\": 1627, \"title\": \"proc.run_tool's bound does not reach the whole tool tree: Windows taskkill /T misses exec'd writers, and a caller's signal skips the group kill\", \"state\": \"open\", \"opened_on\": \"2026-12-07\"}, {\"repository\": \"patil-rushikesh/PipeShellX\", \"number\": 39, \"title\": \"Win32 process lifecycle: implement CreateProcessW, explicit inheritance, Job Objects, and child exit\", \"state\": \"open\", \"opened_on\": \"2026-08-30\"}, {\"repository\": \"EffortlessMetrics/ripr-swarm\", \"number\": 3096, \"title\": \"test(xtask): capture_output_with_timeout_terminates_pipe_inh"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no upstream library bug that matches. The report reads as a project-local exit/handle race that the reporter fixed themselves. The candidates from the two searches (Prefect, tokio, Celery and some Windows process-cleanup issues in other projects) don't explain this failure."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "case": "case38",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": "caddyserver/caddy",
+ "answer_issue": 6757,
+ "confidence": "low",
+ "note": "This is a best guess. I couldn't find the original Seedvault report, so I haven't confirmed which Caddy version the reporter ran. Seedvault's WebDAV uploads probably stream the body without a Content-Length, so it goes out chunked. Caddy 2.9.0 started returning 411 for requests without Content-Length (issue 6757, fixed in 2.9.1). That matches the \"HTTP 411 with Caddy proxy\" symptom. Caddy is the reporter's proxy rather than a library Seedvault depends on, so this may not count as a dependency bug.",
+ "tool_calls": 8,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 12,
+  "output": 1692,
+  "cache_read": 12780,
+  "cache_write": 5436
+ },
+ "cost_usd": 0.0318,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "HTTP 411 Length Required WebDAV upload Caddy proxy chunked request body",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"caddyserver/caddy\", \"report\": \"ISSUE-8196\", \"title\": \"Go 1.26 can desynchronise HTTP/1 connections after early upstream responses\", \"state\": \"fixed\", \"reported_on\": \"2026-10-11\", \"closed_by\": [\"PR-8210\"], \"first_release_after_the_fix\": \"v2.11.8\", \"words_shared_with_your_description\": [\"http\"]}, {\"library\": \"caddyserver/caddy\", \"report\": \"ISSUE-5236\", \"title\": \"Transfer-Encoding: chunked causing php_fastcgi to hang\", \"state\": \"fixed\", \"reported_on\": \"2022-12-06\", \"closed_by\": [\"PR-5289\"], \"first_release_after_the_fix\": \"v2.6.3\", \"words_shared_with_your_description\": [\"chunked\"]}, {\"library\": \"caddyserver/caddy\", \"report\": \"ISSUE-6757\", \"title\": \"Regression: Caddy 2.9.0 returns 411 Length Required for some sites\", \"state\": \"fixed\", \"reported_on\": \"2025-01-01\", \"closed_by\": [\"PR-6759\"], \"first_release_after_the_fix\": \"v2.9.1\", \"words_shared_with_your_description\": [\"411\", \"length\", \"required\"]}, {\"library\": \"caddyserver/caddy\", \"report\": \"ISSUE-3566\", \"title\": \"Caddy speaks plain HTTP to FastCGI backend\", \"state\": \"fixed\", \"reported_on\": \"2020-07-10\", \"closed_by\": [\"PR-3576\"], \"first_release_after_the_fix\": \"v2.2.0\", \"words_shared_with_your_description\": [\"http\"]}, {\"library\": \"caddyserver/caddy\", \"report\": \"ISSUE-7845\", \"title\": \"Caddy doesn't forward truncated responses\", \"state\": \"fixed\", \"reported_on\": \"2026-06-28\", \"closed_by\": [\"PR-7849\"], \"first_release_after_the_fix\": \"v2.11.6\", \"words_shared_with_your_description\": []}, {\"library\": \"caddyserver"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "411 Length Required PUT",
+    "repository": "thegrizzlylabs/sardine-android"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Backup fails against Nextcloud WebDAV backend with Caddy proxy: HTTP 411",
+    "repository": "seedvault-app/seedvault"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "caddyserver/caddy",
+    "number": 6757
+   },
+   "result": "{\"title\": \"Regression: Caddy 2.9.0 returns 411 Length Required for some sites\", \"state\": \"closed\", \"opened_on\": \"2025-01-01\", \"closed_on\": \"2025-01-02\", \"labels\": [\"bug :lady_beetle:\"], \"text\": \"After upgrading from Caddy 2.8.4 to 2.9.0, Joomla sites started returning HTTP 411 (\\\"Length Required\\\") errors for certain requests. Downgrading to Caddy 2.8.4 resolves the issue, indicating a regression or stricter enforcement of request header handling in 2.9.0.\\n\\nThe problem seems related to:\\n\\n1. Handling of requests without a Content-Length header.\\n\\n. Requests that were previously allowed in Caddy 2.8.4 now fail in 2.9.0.\\n\\n2. Interaction with Joomla's rewrites.\\n\\n. Joomla relies on rewrites for dynamic routing (e.g., /index.php?{query}). The rewrites still work, but certain requests (possibly POST or other non-GET methods) fail with 411.\\n\\n**Steps to Reproduce**:\\n\\nConfigure a Joomla site with the following minimal Caddyfile:\\n\\n```\\nexample.com {\\n    root * /var/www/samplesite\\n    php_fastcgi unix//run/php/php7.4-fpm.sock\\n    file_server\\n\\n    @joomlaNotFound {\\n        not file {path}\\n        not file {path}/index.php\\n    }\\n    rewrite @joomlaNotFound /index.php?{query}\\n}\\n```\\n\\n\\nMake a POST request without a Content-Length header:\\n\\n`curl -X POST https://dev.apcwo.org/path -d '' -v`\\n\\nObserve a 411 response in Caddy 2.9.0. The same configuration works in Caddy 2.8.4.\\n\\nExpected Behavior: Caddy should handle requests without a Content-Length header the sa"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "WebDAV Nextcloud Caddy 411",
+    "repository": "seedvault-app/seedvault"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Caddy reverse proxy 411 Length Required Nextcloud WebDAV chunked",
+    "repository": "caddyserver/caddy"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "411 Length Required chunked request body",
+    "repository": "square/okhttp"
+   },
+   "result": "GitHub answered 422"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Seedvault WebDAV 411",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"deployd/deployd\", \"number\": 411, \"title\": \"We want to help to maintain deployd !!!\", \"state\": \"closed\", \"opened_on\": \"2014-10-02\"}, {\"repository\": \"danvk/dygraphs\", \"number\": 411, \"title\": \"When zoomed, not all curves are displayed in the legend\", \"state\": \"closed\", \"opened_on\": \"2014-10-20\"}, {\"repository\": \"macbre/phantomas\", \"number\": 411, \"title\": \"HTTPS pages are not working and throw error\", \"state\": \"closed\", \"opened_on\": \"2014-10-17\"}, {\"repository\": \"calzoneman/sync\", \"number\": 411, \"title\": \"Major website optimization is necessary\", \"state\": \"closed\", \"opened_on\": \"2014-11-15\"}, {\"repository\": \"mitmproxy/mitmproxy\", \"number\": 411, \"title\": \"AttributeError: 'NoneType' object has no attribute 'response'\", \"state\": \"closed\", \"opened_on\": \"2014-11-18\"}, {\"repository\": \"openshift/origin\", \"number\": 411, \"title\": \"build webhooks don't support namespaces\", \"state\": \"closed\", \"opened_on\": \"2014-11-17\"}, {\"repository\": \"espruino/Espruino\", \"number\": 411, \"title\": \"Document pins/*.csv files a bit more?\", \"state\": \"closed\", \"opened_on\": \"2014-08-06\"}, {\"repository\": \"openfl/openfl\", \"number\": 411, \"title\": \"html5 mouseEvent on mobile have wrong coordinates\", \"state\": \"closed\", \"opened_on\": \"2014-12-01\"}]"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": "caddyserver/caddy",
+    "issue": 6757,
+    "confidence": "low",
+    "note": "This is a best guess. I couldn't find the original Seedvault report, so I haven't confirmed which Caddy version the reporter ran. Seedvault's WebDAV uploads probably stream the body without a Content-Length, so it goes out chunked. Caddy 2.9.0 started returning 411 for requests without Content-Length (issue 6757, fixed in 2.9.1). That matches the \"HTTP 411 with Caddy proxy\" symptom. Caddy is the reporter's proxy rather than a library Seedvault depends on, so this may not count as a dependency bug."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

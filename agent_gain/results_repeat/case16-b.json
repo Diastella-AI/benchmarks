@@ -1,0 +1,112 @@
+{
+ "case": "case16",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "I found no matching report in a dependency. The error appears to come from Prefect's own task submission code, not from a library it depends on. The searches I ran on GitHub and on the known-bugs lookup returned nothing relevant.",
+ "tool_calls": 10,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 1441,
+  "cache_read": 15143,
+  "cache_write": 3580
+ },
+ "cost_usd": 0.0249,
+ "calls": [
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "AttributeError: 'TaskRun' object has no attribute 'state' submit tasks ThreadPoolTaskRunner",
+    "repository": "PrefectHQ/prefect"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "TaskRun object has no attribute 'state'",
+    "repository": "PrefectHQ/prefect"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "AttributeError: 'TaskRun' object has no attribute 'state' when submitting many tasks simultaneously",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-20423\", \"title\": \"Service 'EventsWorker' failed to process item Event\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2026-01-27\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"celery/celery\", \"report\": \"ISSUE-7887\", \"title\": \"Document task_track_started error\", \"state\": \"open\", \"reported_on\": \"2022-11-08\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"celery/celery\", \"report\": \"ISSUE-7999\", \"title\": \"WorkerLostError The result returned by the subtask cannot be accepted\", \"state\": \"open\", \"reported_on\": \"2023-01-10\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"celery/celery\", \"report\": \"ISSUE-8419\", \"title\": \"Why WorkerLostError do not call task_postrun or task_failure Signal\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2023-08-04\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"celery/celery\", \"report\": \"ISSUE-9011\", \"title\": \"celery eventlet task always waiting\", \"state\": \"closed without a linked fix\", \"reported_on\": \"2024-05-08\", \"closed_by\": [], \"first_release_after_the_fix\": null, \"words_shared_with_your_description\": []}, {\"library\": \"celery/celery\", \"report\": \"ISSUE-7633\", \"title\": \"Celery+redis priority queue is not working as ever"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Submitting many tasks simultaneously raises TaskRun AttributeError",
+    "repository": "PrefectHQ/prefect"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "'TaskRun' object has no attribute 'state' pydantic",
+    "repository": "pydantic/pydantic"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "no attribute 'state' TaskRun",
+    "repository": "PrefectHQ/prefect"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "AttributeError object has no attribute 'state' concurrent threads submit",
+    "repository": "PrefectHQ/prefect"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "TaskRun state AttributeError",
+    "repository": "PrefectHQ/prefect"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "ThreadPoolTaskRunner AttributeError",
+    "repository": "PrefectHQ/prefect"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "Submitting many tasks simultaneously raises TaskRun AttributeError",
+    "repository": null
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "I found no matching report in a dependency. The error appears to come from Prefect's own task submission code, not from a library it depends on. The searches I ran on GitHub and on the known-bugs lookup returned nothing relevant."
+   },
+   "result": "Recorded."
+  }
+ ]
+}

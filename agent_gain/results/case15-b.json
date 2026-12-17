@@ -1,0 +1,112 @@
+{
+ "case": "case15",
+ "arm": "b",
+ "model": "claude-sonnet-5-5",
+ "answer_repository": null,
+ "answer_issue": null,
+ "confidence": "low",
+ "note": "The error is h11 raising through httpx, which the HA rest integration uses. The closest match is encode/httpx #96, but it was fixed in 0.7.2 and HA 0.118 (Nov 2020) uses a much newer httpx. httpx #1478 has the same message, but it was opened in Feb 2021 and describes a proxy under heavy load, which doesn't match this report. I found no report I can tie to this failure, so I'm answering none.",
+ "tool_calls": 10,
+ "asked_diastella": 1,
+ "tried_to_open_the_report": false,
+ "stopped": "answered",
+ "tokens": {
+  "input": 16,
+  "output": 1663,
+  "cache_read": 28205,
+  "cache_write": 7147
+ },
+ "cost_usd": 0.0374,
+ "calls": [
+  {
+   "tool": "known_upstream_bug",
+   "input": {
+    "problem": "can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE",
+    "libraries": null
+   },
+   "result": "{\"matches\": [{\"library\": \"encode/httpx\", \"report\": \"ISSUE-96\", \"title\": \"h11._util.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"fixed\", \"reported_on\": \"2019-06-18\", \"closed_by\": [\"PR-103\", \"PR-524\"], \"first_release_after_the_fix\": \"0.7.2\", \"words_shared_with_your_description\": [\"handle\", \"event\", \"type\", \"connectionclosed\", \"role\", \"server\", \"state\", \"send_response\"]}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-21005\", \"title\": \"Websocket Rejection causing serve crash\", \"state\": \"fixed\", \"reported_on\": \"2026-03-06\", \"closed_by\": [\"PR-21039\"], \"first_release_after_the_fix\": \"3.6.22\", \"words_shared_with_your_description\": []}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-19902\", \"title\": \"PrefectEventSubscriber kills entire flow on websocket handshake timeout\", \"state\": \"fixed\", \"reported_on\": \"2025-12-19\", \"closed_by\": [\"PR-20295\"], \"first_release_after_the_fix\": \"3.6.12\", \"words_shared_with_your_description\": []}, {\"library\": \"PrefectHQ/prefect\", \"report\": \"ISSUE-20321\", \"title\": \"Exception in callback FlowRunCancellingObserver._start_polling_task\", \"state\": \"fixed\", \"reported_on\": \"2026-01-21\", \"closed_by\": [\"PR-20323\"], \"first_release_after_the_fix\": \"3.6.13\", \"words_shared_with_your_description\": []}, {\"library\": \"encode/httpx\", \"report\": \"ISSUE-95\", \"title\": \"Failing to detect lost connections (asyncio only)\", \"state\": \"fixed\", \"reported_on\": \"2019-06-18\", \"closed_by\": [\"PR-103\", \"PR-111\", \""
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE",
+    "repository": null
+   },
+   "result": "[{\"repository\": \"AUTOMATIC1111/stable-diffusion-webui\", \"number\": 10625, \"title\": \"[Bug]: h11._util.LocalProtocolError: Can't send data when our state is ERROR\", \"state\": \"open\", \"opened_on\": \"2023-05-22\"}, {\"repository\": \"pydantic/httpx2\", \"number\": 573, \"title\": \"httpx.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2026-05-12\"}, {\"repository\": \"pydantic/httpx2\", \"number\": 29, \"title\": \"h11._util.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2026-05-11\"}, {\"repository\": \"jawah/niquests\", \"number\": 161, \"title\": \"Error: Can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2024-10-21\"}, {\"repository\": \"encode/httpx\", \"number\": 96, \"title\": \"h11._util.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2019-06-18\"}, {\"repository\": \"Kludex/uvicorn\", \"number\": 1637, \"title\": \"Can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2022-09-08\"}, {\"repository\": \"AUTOMATIC1111/stable-diffusion-webui\", \"number\": 10510, \"title\": \"[Bug]:  Can't send data when our state is ERROR\\uff0cException in callback H11Protocol.timeout_keep_alive_handler()\\uff0cthe speed of image generation will decrease by 10\""
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "RemoteProtocolError ConnectionClosed role=SERVER state=SEND_RESPONSE",
+    "repository": "encode/httpx"
+   },
+   "result": "[{\"repository\": \"encode/httpx\", \"number\": 96, \"title\": \"h11._util.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2019-06-18\"}, {\"repository\": \"encode/httpx\", \"number\": 1478, \"title\": \"httpx.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2021-02-21\"}, {\"repository\": \"encode/httpx\", \"number\": 327, \"title\": \"HTTP/1.1 keep-alive connections not reestablished if remote has gone away\", \"state\": \"closed\", \"opened_on\": \"2019-09-08\"}]"
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "can't handle event type ConnectionClosed SEND_RESPONSE",
+    "repository": "python-hyper/h11"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_read_issue",
+   "input": {
+    "repository": "encode/httpx",
+    "number": 1478
+   },
+   "result": "{\"title\": \"httpx.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE\", \"state\": \"closed\", \"opened_on\": \"2021-02-21\", \"closed_on\": \"2021-04-29\", \"labels\": [], \"text\": \"### Checklist\\r\\n\\r\\n- [x] The bug is reproducible against the latest release and/or `master`.\\r\\n- [x] There are no similar issues or pull requests to fix it yet.\\r\\n\\r\\n### Describe the bug\\r\\n\\r\\nWhen issuing a large amount of requests with an async client via an SSH http proxy, the client loses connection and throws an exception. This doesn't happen on localhost.\\r\\n\\r\\n### To reproduce\\r\\n\\r\\nMy RPC adapter:\\r\\n\\r\\n```python\\r\\nclass AsyncJSONRPC(object):\\r\\n    def __init__(self,\\r\\n                 rpc_uri: str = 'http://localhost/'):\\r\\n        self.rpc_uri = rpc_uri\\r\\n        self._client = self._get_httpx_client()\\r\\n\\r\\n    async def close(self):\\r\\n        await self._client.aclose()\\r\\n\\r\\n    async def __aenter__(self):\\r\\n        return self\\r\\n\\r\\n    async def __aexit__(self, *excinfo):\\r\\n        await self.close()\\r\\n\\r\\n    def _get_httpx_client(self) -> httpx.AsyncClient:\\r\\n        \\\"\\\"\\\"Return an async httpx client pointing to ethereum_client_rpc_uri.\\\"\\\"\\\"\\r\\n        return httpx.AsyncClient(base_url=self.rpc_uri)\\r\\n\\r\\n    async def json_rpc_request(self, body: dict) -> httpx.Response:\\r\\n        \\\"\\\"\\\"Return the response to the request.\\\"\\\"\\\"\\r\\n        response = await self._client.post(\\r\\n                url=self.rpc_uri,\\r\\n      "
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "rest can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE",
+    "repository": "home-assistant/core"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "httpx h11 ConnectionClosed SEND_RESPONSE server closes connection without response",
+    "repository": "encode/httpcore"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "rest integration ConnectionClosed SEND_RESPONSE",
+    "repository": "home-assistant/core"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "RemoteProtocolError ConnectionClosed SEND_RESPONSE",
+    "repository": "encode/httpcore"
+   },
+   "result": "No issue found."
+  },
+  {
+   "tool": "github_search_issues",
+   "input": {
+    "query": "ConnectionClosed SEND_RESPONSE",
+    "repository": "python-hyper/h11"
+   },
+   "result": "[{\"repository\": \"python-hyper/h11\", \"number\": 129, \"title\": \"Fails with LocalProtocolError for HTTP1.0 redirect\", \"state\": \"closed\", \"opened_on\": \"2021-02-09\"}, {\"repository\": \"python-hyper/h11\", \"number\": 45, \"title\": \"Basic how h11 was working\", \"state\": \"closed\", \"opened_on\": \"2017-04-15\"}]"
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "repository": null,
+    "issue": null,
+    "confidence": "low",
+    "note": "The error is h11 raising through httpx, which the HA rest integration uses. The closest match is encode/httpx #96, but it was fixed in 0.7.2 and HA 0.118 (Nov 2020) uses a much newer httpx. httpx #1478 has the same message, but it was opened in Feb 2021 and describes a proxy under heavy load, which doesn't match this report. I found no report I can tie to this failure, so I'm answering none."
+   },
+   "result": "Recorded."
+  }
+ ]
+}
